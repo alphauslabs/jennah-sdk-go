@@ -165,7 +165,8 @@ var replayableReads = map[string]bool{
 	billingv1.BillingService_GetBillingState_FullMethodName:        true,
 	billingv1.BillingService_GetFormationTokenUsage_FullMethodName: true,
 
-	platformv1.PlatformService_ListLocations_FullMethodName: true,
+	platformv1.PlatformService_ListLocations_FullMethodName:   true,
+	platformv1.PlatformService_GetCapabilities_FullMethodName: true,
 
 	healthpb.Health_Check_FullMethodName: true,
 	healthpb.Health_List_FullMethodName:  true,

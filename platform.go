@@ -18,6 +18,13 @@ func (p PlatformAPI) Locations(ctx context.Context) (*platformv1.ListLocationsRe
 	return p.c.platform.ListLocations(ctx, &platformv1.ListLocationsRequest{})
 }
 
+// Capabilities reports the active storage driver and declared platform
+// capabilities (such as physical time travel, multi-region routing, native row
+// TTL, lexical search, and vector search). Answers without a credential.
+func (p PlatformAPI) Capabilities(ctx context.Context) (*platformv1.GetCapabilitiesResponse, error) {
+	return p.c.platform.GetCapabilities(ctx, &platformv1.GetCapabilitiesRequest{})
+}
+
 // BillingAPI reads the enterprise's subscription and entitlement state, and binds
 // a marketplace registration to it.
 type BillingAPI struct{ c *Client }
