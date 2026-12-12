@@ -33,6 +33,9 @@ const (
 	Provider_PROVIDER_GITHUB      Provider = 2
 	// Ripple (Alphaus) username/password, relayed by RipplePasswordLogin.
 	Provider_PROVIDER_RIPPLE Provider = 3
+	// Generic OpenID Connect identity provider (for example, Okta, Entra ID,
+	// Keycloak, Amazon Cognito, or Auth0) for self-hosted deployments.
+	Provider_PROVIDER_OIDC Provider = 4
 )
 
 // Enum value maps for Provider.
@@ -42,12 +45,14 @@ var (
 		1: "PROVIDER_GOOGLE",
 		2: "PROVIDER_GITHUB",
 		3: "PROVIDER_RIPPLE",
+		4: "PROVIDER_OIDC",
 	}
 	Provider_value = map[string]int32{
 		"PROVIDER_UNSPECIFIED": 0,
 		"PROVIDER_GOOGLE":      1,
 		"PROVIDER_GITHUB":      2,
 		"PROVIDER_RIPPLE":      3,
+		"PROVIDER_OIDC":        4,
 	}
 )
 
@@ -4998,12 +5003,13 @@ const file_jennah_auth_v1_auth_proto_rawDesc = "" +
 	"\x04role\x18\x01 \x01(\v2\x1d.jennahapi.auth.v1.CustomRoleR\x04role\",\n" +
 	"\x11DeleteRoleRequest\x12\x17\n" +
 	"\arole_id\x18\x01 \x01(\tR\x06roleId\"\x14\n" +
-	"\x12DeleteRoleResponse*c\n" +
+	"\x12DeleteRoleResponse*v\n" +
 	"\bProvider\x12\x18\n" +
 	"\x14PROVIDER_UNSPECIFIED\x10\x00\x12\x13\n" +
 	"\x0fPROVIDER_GOOGLE\x10\x01\x12\x13\n" +
 	"\x0fPROVIDER_GITHUB\x10\x02\x12\x13\n" +
-	"\x0fPROVIDER_RIPPLE\x10\x03*S\n" +
+	"\x0fPROVIDER_RIPPLE\x10\x03\x12\x11\n" +
+	"\rPROVIDER_OIDC\x10\x04*S\n" +
 	"\n" +
 	"ClientType\x12\x1b\n" +
 	"\x17CLIENT_TYPE_UNSPECIFIED\x10\x00\x12\x13\n" +

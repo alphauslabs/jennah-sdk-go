@@ -376,6 +376,136 @@ func (x *ListLocationsResponse) GetLocations() []*Location {
 	return nil
 }
 
+// Request message for the PlatformService.GetCapabilities rpc.
+type GetCapabilitiesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetCapabilitiesRequest) Reset() {
+	*x = GetCapabilitiesRequest{}
+	mi := &file_jennah_platform_v1_platform_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetCapabilitiesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetCapabilitiesRequest) ProtoMessage() {}
+
+func (x *GetCapabilitiesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_jennah_platform_v1_platform_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetCapabilitiesRequest.ProtoReflect.Descriptor instead.
+func (*GetCapabilitiesRequest) Descriptor() ([]byte, []int) {
+	return file_jennah_platform_v1_platform_proto_rawDescGZIP(), []int{5}
+}
+
+// Response message for the PlatformService.GetCapabilities rpc.
+type GetCapabilitiesResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Active storage backend identifier (for example, "postgres" or "spanner").
+	StorageDriver string `protobuf:"bytes,1,opt,name=storage_driver,json=storageDriver,proto3" json:"storage_driver,omitempty"`
+	// True when physical MVCC snapshot reads (MemoryQuery.as_of,
+	// InspectMemory.as_of, and QueryData.staleness) are supported.
+	PhysicalTimeTravel bool `protobuf:"varint,2,opt,name=physical_time_travel,json=physicalTimeTravel,proto3" json:"physical_time_travel,omitempty"`
+	// True when the deployment routes tenants across multiple regional databases.
+	MultiRegionRouting bool `protobuf:"varint,3,opt,name=multi_region_routing,json=multiRegionRouting,proto3" json:"multi_region_routing,omitempty"`
+	// True when the backing database expires TTL rows natively (for example,
+	// Spanner ROW DELETION POLICY) rather than via Jennah's background sweeper.
+	NativeRowTtl bool `protobuf:"varint,4,opt,name=native_row_ttl,json=nativeRowTtl,proto3" json:"native_row_ttl,omitempty"`
+	// True when full-text lexical search is supported.
+	LexicalSearch bool `protobuf:"varint,5,opt,name=lexical_search,json=lexicalSearch,proto3" json:"lexical_search,omitempty"`
+	// True when native vector similarity search is supported.
+	VectorSearch  bool `protobuf:"varint,6,opt,name=vector_search,json=vectorSearch,proto3" json:"vector_search,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetCapabilitiesResponse) Reset() {
+	*x = GetCapabilitiesResponse{}
+	mi := &file_jennah_platform_v1_platform_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetCapabilitiesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetCapabilitiesResponse) ProtoMessage() {}
+
+func (x *GetCapabilitiesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_jennah_platform_v1_platform_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetCapabilitiesResponse.ProtoReflect.Descriptor instead.
+func (*GetCapabilitiesResponse) Descriptor() ([]byte, []int) {
+	return file_jennah_platform_v1_platform_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *GetCapabilitiesResponse) GetStorageDriver() string {
+	if x != nil {
+		return x.StorageDriver
+	}
+	return ""
+}
+
+func (x *GetCapabilitiesResponse) GetPhysicalTimeTravel() bool {
+	if x != nil {
+		return x.PhysicalTimeTravel
+	}
+	return false
+}
+
+func (x *GetCapabilitiesResponse) GetMultiRegionRouting() bool {
+	if x != nil {
+		return x.MultiRegionRouting
+	}
+	return false
+}
+
+func (x *GetCapabilitiesResponse) GetNativeRowTtl() bool {
+	if x != nil {
+		return x.NativeRowTtl
+	}
+	return false
+}
+
+func (x *GetCapabilitiesResponse) GetLexicalSearch() bool {
+	if x != nil {
+		return x.LexicalSearch
+	}
+	return false
+}
+
+func (x *GetCapabilitiesResponse) GetVectorSearch() bool {
+	if x != nil {
+		return x.VectorSearch
+	}
+	return false
+}
+
 var File_jennah_platform_v1_platform_proto protoreflect.FileDescriptor
 
 const file_jennah_platform_v1_platform_proto_rawDesc = "" +
@@ -396,14 +526,23 @@ const file_jennah_platform_v1_platform_proto_rawDesc = "" +
 	"\x14embedding_dimensions\x18\x02 \x01(\x05R\x13embeddingDimensions\"\x16\n" +
 	"\x14ListLocationsRequest\"V\n" +
 	"\x15ListLocationsResponse\x12=\n" +
-	"\tlocations\x18\x01 \x03(\v2\x1f.jennahapi.platform.v1.LocationR\tlocations*u\n" +
+	"\tlocations\x18\x01 \x03(\v2\x1f.jennahapi.platform.v1.LocationR\tlocations\"\x18\n" +
+	"\x16GetCapabilitiesRequest\"\x96\x02\n" +
+	"\x17GetCapabilitiesResponse\x12%\n" +
+	"\x0estorage_driver\x18\x01 \x01(\tR\rstorageDriver\x120\n" +
+	"\x14physical_time_travel\x18\x02 \x01(\bR\x12physicalTimeTravel\x120\n" +
+	"\x14multi_region_routing\x18\x03 \x01(\bR\x12multiRegionRouting\x12$\n" +
+	"\x0enative_row_ttl\x18\x04 \x01(\bR\fnativeRowTtl\x12%\n" +
+	"\x0elexical_search\x18\x05 \x01(\bR\rlexicalSearch\x12#\n" +
+	"\rvector_search\x18\x06 \x01(\bR\fvectorSearch*u\n" +
 	"\tGeography\x12\x19\n" +
 	"\x15GEOGRAPHY_UNSPECIFIED\x10\x00\x12\x1b\n" +
 	"\x17GEOGRAPHY_SINGLE_REGION\x10\x01\x12\x1a\n" +
 	"\x16GEOGRAPHY_MULTI_REGION\x10\x02\x12\x14\n" +
-	"\x10GEOGRAPHY_GLOBAL\x10\x032\x95\x01\n" +
+	"\x10GEOGRAPHY_GLOBAL\x10\x032\xa2\x02\n" +
 	"\x0fPlatformService\x12\x81\x01\n" +
-	"\rListLocations\x12+.jennahapi.platform.v1.ListLocationsRequest\x1a,.jennahapi.platform.v1.ListLocationsResponse\"\x15\x82\xd3\xe4\x93\x02\x0f\x12\r/v1/locationsB,Z*github.com/alphauslabs/jennah-api/platformb\x06proto3"
+	"\rListLocations\x12+.jennahapi.platform.v1.ListLocationsRequest\x1a,.jennahapi.platform.v1.ListLocationsResponse\"\x15\x82\xd3\xe4\x93\x02\x0f\x12\r/v1/locations\x12\x8a\x01\n" +
+	"\x0fGetCapabilities\x12-.jennahapi.platform.v1.GetCapabilitiesRequest\x1a..jennahapi.platform.v1.GetCapabilitiesResponse\"\x18\x82\xd3\xe4\x93\x02\x12\x12\x10/v1/capabilitiesB,Z*github.com/alphauslabs/jennah-api/platformb\x06proto3"
 
 var (
 	file_jennah_platform_v1_platform_proto_rawDescOnce sync.Once
@@ -418,14 +557,16 @@ func file_jennah_platform_v1_platform_proto_rawDescGZIP() []byte {
 }
 
 var file_jennah_platform_v1_platform_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_jennah_platform_v1_platform_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
+var file_jennah_platform_v1_platform_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_jennah_platform_v1_platform_proto_goTypes = []any{
-	(Geography)(0),                // 0: jennahapi.platform.v1.Geography
-	(*Location)(nil),              // 1: jennahapi.platform.v1.Location
-	(*AgentSupport)(nil),          // 2: jennahapi.platform.v1.AgentSupport
-	(*DatasetSupport)(nil),        // 3: jennahapi.platform.v1.DatasetSupport
-	(*ListLocationsRequest)(nil),  // 4: jennahapi.platform.v1.ListLocationsRequest
-	(*ListLocationsResponse)(nil), // 5: jennahapi.platform.v1.ListLocationsResponse
+	(Geography)(0),                  // 0: jennahapi.platform.v1.Geography
+	(*Location)(nil),                // 1: jennahapi.platform.v1.Location
+	(*AgentSupport)(nil),            // 2: jennahapi.platform.v1.AgentSupport
+	(*DatasetSupport)(nil),          // 3: jennahapi.platform.v1.DatasetSupport
+	(*ListLocationsRequest)(nil),    // 4: jennahapi.platform.v1.ListLocationsRequest
+	(*ListLocationsResponse)(nil),   // 5: jennahapi.platform.v1.ListLocationsResponse
+	(*GetCapabilitiesRequest)(nil),  // 6: jennahapi.platform.v1.GetCapabilitiesRequest
+	(*GetCapabilitiesResponse)(nil), // 7: jennahapi.platform.v1.GetCapabilitiesResponse
 }
 var file_jennah_platform_v1_platform_proto_depIdxs = []int32{
 	0, // 0: jennahapi.platform.v1.Location.geography:type_name -> jennahapi.platform.v1.Geography
@@ -433,9 +574,11 @@ var file_jennah_platform_v1_platform_proto_depIdxs = []int32{
 	3, // 2: jennahapi.platform.v1.Location.datasets:type_name -> jennahapi.platform.v1.DatasetSupport
 	1, // 3: jennahapi.platform.v1.ListLocationsResponse.locations:type_name -> jennahapi.platform.v1.Location
 	4, // 4: jennahapi.platform.v1.PlatformService.ListLocations:input_type -> jennahapi.platform.v1.ListLocationsRequest
-	5, // 5: jennahapi.platform.v1.PlatformService.ListLocations:output_type -> jennahapi.platform.v1.ListLocationsResponse
-	5, // [5:6] is the sub-list for method output_type
-	4, // [4:5] is the sub-list for method input_type
+	6, // 5: jennahapi.platform.v1.PlatformService.GetCapabilities:input_type -> jennahapi.platform.v1.GetCapabilitiesRequest
+	5, // 6: jennahapi.platform.v1.PlatformService.ListLocations:output_type -> jennahapi.platform.v1.ListLocationsResponse
+	7, // 7: jennahapi.platform.v1.PlatformService.GetCapabilities:output_type -> jennahapi.platform.v1.GetCapabilitiesResponse
+	6, // [6:8] is the sub-list for method output_type
+	4, // [4:6] is the sub-list for method input_type
 	4, // [4:4] is the sub-list for extension type_name
 	4, // [4:4] is the sub-list for extension extendee
 	0, // [0:4] is the sub-list for field type_name
@@ -452,7 +595,7 @@ func file_jennah_platform_v1_platform_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_jennah_platform_v1_platform_proto_rawDesc), len(file_jennah_platform_v1_platform_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   5,
+			NumMessages:   7,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -517,6 +517,9 @@ const (
 	// The Claude API, called with an API key from the enterprise's Anthropic
 	// organization.
 	FormationModelProvider_FORMATION_MODEL_PROVIDER_ANTHROPIC FormationModelProvider = 3
+	// An OpenAI-compatible HTTP chat-completions endpoint (for example,
+	// agentgateway, vLLM, SGLang, Ollama, or OpenAI).
+	FormationModelProvider_FORMATION_MODEL_PROVIDER_OPENAI_COMPATIBLE FormationModelProvider = 4
 )
 
 // Enum value maps for FormationModelProvider.
@@ -526,12 +529,14 @@ var (
 		1: "FORMATION_MODEL_PROVIDER_BEDROCK",
 		2: "FORMATION_MODEL_PROVIDER_VERTEX",
 		3: "FORMATION_MODEL_PROVIDER_ANTHROPIC",
+		4: "FORMATION_MODEL_PROVIDER_OPENAI_COMPATIBLE",
 	}
 	FormationModelProvider_value = map[string]int32{
-		"FORMATION_MODEL_PROVIDER_UNSPECIFIED": 0,
-		"FORMATION_MODEL_PROVIDER_BEDROCK":     1,
-		"FORMATION_MODEL_PROVIDER_VERTEX":      2,
-		"FORMATION_MODEL_PROVIDER_ANTHROPIC":   3,
+		"FORMATION_MODEL_PROVIDER_UNSPECIFIED":       0,
+		"FORMATION_MODEL_PROVIDER_BEDROCK":           1,
+		"FORMATION_MODEL_PROVIDER_VERTEX":            2,
+		"FORMATION_MODEL_PROVIDER_ANTHROPIC":         3,
+		"FORMATION_MODEL_PROVIDER_OPENAI_COMPATIBLE": 4,
 	}
 )
 
@@ -5865,7 +5870,9 @@ func (x *VertexFormationModelSetup) GetServiceAccountEmail() string {
 type BedrockFormationModel struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The IAM role in the enterprise's account that trusts `principal_arn` with
-	// the enterprise's external ID and may invoke the model.
+	// the enterprise's external ID and may invoke the model. Optional on
+	// self-hosted AWS VPC deployments: when empty, the server uses its ambient
+	// AWS IAM role (IRSA, EKS Pod Identity, or EC2 instance profile).
 	RoleArn string `protobuf:"bytes,1,opt,name=role_arn,json=roleArn,proto3" json:"role_arn,omitempty"`
 	// The AWS region calls are sent to. With a `global.` inference profile,
 	// inference may run outside this region.
@@ -6071,6 +6078,83 @@ func (x *AnthropicFormationModel) GetApiKeyHint() string {
 	return ""
 }
 
+// An OpenAI-compatible formation model endpoint (for example, agentgateway,
+// vLLM, SGLang, Ollama, or OpenAI).
+type OpenAICompatibleFormationModel struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Base URL of the OpenAI-compatible API (for example,
+	// "http://agentgateway:3000/v1" or "https://api.openai.com/v1").
+	BaseUrl string `protobuf:"bytes,1,opt,name=base_url,json=baseUrl,proto3" json:"base_url,omitempty"`
+	// Model identifier passed to chat completions.
+	Model string `protobuf:"bytes,2,opt,name=model,proto3" json:"model,omitempty"`
+	// Input only: optional bearer API key for the endpoint. Never returned on
+	// reads. When updating an existing OpenAI-compatible model, an empty key
+	// keeps any key already set.
+	ApiKey string `protobuf:"bytes,3,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	// Output only: the last four characters of the stored API key, if set.
+	ApiKeyHint    string `protobuf:"bytes,4,opt,name=api_key_hint,json=apiKeyHint,proto3" json:"api_key_hint,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OpenAICompatibleFormationModel) Reset() {
+	*x = OpenAICompatibleFormationModel{}
+	mi := &file_jennah_agent_v1_memory_proto_msgTypes[63]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OpenAICompatibleFormationModel) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OpenAICompatibleFormationModel) ProtoMessage() {}
+
+func (x *OpenAICompatibleFormationModel) ProtoReflect() protoreflect.Message {
+	mi := &file_jennah_agent_v1_memory_proto_msgTypes[63]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OpenAICompatibleFormationModel.ProtoReflect.Descriptor instead.
+func (*OpenAICompatibleFormationModel) Descriptor() ([]byte, []int) {
+	return file_jennah_agent_v1_memory_proto_rawDescGZIP(), []int{63}
+}
+
+func (x *OpenAICompatibleFormationModel) GetBaseUrl() string {
+	if x != nil {
+		return x.BaseUrl
+	}
+	return ""
+}
+
+func (x *OpenAICompatibleFormationModel) GetModel() string {
+	if x != nil {
+		return x.Model
+	}
+	return ""
+}
+
+func (x *OpenAICompatibleFormationModel) GetApiKey() string {
+	if x != nil {
+		return x.ApiKey
+	}
+	return ""
+}
+
+func (x *OpenAICompatibleFormationModel) GetApiKeyHint() string {
+	if x != nil {
+		return x.ApiKeyHint
+	}
+	return ""
+}
+
 // An enterprise's own formation model.
 type FormationModel struct {
 	state    protoimpl.MessageState `protogen:"open.v1"`
@@ -6081,6 +6165,8 @@ type FormationModel struct {
 	Vertex *VertexFormationModel `protobuf:"bytes,3,opt,name=vertex,proto3" json:"vertex,omitempty"`
 	// Set when `provider` is ANTHROPIC.
 	Anthropic *AnthropicFormationModel `protobuf:"bytes,8,opt,name=anthropic,proto3" json:"anthropic,omitempty"`
+	// Set when `provider` is OPENAI_COMPATIBLE.
+	OpenaiCompatible *OpenAICompatibleFormationModel `protobuf:"bytes,9,opt,name=openai_compatible,json=openaiCompatible,proto3" json:"openai_compatible,omitempty"`
 	// How much the model reasons before answering: `low`, `medium` or `high`, or
 	// empty for the provider's default. Every formation makes two model calls, and
 	// reasoning is billed by the provider as output.
@@ -6097,7 +6183,7 @@ type FormationModel struct {
 
 func (x *FormationModel) Reset() {
 	*x = FormationModel{}
-	mi := &file_jennah_agent_v1_memory_proto_msgTypes[63]
+	mi := &file_jennah_agent_v1_memory_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6109,7 +6195,7 @@ func (x *FormationModel) String() string {
 func (*FormationModel) ProtoMessage() {}
 
 func (x *FormationModel) ProtoReflect() protoreflect.Message {
-	mi := &file_jennah_agent_v1_memory_proto_msgTypes[63]
+	mi := &file_jennah_agent_v1_memory_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6122,7 +6208,7 @@ func (x *FormationModel) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FormationModel.ProtoReflect.Descriptor instead.
 func (*FormationModel) Descriptor() ([]byte, []int) {
-	return file_jennah_agent_v1_memory_proto_rawDescGZIP(), []int{63}
+	return file_jennah_agent_v1_memory_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *FormationModel) GetProvider() FormationModelProvider {
@@ -6149,6 +6235,13 @@ func (x *FormationModel) GetVertex() *VertexFormationModel {
 func (x *FormationModel) GetAnthropic() *AnthropicFormationModel {
 	if x != nil {
 		return x.Anthropic
+	}
+	return nil
+}
+
+func (x *FormationModel) GetOpenaiCompatible() *OpenAICompatibleFormationModel {
+	if x != nil {
+		return x.OpenaiCompatible
 	}
 	return nil
 }
@@ -6191,7 +6284,7 @@ type PrepareFormationModelRequest struct {
 
 func (x *PrepareFormationModelRequest) Reset() {
 	*x = PrepareFormationModelRequest{}
-	mi := &file_jennah_agent_v1_memory_proto_msgTypes[64]
+	mi := &file_jennah_agent_v1_memory_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6203,7 +6296,7 @@ func (x *PrepareFormationModelRequest) String() string {
 func (*PrepareFormationModelRequest) ProtoMessage() {}
 
 func (x *PrepareFormationModelRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_jennah_agent_v1_memory_proto_msgTypes[64]
+	mi := &file_jennah_agent_v1_memory_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6216,7 +6309,7 @@ func (x *PrepareFormationModelRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PrepareFormationModelRequest.ProtoReflect.Descriptor instead.
 func (*PrepareFormationModelRequest) Descriptor() ([]byte, []int) {
-	return file_jennah_agent_v1_memory_proto_rawDescGZIP(), []int{64}
+	return file_jennah_agent_v1_memory_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *PrepareFormationModelRequest) GetProvider() FormationModelProvider {
@@ -6240,7 +6333,7 @@ type PrepareFormationModelResponse struct {
 
 func (x *PrepareFormationModelResponse) Reset() {
 	*x = PrepareFormationModelResponse{}
-	mi := &file_jennah_agent_v1_memory_proto_msgTypes[65]
+	mi := &file_jennah_agent_v1_memory_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6252,7 +6345,7 @@ func (x *PrepareFormationModelResponse) String() string {
 func (*PrepareFormationModelResponse) ProtoMessage() {}
 
 func (x *PrepareFormationModelResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_jennah_agent_v1_memory_proto_msgTypes[65]
+	mi := &file_jennah_agent_v1_memory_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6265,7 +6358,7 @@ func (x *PrepareFormationModelResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PrepareFormationModelResponse.ProtoReflect.Descriptor instead.
 func (*PrepareFormationModelResponse) Descriptor() ([]byte, []int) {
-	return file_jennah_agent_v1_memory_proto_rawDescGZIP(), []int{65}
+	return file_jennah_agent_v1_memory_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *PrepareFormationModelResponse) GetProvider() FormationModelProvider {
@@ -6300,7 +6393,7 @@ type SetFormationModelRequest struct {
 
 func (x *SetFormationModelRequest) Reset() {
 	*x = SetFormationModelRequest{}
-	mi := &file_jennah_agent_v1_memory_proto_msgTypes[66]
+	mi := &file_jennah_agent_v1_memory_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6312,7 +6405,7 @@ func (x *SetFormationModelRequest) String() string {
 func (*SetFormationModelRequest) ProtoMessage() {}
 
 func (x *SetFormationModelRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_jennah_agent_v1_memory_proto_msgTypes[66]
+	mi := &file_jennah_agent_v1_memory_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6325,7 +6418,7 @@ func (x *SetFormationModelRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetFormationModelRequest.ProtoReflect.Descriptor instead.
 func (*SetFormationModelRequest) Descriptor() ([]byte, []int) {
-	return file_jennah_agent_v1_memory_proto_rawDescGZIP(), []int{66}
+	return file_jennah_agent_v1_memory_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *SetFormationModelRequest) GetModel() *FormationModel {
@@ -6346,7 +6439,7 @@ type SetFormationModelResponse struct {
 
 func (x *SetFormationModelResponse) Reset() {
 	*x = SetFormationModelResponse{}
-	mi := &file_jennah_agent_v1_memory_proto_msgTypes[67]
+	mi := &file_jennah_agent_v1_memory_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6358,7 +6451,7 @@ func (x *SetFormationModelResponse) String() string {
 func (*SetFormationModelResponse) ProtoMessage() {}
 
 func (x *SetFormationModelResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_jennah_agent_v1_memory_proto_msgTypes[67]
+	mi := &file_jennah_agent_v1_memory_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6371,7 +6464,7 @@ func (x *SetFormationModelResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetFormationModelResponse.ProtoReflect.Descriptor instead.
 func (*SetFormationModelResponse) Descriptor() ([]byte, []int) {
-	return file_jennah_agent_v1_memory_proto_rawDescGZIP(), []int{67}
+	return file_jennah_agent_v1_memory_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *SetFormationModelResponse) GetModel() *FormationModel {
@@ -6390,7 +6483,7 @@ type GetFormationModelRequest struct {
 
 func (x *GetFormationModelRequest) Reset() {
 	*x = GetFormationModelRequest{}
-	mi := &file_jennah_agent_v1_memory_proto_msgTypes[68]
+	mi := &file_jennah_agent_v1_memory_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6402,7 +6495,7 @@ func (x *GetFormationModelRequest) String() string {
 func (*GetFormationModelRequest) ProtoMessage() {}
 
 func (x *GetFormationModelRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_jennah_agent_v1_memory_proto_msgTypes[68]
+	mi := &file_jennah_agent_v1_memory_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6415,7 +6508,7 @@ func (x *GetFormationModelRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetFormationModelRequest.ProtoReflect.Descriptor instead.
 func (*GetFormationModelRequest) Descriptor() ([]byte, []int) {
-	return file_jennah_agent_v1_memory_proto_rawDescGZIP(), []int{68}
+	return file_jennah_agent_v1_memory_proto_rawDescGZIP(), []int{69}
 }
 
 // Response message for the MemoryService.GetFormationModel rpc.
@@ -6434,7 +6527,7 @@ type GetFormationModelResponse struct {
 
 func (x *GetFormationModelResponse) Reset() {
 	*x = GetFormationModelResponse{}
-	mi := &file_jennah_agent_v1_memory_proto_msgTypes[69]
+	mi := &file_jennah_agent_v1_memory_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6446,7 +6539,7 @@ func (x *GetFormationModelResponse) String() string {
 func (*GetFormationModelResponse) ProtoMessage() {}
 
 func (x *GetFormationModelResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_jennah_agent_v1_memory_proto_msgTypes[69]
+	mi := &file_jennah_agent_v1_memory_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6459,7 +6552,7 @@ func (x *GetFormationModelResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetFormationModelResponse.ProtoReflect.Descriptor instead.
 func (*GetFormationModelResponse) Descriptor() ([]byte, []int) {
-	return file_jennah_agent_v1_memory_proto_rawDescGZIP(), []int{69}
+	return file_jennah_agent_v1_memory_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *GetFormationModelResponse) GetModel() *FormationModel {
@@ -6492,7 +6585,7 @@ type RemoveFormationModelRequest struct {
 
 func (x *RemoveFormationModelRequest) Reset() {
 	*x = RemoveFormationModelRequest{}
-	mi := &file_jennah_agent_v1_memory_proto_msgTypes[70]
+	mi := &file_jennah_agent_v1_memory_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6504,7 +6597,7 @@ func (x *RemoveFormationModelRequest) String() string {
 func (*RemoveFormationModelRequest) ProtoMessage() {}
 
 func (x *RemoveFormationModelRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_jennah_agent_v1_memory_proto_msgTypes[70]
+	mi := &file_jennah_agent_v1_memory_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6517,7 +6610,7 @@ func (x *RemoveFormationModelRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveFormationModelRequest.ProtoReflect.Descriptor instead.
 func (*RemoveFormationModelRequest) Descriptor() ([]byte, []int) {
-	return file_jennah_agent_v1_memory_proto_rawDescGZIP(), []int{70}
+	return file_jennah_agent_v1_memory_proto_rawDescGZIP(), []int{71}
 }
 
 // Response message for the MemoryService.RemoveFormationModel rpc.
@@ -6531,7 +6624,7 @@ type RemoveFormationModelResponse struct {
 
 func (x *RemoveFormationModelResponse) Reset() {
 	*x = RemoveFormationModelResponse{}
-	mi := &file_jennah_agent_v1_memory_proto_msgTypes[71]
+	mi := &file_jennah_agent_v1_memory_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6543,7 +6636,7 @@ func (x *RemoveFormationModelResponse) String() string {
 func (*RemoveFormationModelResponse) ProtoMessage() {}
 
 func (x *RemoveFormationModelResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_jennah_agent_v1_memory_proto_msgTypes[71]
+	mi := &file_jennah_agent_v1_memory_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6556,7 +6649,7 @@ func (x *RemoveFormationModelResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveFormationModelResponse.ProtoReflect.Descriptor instead.
 func (*RemoveFormationModelResponse) Descriptor() ([]byte, []int) {
-	return file_jennah_agent_v1_memory_proto_rawDescGZIP(), []int{71}
+	return file_jennah_agent_v1_memory_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *RemoveFormationModelResponse) GetRemoved() bool {
@@ -6575,7 +6668,7 @@ type CheckFormationModelRequest struct {
 
 func (x *CheckFormationModelRequest) Reset() {
 	*x = CheckFormationModelRequest{}
-	mi := &file_jennah_agent_v1_memory_proto_msgTypes[72]
+	mi := &file_jennah_agent_v1_memory_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6587,7 +6680,7 @@ func (x *CheckFormationModelRequest) String() string {
 func (*CheckFormationModelRequest) ProtoMessage() {}
 
 func (x *CheckFormationModelRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_jennah_agent_v1_memory_proto_msgTypes[72]
+	mi := &file_jennah_agent_v1_memory_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6600,7 +6693,7 @@ func (x *CheckFormationModelRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckFormationModelRequest.ProtoReflect.Descriptor instead.
 func (*CheckFormationModelRequest) Descriptor() ([]byte, []int) {
-	return file_jennah_agent_v1_memory_proto_rawDescGZIP(), []int{72}
+	return file_jennah_agent_v1_memory_proto_rawDescGZIP(), []int{73}
 }
 
 // Response message for the MemoryService.CheckFormationModel rpc.
@@ -6623,7 +6716,7 @@ type CheckFormationModelResponse struct {
 
 func (x *CheckFormationModelResponse) Reset() {
 	*x = CheckFormationModelResponse{}
-	mi := &file_jennah_agent_v1_memory_proto_msgTypes[73]
+	mi := &file_jennah_agent_v1_memory_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6635,7 +6728,7 @@ func (x *CheckFormationModelResponse) String() string {
 func (*CheckFormationModelResponse) ProtoMessage() {}
 
 func (x *CheckFormationModelResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_jennah_agent_v1_memory_proto_msgTypes[73]
+	mi := &file_jennah_agent_v1_memory_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6648,7 +6741,7 @@ func (x *CheckFormationModelResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckFormationModelResponse.ProtoReflect.Descriptor instead.
 func (*CheckFormationModelResponse) Descriptor() ([]byte, []int) {
-	return file_jennah_agent_v1_memory_proto_rawDescGZIP(), []int{73}
+	return file_jennah_agent_v1_memory_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *CheckFormationModelResponse) GetOk() bool {
@@ -7074,12 +7167,19 @@ const file_jennah_agent_v1_memory_proto_rawDesc = "" +
 	"\rinference_geo\x18\x02 \x01(\tR\finferenceGeo\x12\x17\n" +
 	"\aapi_key\x18\x03 \x01(\tR\x06apiKey\x12 \n" +
 	"\fapi_key_hint\x18\x04 \x01(\tR\n" +
-	"apiKeyHint\"\xd9\x03\n" +
+	"apiKeyHint\"\x8c\x01\n" +
+	"\x1eOpenAICompatibleFormationModel\x12\x19\n" +
+	"\bbase_url\x18\x01 \x01(\tR\abaseUrl\x12\x14\n" +
+	"\x05model\x18\x02 \x01(\tR\x05model\x12\x17\n" +
+	"\aapi_key\x18\x03 \x01(\tR\x06apiKey\x12 \n" +
+	"\fapi_key_hint\x18\x04 \x01(\tR\n" +
+	"apiKeyHint\"\xba\x04\n" +
 	"\x0eFormationModel\x12F\n" +
 	"\bprovider\x18\x01 \x01(\x0e2*.jennahapi.agent.v1.FormationModelProviderR\bprovider\x12C\n" +
 	"\abedrock\x18\x02 \x01(\v2).jennahapi.agent.v1.BedrockFormationModelR\abedrock\x12@\n" +
 	"\x06vertex\x18\x03 \x01(\v2(.jennahapi.agent.v1.VertexFormationModelR\x06vertex\x12I\n" +
-	"\tanthropic\x18\b \x01(\v2+.jennahapi.agent.v1.AnthropicFormationModelR\tanthropic\x12%\n" +
+	"\tanthropic\x18\b \x01(\v2+.jennahapi.agent.v1.AnthropicFormationModelR\tanthropic\x12_\n" +
+	"\x11openai_compatible\x18\t \x01(\v22.jennahapi.agent.v1.OpenAICompatibleFormationModelR\x10openaiCompatible\x12%\n" +
 	"\x0ethinking_level\x18\x04 \x01(\tR\rthinkingLevel\x12*\n" +
 	"\x11max_output_tokens\x18\x05 \x01(\x05R\x0fmaxOutputTokens\x12;\n" +
 	"\vupdate_time\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
@@ -7148,12 +7248,13 @@ const file_jennah_agent_v1_memory_proto_rawDesc = "" +
 	"\x18FORMATION_STATE_ACCEPTED\x10\x01\x12\x1b\n" +
 	"\x17FORMATION_STATE_RUNNING\x10\x02\x12\x1c\n" +
 	"\x18FORMATION_STATE_FINISHED\x10\x03\x12\x1a\n" +
-	"\x16FORMATION_STATE_FAILED\x10\x04*\xb5\x01\n" +
+	"\x16FORMATION_STATE_FAILED\x10\x04*\xe5\x01\n" +
 	"\x16FormationModelProvider\x12(\n" +
 	"$FORMATION_MODEL_PROVIDER_UNSPECIFIED\x10\x00\x12$\n" +
 	" FORMATION_MODEL_PROVIDER_BEDROCK\x10\x01\x12#\n" +
 	"\x1fFORMATION_MODEL_PROVIDER_VERTEX\x10\x02\x12&\n" +
-	"\"FORMATION_MODEL_PROVIDER_ANTHROPIC\x10\x032\x99\x15\n" +
+	"\"FORMATION_MODEL_PROVIDER_ANTHROPIC\x10\x03\x12.\n" +
+	"*FORMATION_MODEL_PROVIDER_OPENAI_COMPATIBLE\x10\x042\x99\x15\n" +
 	"\rMemoryService\x12\xbb\x01\n" +
 	"\fCommitMemory\x12'.jennahapi.agent.v1.CommitMemoryRequest\x1a(.jennahapi.agent.v1.CommitMemoryResponse\"X\x82\xd3\xe4\x93\x02R:\x01*Z(:\x01*\"#/v1/scopes/{scope_id}/memory:commit\"#/v1/agents/{scope_id}/memory:commit\x12\xb6\x01\n" +
 	"\vQueryMemory\x12&.jennahapi.agent.v1.QueryMemoryRequest\x1a'.jennahapi.agent.v1.QueryMemoryResponse\"V\x82\xd3\xe4\x93\x02P:\x01*Z':\x01*\"\"/v1/scopes/{scope_id}/memory:query\"\"/v1/agents/{scope_id}/memory:query\x12\xc0\x01\n" +
@@ -7186,7 +7287,7 @@ func file_jennah_agent_v1_memory_proto_rawDescGZIP() []byte {
 }
 
 var file_jennah_agent_v1_memory_proto_enumTypes = make([]protoimpl.EnumInfo, 10)
-var file_jennah_agent_v1_memory_proto_msgTypes = make([]protoimpl.MessageInfo, 80)
+var file_jennah_agent_v1_memory_proto_msgTypes = make([]protoimpl.MessageInfo, 81)
 var file_jennah_agent_v1_memory_proto_goTypes = []any{
 	(FusionDirection)(0),                    // 0: jennahapi.agent.v1.FusionDirection
 	(RetrievalMode)(0),                      // 1: jennahapi.agent.v1.RetrievalMode
@@ -7261,127 +7362,128 @@ var file_jennah_agent_v1_memory_proto_goTypes = []any{
 	(*BedrockFormationModel)(nil),           // 70: jennahapi.agent.v1.BedrockFormationModel
 	(*VertexFormationModel)(nil),            // 71: jennahapi.agent.v1.VertexFormationModel
 	(*AnthropicFormationModel)(nil),         // 72: jennahapi.agent.v1.AnthropicFormationModel
-	(*FormationModel)(nil),                  // 73: jennahapi.agent.v1.FormationModel
-	(*PrepareFormationModelRequest)(nil),    // 74: jennahapi.agent.v1.PrepareFormationModelRequest
-	(*PrepareFormationModelResponse)(nil),   // 75: jennahapi.agent.v1.PrepareFormationModelResponse
-	(*SetFormationModelRequest)(nil),        // 76: jennahapi.agent.v1.SetFormationModelRequest
-	(*SetFormationModelResponse)(nil),       // 77: jennahapi.agent.v1.SetFormationModelResponse
-	(*GetFormationModelRequest)(nil),        // 78: jennahapi.agent.v1.GetFormationModelRequest
-	(*GetFormationModelResponse)(nil),       // 79: jennahapi.agent.v1.GetFormationModelResponse
-	(*RemoveFormationModelRequest)(nil),     // 80: jennahapi.agent.v1.RemoveFormationModelRequest
-	(*RemoveFormationModelResponse)(nil),    // 81: jennahapi.agent.v1.RemoveFormationModelResponse
-	(*CheckFormationModelRequest)(nil),      // 82: jennahapi.agent.v1.CheckFormationModelRequest
-	(*CheckFormationModelResponse)(nil),     // 83: jennahapi.agent.v1.CheckFormationModelResponse
-	nil,                                     // 84: jennahapi.agent.v1.ExecutionLogStep.MetadataEntry
-	nil,                                     // 85: jennahapi.agent.v1.VectorChunk.MetadataEntry
-	nil,                                     // 86: jennahapi.agent.v1.GraphNode.MetadataEntry
-	nil,                                     // 87: jennahapi.agent.v1.GraphEdge.MetadataEntry
-	nil,                                     // 88: jennahapi.agent.v1.SemanticMatch.MetadataEntry
-	nil,                                     // 89: jennahapi.agent.v1.VectorChunkInfo.MetadataEntry
-	(*timestamppb.Timestamp)(nil),           // 90: google.protobuf.Timestamp
-	(*structpb.Struct)(nil),                 // 91: google.protobuf.Struct
-	(*structpb.Value)(nil),                  // 92: google.protobuf.Value
+	(*OpenAICompatibleFormationModel)(nil),  // 73: jennahapi.agent.v1.OpenAICompatibleFormationModel
+	(*FormationModel)(nil),                  // 74: jennahapi.agent.v1.FormationModel
+	(*PrepareFormationModelRequest)(nil),    // 75: jennahapi.agent.v1.PrepareFormationModelRequest
+	(*PrepareFormationModelResponse)(nil),   // 76: jennahapi.agent.v1.PrepareFormationModelResponse
+	(*SetFormationModelRequest)(nil),        // 77: jennahapi.agent.v1.SetFormationModelRequest
+	(*SetFormationModelResponse)(nil),       // 78: jennahapi.agent.v1.SetFormationModelResponse
+	(*GetFormationModelRequest)(nil),        // 79: jennahapi.agent.v1.GetFormationModelRequest
+	(*GetFormationModelResponse)(nil),       // 80: jennahapi.agent.v1.GetFormationModelResponse
+	(*RemoveFormationModelRequest)(nil),     // 81: jennahapi.agent.v1.RemoveFormationModelRequest
+	(*RemoveFormationModelResponse)(nil),    // 82: jennahapi.agent.v1.RemoveFormationModelResponse
+	(*CheckFormationModelRequest)(nil),      // 83: jennahapi.agent.v1.CheckFormationModelRequest
+	(*CheckFormationModelResponse)(nil),     // 84: jennahapi.agent.v1.CheckFormationModelResponse
+	nil,                                     // 85: jennahapi.agent.v1.ExecutionLogStep.MetadataEntry
+	nil,                                     // 86: jennahapi.agent.v1.VectorChunk.MetadataEntry
+	nil,                                     // 87: jennahapi.agent.v1.GraphNode.MetadataEntry
+	nil,                                     // 88: jennahapi.agent.v1.GraphEdge.MetadataEntry
+	nil,                                     // 89: jennahapi.agent.v1.SemanticMatch.MetadataEntry
+	nil,                                     // 90: jennahapi.agent.v1.VectorChunkInfo.MetadataEntry
+	(*timestamppb.Timestamp)(nil),           // 91: google.protobuf.Timestamp
+	(*structpb.Struct)(nil),                 // 92: google.protobuf.Struct
+	(*structpb.Value)(nil),                  // 93: google.protobuf.Value
 }
 var file_jennah_agent_v1_memory_proto_depIdxs = []int32{
 	11,  // 0: jennahapi.agent.v1.CommitMemoryRequest.log:type_name -> jennahapi.agent.v1.ExecutionLogStep
 	12,  // 1: jennahapi.agent.v1.CommitMemoryRequest.vectors:type_name -> jennahapi.agent.v1.VectorChunk
 	13,  // 2: jennahapi.agent.v1.CommitMemoryRequest.graph:type_name -> jennahapi.agent.v1.GraphWrite
 	14,  // 3: jennahapi.agent.v1.CommitMemoryRequest.supersessions:type_name -> jennahapi.agent.v1.SupersessionWrite
-	90,  // 4: jennahapi.agent.v1.ExecutionLogStep.timestamp:type_name -> google.protobuf.Timestamp
-	84,  // 5: jennahapi.agent.v1.ExecutionLogStep.metadata:type_name -> jennahapi.agent.v1.ExecutionLogStep.MetadataEntry
-	85,  // 6: jennahapi.agent.v1.VectorChunk.metadata:type_name -> jennahapi.agent.v1.VectorChunk.MetadataEntry
-	90,  // 7: jennahapi.agent.v1.VectorChunk.valid_at:type_name -> google.protobuf.Timestamp
-	90,  // 8: jennahapi.agent.v1.VectorChunk.invalid_at:type_name -> google.protobuf.Timestamp
+	91,  // 4: jennahapi.agent.v1.ExecutionLogStep.timestamp:type_name -> google.protobuf.Timestamp
+	85,  // 5: jennahapi.agent.v1.ExecutionLogStep.metadata:type_name -> jennahapi.agent.v1.ExecutionLogStep.MetadataEntry
+	86,  // 6: jennahapi.agent.v1.VectorChunk.metadata:type_name -> jennahapi.agent.v1.VectorChunk.MetadataEntry
+	91,  // 7: jennahapi.agent.v1.VectorChunk.valid_at:type_name -> google.protobuf.Timestamp
+	91,  // 8: jennahapi.agent.v1.VectorChunk.invalid_at:type_name -> google.protobuf.Timestamp
 	17,  // 9: jennahapi.agent.v1.GraphWrite.nodes:type_name -> jennahapi.agent.v1.GraphNode
 	18,  // 10: jennahapi.agent.v1.GraphWrite.edges:type_name -> jennahapi.agent.v1.GraphEdge
 	15,  // 11: jennahapi.agent.v1.SupersessionWrite.edges:type_name -> jennahapi.agent.v1.EdgeSupersession
 	16,  // 12: jennahapi.agent.v1.SupersessionWrite.chunks:type_name -> jennahapi.agent.v1.ChunkSupersession
 	18,  // 13: jennahapi.agent.v1.EdgeSupersession.new_edge:type_name -> jennahapi.agent.v1.GraphEdge
 	12,  // 14: jennahapi.agent.v1.ChunkSupersession.new_chunk:type_name -> jennahapi.agent.v1.VectorChunk
-	91,  // 15: jennahapi.agent.v1.GraphNode.properties:type_name -> google.protobuf.Struct
-	90,  // 16: jennahapi.agent.v1.GraphNode.updated_at:type_name -> google.protobuf.Timestamp
-	86,  // 17: jennahapi.agent.v1.GraphNode.metadata:type_name -> jennahapi.agent.v1.GraphNode.MetadataEntry
-	91,  // 18: jennahapi.agent.v1.GraphEdge.properties:type_name -> google.protobuf.Struct
-	90,  // 19: jennahapi.agent.v1.GraphEdge.updated_at:type_name -> google.protobuf.Timestamp
-	90,  // 20: jennahapi.agent.v1.GraphEdge.valid_at:type_name -> google.protobuf.Timestamp
-	90,  // 21: jennahapi.agent.v1.GraphEdge.invalid_at:type_name -> google.protobuf.Timestamp
-	87,  // 22: jennahapi.agent.v1.GraphEdge.metadata:type_name -> jennahapi.agent.v1.GraphEdge.MetadataEntry
-	90,  // 23: jennahapi.agent.v1.CommitMemoryResponse.commit_timestamp:type_name -> google.protobuf.Timestamp
+	92,  // 15: jennahapi.agent.v1.GraphNode.properties:type_name -> google.protobuf.Struct
+	91,  // 16: jennahapi.agent.v1.GraphNode.updated_at:type_name -> google.protobuf.Timestamp
+	87,  // 17: jennahapi.agent.v1.GraphNode.metadata:type_name -> jennahapi.agent.v1.GraphNode.MetadataEntry
+	92,  // 18: jennahapi.agent.v1.GraphEdge.properties:type_name -> google.protobuf.Struct
+	91,  // 19: jennahapi.agent.v1.GraphEdge.updated_at:type_name -> google.protobuf.Timestamp
+	91,  // 20: jennahapi.agent.v1.GraphEdge.valid_at:type_name -> google.protobuf.Timestamp
+	91,  // 21: jennahapi.agent.v1.GraphEdge.invalid_at:type_name -> google.protobuf.Timestamp
+	88,  // 22: jennahapi.agent.v1.GraphEdge.metadata:type_name -> jennahapi.agent.v1.GraphEdge.MetadataEntry
+	91,  // 23: jennahapi.agent.v1.CommitMemoryResponse.commit_timestamp:type_name -> google.protobuf.Timestamp
 	21,  // 24: jennahapi.agent.v1.QueryMemoryRequest.semantic:type_name -> jennahapi.agent.v1.SemanticQuery
 	23,  // 25: jennahapi.agent.v1.QueryMemoryRequest.graph:type_name -> jennahapi.agent.v1.GraphQuery
 	27,  // 26: jennahapi.agent.v1.QueryMemoryRequest.log:type_name -> jennahapi.agent.v1.LogQuery
 	0,   // 27: jennahapi.agent.v1.QueryMemoryRequest.fusion_direction:type_name -> jennahapi.agent.v1.FusionDirection
-	90,  // 28: jennahapi.agent.v1.QueryMemoryRequest.as_of:type_name -> google.protobuf.Timestamp
+	91,  // 28: jennahapi.agent.v1.QueryMemoryRequest.as_of:type_name -> google.protobuf.Timestamp
 	22,  // 29: jennahapi.agent.v1.SemanticQuery.filters:type_name -> jennahapi.agent.v1.MetadataFilter
-	90,  // 30: jennahapi.agent.v1.SemanticQuery.as_of_valid:type_name -> google.protobuf.Timestamp
-	90,  // 31: jennahapi.agent.v1.SemanticQuery.as_of_tx:type_name -> google.protobuf.Timestamp
+	91,  // 30: jennahapi.agent.v1.SemanticQuery.as_of_valid:type_name -> google.protobuf.Timestamp
+	91,  // 31: jennahapi.agent.v1.SemanticQuery.as_of_tx:type_name -> google.protobuf.Timestamp
 	1,   // 32: jennahapi.agent.v1.SemanticQuery.retrieval_mode:type_name -> jennahapi.agent.v1.RetrievalMode
 	9,   // 33: jennahapi.agent.v1.MetadataFilter.operator:type_name -> jennahapi.agent.v1.MetadataFilter.Operator
 	24,  // 34: jennahapi.agent.v1.GraphQuery.start:type_name -> jennahapi.agent.v1.GraphNodeMatch
 	25,  // 35: jennahapi.agent.v1.GraphQuery.steps:type_name -> jennahapi.agent.v1.GraphStep
-	90,  // 36: jennahapi.agent.v1.GraphQuery.as_of_valid:type_name -> google.protobuf.Timestamp
-	90,  // 37: jennahapi.agent.v1.GraphQuery.as_of_tx:type_name -> google.protobuf.Timestamp
+	91,  // 36: jennahapi.agent.v1.GraphQuery.as_of_valid:type_name -> google.protobuf.Timestamp
+	91,  // 37: jennahapi.agent.v1.GraphQuery.as_of_tx:type_name -> google.protobuf.Timestamp
 	26,  // 38: jennahapi.agent.v1.GraphNodeMatch.filters:type_name -> jennahapi.agent.v1.PropertyFilter
 	22,  // 39: jennahapi.agent.v1.GraphNodeMatch.metadata:type_name -> jennahapi.agent.v1.MetadataFilter
 	3,   // 40: jennahapi.agent.v1.GraphStep.direction:type_name -> jennahapi.agent.v1.GraphDirection
 	24,  // 41: jennahapi.agent.v1.GraphStep.node:type_name -> jennahapi.agent.v1.GraphNodeMatch
 	22,  // 42: jennahapi.agent.v1.GraphStep.metadata:type_name -> jennahapi.agent.v1.MetadataFilter
-	92,  // 43: jennahapi.agent.v1.PropertyFilter.value:type_name -> google.protobuf.Value
-	90,  // 44: jennahapi.agent.v1.LogQuery.since:type_name -> google.protobuf.Timestamp
+	93,  // 43: jennahapi.agent.v1.PropertyFilter.value:type_name -> google.protobuf.Value
+	91,  // 44: jennahapi.agent.v1.LogQuery.since:type_name -> google.protobuf.Timestamp
 	22,  // 45: jennahapi.agent.v1.LogQuery.metadata:type_name -> jennahapi.agent.v1.MetadataFilter
 	29,  // 46: jennahapi.agent.v1.QueryMemoryResponse.semantic:type_name -> jennahapi.agent.v1.SemanticResult
 	31,  // 47: jennahapi.agent.v1.QueryMemoryResponse.graph:type_name -> jennahapi.agent.v1.GraphResult
 	32,  // 48: jennahapi.agent.v1.QueryMemoryResponse.log:type_name -> jennahapi.agent.v1.LogResult
 	33,  // 49: jennahapi.agent.v1.QueryMemoryResponse.fused:type_name -> jennahapi.agent.v1.FusedResult
-	90,  // 50: jennahapi.agent.v1.QueryMemoryResponse.read_timestamp:type_name -> google.protobuf.Timestamp
+	91,  // 50: jennahapi.agent.v1.QueryMemoryResponse.read_timestamp:type_name -> google.protobuf.Timestamp
 	30,  // 51: jennahapi.agent.v1.SemanticResult.matches:type_name -> jennahapi.agent.v1.SemanticMatch
-	88,  // 52: jennahapi.agent.v1.SemanticMatch.metadata:type_name -> jennahapi.agent.v1.SemanticMatch.MetadataEntry
+	89,  // 52: jennahapi.agent.v1.SemanticMatch.metadata:type_name -> jennahapi.agent.v1.SemanticMatch.MetadataEntry
 	2,   // 53: jennahapi.agent.v1.SemanticMatch.channels:type_name -> jennahapi.agent.v1.RetrievalChannel
-	90,  // 54: jennahapi.agent.v1.SemanticMatch.valid_at:type_name -> google.protobuf.Timestamp
-	90,  // 55: jennahapi.agent.v1.SemanticMatch.invalid_at:type_name -> google.protobuf.Timestamp
-	91,  // 56: jennahapi.agent.v1.GraphResult.rows:type_name -> google.protobuf.Struct
+	91,  // 54: jennahapi.agent.v1.SemanticMatch.valid_at:type_name -> google.protobuf.Timestamp
+	91,  // 55: jennahapi.agent.v1.SemanticMatch.invalid_at:type_name -> google.protobuf.Timestamp
+	92,  // 56: jennahapi.agent.v1.GraphResult.rows:type_name -> google.protobuf.Struct
 	11,  // 57: jennahapi.agent.v1.LogResult.steps:type_name -> jennahapi.agent.v1.ExecutionLogStep
-	91,  // 58: jennahapi.agent.v1.FusedResult.items:type_name -> google.protobuf.Struct
+	92,  // 58: jennahapi.agent.v1.FusedResult.items:type_name -> google.protobuf.Struct
 	35,  // 59: jennahapi.agent.v1.InspectMemoryRequest.vectors:type_name -> jennahapi.agent.v1.InspectVectors
 	36,  // 60: jennahapi.agent.v1.InspectMemoryRequest.graph:type_name -> jennahapi.agent.v1.InspectGraph
 	37,  // 61: jennahapi.agent.v1.InspectMemoryRequest.log:type_name -> jennahapi.agent.v1.InspectLog
-	90,  // 62: jennahapi.agent.v1.InspectMemoryRequest.as_of:type_name -> google.protobuf.Timestamp
-	90,  // 63: jennahapi.agent.v1.InspectLog.since:type_name -> google.protobuf.Timestamp
+	91,  // 62: jennahapi.agent.v1.InspectMemoryRequest.as_of:type_name -> google.protobuf.Timestamp
+	91,  // 63: jennahapi.agent.v1.InspectLog.since:type_name -> google.protobuf.Timestamp
 	39,  // 64: jennahapi.agent.v1.InspectMemoryResponse.vectors:type_name -> jennahapi.agent.v1.VectorInspectResult
 	41,  // 65: jennahapi.agent.v1.InspectMemoryResponse.graph:type_name -> jennahapi.agent.v1.GraphInspectResult
 	32,  // 66: jennahapi.agent.v1.InspectMemoryResponse.log:type_name -> jennahapi.agent.v1.LogResult
-	90,  // 67: jennahapi.agent.v1.InspectMemoryResponse.read_timestamp:type_name -> google.protobuf.Timestamp
+	91,  // 67: jennahapi.agent.v1.InspectMemoryResponse.read_timestamp:type_name -> google.protobuf.Timestamp
 	40,  // 68: jennahapi.agent.v1.VectorInspectResult.chunks:type_name -> jennahapi.agent.v1.VectorChunkInfo
-	90,  // 69: jennahapi.agent.v1.VectorChunkInfo.updated_at:type_name -> google.protobuf.Timestamp
-	89,  // 70: jennahapi.agent.v1.VectorChunkInfo.metadata:type_name -> jennahapi.agent.v1.VectorChunkInfo.MetadataEntry
-	90,  // 71: jennahapi.agent.v1.VectorChunkInfo.valid_at:type_name -> google.protobuf.Timestamp
-	90,  // 72: jennahapi.agent.v1.VectorChunkInfo.invalid_at:type_name -> google.protobuf.Timestamp
-	90,  // 73: jennahapi.agent.v1.VectorChunkInfo.asserted_at:type_name -> google.protobuf.Timestamp
-	90,  // 74: jennahapi.agent.v1.VectorChunkInfo.expired_at:type_name -> google.protobuf.Timestamp
+	91,  // 69: jennahapi.agent.v1.VectorChunkInfo.updated_at:type_name -> google.protobuf.Timestamp
+	90,  // 70: jennahapi.agent.v1.VectorChunkInfo.metadata:type_name -> jennahapi.agent.v1.VectorChunkInfo.MetadataEntry
+	91,  // 71: jennahapi.agent.v1.VectorChunkInfo.valid_at:type_name -> google.protobuf.Timestamp
+	91,  // 72: jennahapi.agent.v1.VectorChunkInfo.invalid_at:type_name -> google.protobuf.Timestamp
+	91,  // 73: jennahapi.agent.v1.VectorChunkInfo.asserted_at:type_name -> google.protobuf.Timestamp
+	91,  // 74: jennahapi.agent.v1.VectorChunkInfo.expired_at:type_name -> google.protobuf.Timestamp
 	17,  // 75: jennahapi.agent.v1.GraphInspectResult.nodes:type_name -> jennahapi.agent.v1.GraphNode
 	18,  // 76: jennahapi.agent.v1.GraphInspectResult.edges:type_name -> jennahapi.agent.v1.GraphEdge
 	18,  // 77: jennahapi.agent.v1.SupersedeEdgeRequest.new_edge:type_name -> jennahapi.agent.v1.GraphEdge
-	90,  // 78: jennahapi.agent.v1.SupersedeEdgeResponse.commit_timestamp:type_name -> google.protobuf.Timestamp
+	91,  // 78: jennahapi.agent.v1.SupersedeEdgeResponse.commit_timestamp:type_name -> google.protobuf.Timestamp
 	12,  // 79: jennahapi.agent.v1.SupersedeChunkRequest.new_chunk:type_name -> jennahapi.agent.v1.VectorChunk
-	90,  // 80: jennahapi.agent.v1.SupersedeChunkResponse.commit_timestamp:type_name -> google.protobuf.Timestamp
+	91,  // 80: jennahapi.agent.v1.SupersedeChunkResponse.commit_timestamp:type_name -> google.protobuf.Timestamp
 	4,   // 81: jennahapi.agent.v1.ConversationTurn.role:type_name -> jennahapi.agent.v1.TurnRole
 	46,  // 82: jennahapi.agent.v1.ConversationTurn.tools:type_name -> jennahapi.agent.v1.ToolTrace
 	47,  // 83: jennahapi.agent.v1.FormMemoryRequest.turns:type_name -> jennahapi.agent.v1.ConversationTurn
-	90,  // 84: jennahapi.agent.v1.FormMemoryRequest.observed_at:type_name -> google.protobuf.Timestamp
+	91,  // 84: jennahapi.agent.v1.FormMemoryRequest.observed_at:type_name -> google.protobuf.Timestamp
 	5,   // 85: jennahapi.agent.v1.FormedCandidate.kind:type_name -> jennahapi.agent.v1.CandidateKind
 	6,   // 86: jennahapi.agent.v1.FormedCandidate.decision:type_name -> jennahapi.agent.v1.MemoryDecision
-	90,  // 87: jennahapi.agent.v1.FormMemoryResponse.commit_timestamp:type_name -> google.protobuf.Timestamp
+	91,  // 87: jennahapi.agent.v1.FormMemoryResponse.commit_timestamp:type_name -> google.protobuf.Timestamp
 	49,  // 88: jennahapi.agent.v1.FormMemoryResponse.candidates:type_name -> jennahapi.agent.v1.FormedCandidate
 	50,  // 89: jennahapi.agent.v1.FormMemoryResponse.redactions:type_name -> jennahapi.agent.v1.RedactionRecord
 	51,  // 90: jennahapi.agent.v1.FormMemoryResponse.summarized_structures:type_name -> jennahapi.agent.v1.SummarizedStructure
 	47,  // 91: jennahapi.agent.v1.SubmitFormationRequest.turns:type_name -> jennahapi.agent.v1.ConversationTurn
-	90,  // 92: jennahapi.agent.v1.SubmitFormationRequest.observed_at:type_name -> google.protobuf.Timestamp
+	91,  // 92: jennahapi.agent.v1.SubmitFormationRequest.observed_at:type_name -> google.protobuf.Timestamp
 	57,  // 93: jennahapi.agent.v1.SubmitFormationResponse.formation:type_name -> jennahapi.agent.v1.Formation
 	57,  // 94: jennahapi.agent.v1.GetFormationResponse.formation:type_name -> jennahapi.agent.v1.Formation
 	7,   // 95: jennahapi.agent.v1.Formation.state:type_name -> jennahapi.agent.v1.FormationState
 	52,  // 96: jennahapi.agent.v1.Formation.receipt:type_name -> jennahapi.agent.v1.FormMemoryResponse
-	90,  // 97: jennahapi.agent.v1.Formation.accepted_at:type_name -> google.protobuf.Timestamp
-	90,  // 98: jennahapi.agent.v1.Formation.finished_at:type_name -> google.protobuf.Timestamp
+	91,  // 97: jennahapi.agent.v1.Formation.accepted_at:type_name -> google.protobuf.Timestamp
+	91,  // 98: jennahapi.agent.v1.Formation.finished_at:type_name -> google.protobuf.Timestamp
 	59,  // 99: jennahapi.agent.v1.RelationType.signatures:type_name -> jennahapi.agent.v1.RelationSignature
 	58,  // 100: jennahapi.agent.v1.MemoryVocabulary.entity_classes:type_name -> jennahapi.agent.v1.EntityClass
 	60,  // 101: jennahapi.agent.v1.MemoryVocabulary.relation_types:type_name -> jennahapi.agent.v1.RelationType
@@ -7393,54 +7495,55 @@ var file_jennah_agent_v1_memory_proto_depIdxs = []int32{
 	70,  // 107: jennahapi.agent.v1.FormationModel.bedrock:type_name -> jennahapi.agent.v1.BedrockFormationModel
 	71,  // 108: jennahapi.agent.v1.FormationModel.vertex:type_name -> jennahapi.agent.v1.VertexFormationModel
 	72,  // 109: jennahapi.agent.v1.FormationModel.anthropic:type_name -> jennahapi.agent.v1.AnthropicFormationModel
-	90,  // 110: jennahapi.agent.v1.FormationModel.update_time:type_name -> google.protobuf.Timestamp
-	8,   // 111: jennahapi.agent.v1.PrepareFormationModelRequest.provider:type_name -> jennahapi.agent.v1.FormationModelProvider
-	8,   // 112: jennahapi.agent.v1.PrepareFormationModelResponse.provider:type_name -> jennahapi.agent.v1.FormationModelProvider
-	68,  // 113: jennahapi.agent.v1.PrepareFormationModelResponse.bedrock:type_name -> jennahapi.agent.v1.BedrockFormationModelSetup
-	69,  // 114: jennahapi.agent.v1.PrepareFormationModelResponse.vertex:type_name -> jennahapi.agent.v1.VertexFormationModelSetup
-	73,  // 115: jennahapi.agent.v1.SetFormationModelRequest.model:type_name -> jennahapi.agent.v1.FormationModel
-	73,  // 116: jennahapi.agent.v1.SetFormationModelResponse.model:type_name -> jennahapi.agent.v1.FormationModel
-	73,  // 117: jennahapi.agent.v1.GetFormationModelResponse.model:type_name -> jennahapi.agent.v1.FormationModel
-	68,  // 118: jennahapi.agent.v1.GetFormationModelResponse.bedrock_setup:type_name -> jennahapi.agent.v1.BedrockFormationModelSetup
-	69,  // 119: jennahapi.agent.v1.GetFormationModelResponse.vertex_setup:type_name -> jennahapi.agent.v1.VertexFormationModelSetup
-	73,  // 120: jennahapi.agent.v1.CheckFormationModelResponse.model:type_name -> jennahapi.agent.v1.FormationModel
-	10,  // 121: jennahapi.agent.v1.MemoryService.CommitMemory:input_type -> jennahapi.agent.v1.CommitMemoryRequest
-	20,  // 122: jennahapi.agent.v1.MemoryService.QueryMemory:input_type -> jennahapi.agent.v1.QueryMemoryRequest
-	34,  // 123: jennahapi.agent.v1.MemoryService.InspectMemory:input_type -> jennahapi.agent.v1.InspectMemoryRequest
-	42,  // 124: jennahapi.agent.v1.MemoryService.SupersedeEdge:input_type -> jennahapi.agent.v1.SupersedeEdgeRequest
-	44,  // 125: jennahapi.agent.v1.MemoryService.SupersedeChunk:input_type -> jennahapi.agent.v1.SupersedeChunkRequest
-	48,  // 126: jennahapi.agent.v1.MemoryService.FormMemory:input_type -> jennahapi.agent.v1.FormMemoryRequest
-	53,  // 127: jennahapi.agent.v1.MemoryService.SubmitFormation:input_type -> jennahapi.agent.v1.SubmitFormationRequest
-	55,  // 128: jennahapi.agent.v1.MemoryService.GetFormation:input_type -> jennahapi.agent.v1.GetFormationRequest
-	62,  // 129: jennahapi.agent.v1.MemoryService.DeclareMemoryVocabulary:input_type -> jennahapi.agent.v1.DeclareMemoryVocabularyRequest
-	64,  // 130: jennahapi.agent.v1.MemoryService.RemoveMemoryVocabulary:input_type -> jennahapi.agent.v1.RemoveMemoryVocabularyRequest
-	66,  // 131: jennahapi.agent.v1.MemoryService.GetMemoryVocabulary:input_type -> jennahapi.agent.v1.GetMemoryVocabularyRequest
-	74,  // 132: jennahapi.agent.v1.MemoryService.PrepareFormationModel:input_type -> jennahapi.agent.v1.PrepareFormationModelRequest
-	76,  // 133: jennahapi.agent.v1.MemoryService.SetFormationModel:input_type -> jennahapi.agent.v1.SetFormationModelRequest
-	78,  // 134: jennahapi.agent.v1.MemoryService.GetFormationModel:input_type -> jennahapi.agent.v1.GetFormationModelRequest
-	80,  // 135: jennahapi.agent.v1.MemoryService.RemoveFormationModel:input_type -> jennahapi.agent.v1.RemoveFormationModelRequest
-	82,  // 136: jennahapi.agent.v1.MemoryService.CheckFormationModel:input_type -> jennahapi.agent.v1.CheckFormationModelRequest
-	19,  // 137: jennahapi.agent.v1.MemoryService.CommitMemory:output_type -> jennahapi.agent.v1.CommitMemoryResponse
-	28,  // 138: jennahapi.agent.v1.MemoryService.QueryMemory:output_type -> jennahapi.agent.v1.QueryMemoryResponse
-	38,  // 139: jennahapi.agent.v1.MemoryService.InspectMemory:output_type -> jennahapi.agent.v1.InspectMemoryResponse
-	43,  // 140: jennahapi.agent.v1.MemoryService.SupersedeEdge:output_type -> jennahapi.agent.v1.SupersedeEdgeResponse
-	45,  // 141: jennahapi.agent.v1.MemoryService.SupersedeChunk:output_type -> jennahapi.agent.v1.SupersedeChunkResponse
-	52,  // 142: jennahapi.agent.v1.MemoryService.FormMemory:output_type -> jennahapi.agent.v1.FormMemoryResponse
-	54,  // 143: jennahapi.agent.v1.MemoryService.SubmitFormation:output_type -> jennahapi.agent.v1.SubmitFormationResponse
-	56,  // 144: jennahapi.agent.v1.MemoryService.GetFormation:output_type -> jennahapi.agent.v1.GetFormationResponse
-	63,  // 145: jennahapi.agent.v1.MemoryService.DeclareMemoryVocabulary:output_type -> jennahapi.agent.v1.DeclareMemoryVocabularyResponse
-	65,  // 146: jennahapi.agent.v1.MemoryService.RemoveMemoryVocabulary:output_type -> jennahapi.agent.v1.RemoveMemoryVocabularyResponse
-	67,  // 147: jennahapi.agent.v1.MemoryService.GetMemoryVocabulary:output_type -> jennahapi.agent.v1.GetMemoryVocabularyResponse
-	75,  // 148: jennahapi.agent.v1.MemoryService.PrepareFormationModel:output_type -> jennahapi.agent.v1.PrepareFormationModelResponse
-	77,  // 149: jennahapi.agent.v1.MemoryService.SetFormationModel:output_type -> jennahapi.agent.v1.SetFormationModelResponse
-	79,  // 150: jennahapi.agent.v1.MemoryService.GetFormationModel:output_type -> jennahapi.agent.v1.GetFormationModelResponse
-	81,  // 151: jennahapi.agent.v1.MemoryService.RemoveFormationModel:output_type -> jennahapi.agent.v1.RemoveFormationModelResponse
-	83,  // 152: jennahapi.agent.v1.MemoryService.CheckFormationModel:output_type -> jennahapi.agent.v1.CheckFormationModelResponse
-	137, // [137:153] is the sub-list for method output_type
-	121, // [121:137] is the sub-list for method input_type
-	121, // [121:121] is the sub-list for extension type_name
-	121, // [121:121] is the sub-list for extension extendee
-	0,   // [0:121] is the sub-list for field type_name
+	73,  // 110: jennahapi.agent.v1.FormationModel.openai_compatible:type_name -> jennahapi.agent.v1.OpenAICompatibleFormationModel
+	91,  // 111: jennahapi.agent.v1.FormationModel.update_time:type_name -> google.protobuf.Timestamp
+	8,   // 112: jennahapi.agent.v1.PrepareFormationModelRequest.provider:type_name -> jennahapi.agent.v1.FormationModelProvider
+	8,   // 113: jennahapi.agent.v1.PrepareFormationModelResponse.provider:type_name -> jennahapi.agent.v1.FormationModelProvider
+	68,  // 114: jennahapi.agent.v1.PrepareFormationModelResponse.bedrock:type_name -> jennahapi.agent.v1.BedrockFormationModelSetup
+	69,  // 115: jennahapi.agent.v1.PrepareFormationModelResponse.vertex:type_name -> jennahapi.agent.v1.VertexFormationModelSetup
+	74,  // 116: jennahapi.agent.v1.SetFormationModelRequest.model:type_name -> jennahapi.agent.v1.FormationModel
+	74,  // 117: jennahapi.agent.v1.SetFormationModelResponse.model:type_name -> jennahapi.agent.v1.FormationModel
+	74,  // 118: jennahapi.agent.v1.GetFormationModelResponse.model:type_name -> jennahapi.agent.v1.FormationModel
+	68,  // 119: jennahapi.agent.v1.GetFormationModelResponse.bedrock_setup:type_name -> jennahapi.agent.v1.BedrockFormationModelSetup
+	69,  // 120: jennahapi.agent.v1.GetFormationModelResponse.vertex_setup:type_name -> jennahapi.agent.v1.VertexFormationModelSetup
+	74,  // 121: jennahapi.agent.v1.CheckFormationModelResponse.model:type_name -> jennahapi.agent.v1.FormationModel
+	10,  // 122: jennahapi.agent.v1.MemoryService.CommitMemory:input_type -> jennahapi.agent.v1.CommitMemoryRequest
+	20,  // 123: jennahapi.agent.v1.MemoryService.QueryMemory:input_type -> jennahapi.agent.v1.QueryMemoryRequest
+	34,  // 124: jennahapi.agent.v1.MemoryService.InspectMemory:input_type -> jennahapi.agent.v1.InspectMemoryRequest
+	42,  // 125: jennahapi.agent.v1.MemoryService.SupersedeEdge:input_type -> jennahapi.agent.v1.SupersedeEdgeRequest
+	44,  // 126: jennahapi.agent.v1.MemoryService.SupersedeChunk:input_type -> jennahapi.agent.v1.SupersedeChunkRequest
+	48,  // 127: jennahapi.agent.v1.MemoryService.FormMemory:input_type -> jennahapi.agent.v1.FormMemoryRequest
+	53,  // 128: jennahapi.agent.v1.MemoryService.SubmitFormation:input_type -> jennahapi.agent.v1.SubmitFormationRequest
+	55,  // 129: jennahapi.agent.v1.MemoryService.GetFormation:input_type -> jennahapi.agent.v1.GetFormationRequest
+	62,  // 130: jennahapi.agent.v1.MemoryService.DeclareMemoryVocabulary:input_type -> jennahapi.agent.v1.DeclareMemoryVocabularyRequest
+	64,  // 131: jennahapi.agent.v1.MemoryService.RemoveMemoryVocabulary:input_type -> jennahapi.agent.v1.RemoveMemoryVocabularyRequest
+	66,  // 132: jennahapi.agent.v1.MemoryService.GetMemoryVocabulary:input_type -> jennahapi.agent.v1.GetMemoryVocabularyRequest
+	75,  // 133: jennahapi.agent.v1.MemoryService.PrepareFormationModel:input_type -> jennahapi.agent.v1.PrepareFormationModelRequest
+	77,  // 134: jennahapi.agent.v1.MemoryService.SetFormationModel:input_type -> jennahapi.agent.v1.SetFormationModelRequest
+	79,  // 135: jennahapi.agent.v1.MemoryService.GetFormationModel:input_type -> jennahapi.agent.v1.GetFormationModelRequest
+	81,  // 136: jennahapi.agent.v1.MemoryService.RemoveFormationModel:input_type -> jennahapi.agent.v1.RemoveFormationModelRequest
+	83,  // 137: jennahapi.agent.v1.MemoryService.CheckFormationModel:input_type -> jennahapi.agent.v1.CheckFormationModelRequest
+	19,  // 138: jennahapi.agent.v1.MemoryService.CommitMemory:output_type -> jennahapi.agent.v1.CommitMemoryResponse
+	28,  // 139: jennahapi.agent.v1.MemoryService.QueryMemory:output_type -> jennahapi.agent.v1.QueryMemoryResponse
+	38,  // 140: jennahapi.agent.v1.MemoryService.InspectMemory:output_type -> jennahapi.agent.v1.InspectMemoryResponse
+	43,  // 141: jennahapi.agent.v1.MemoryService.SupersedeEdge:output_type -> jennahapi.agent.v1.SupersedeEdgeResponse
+	45,  // 142: jennahapi.agent.v1.MemoryService.SupersedeChunk:output_type -> jennahapi.agent.v1.SupersedeChunkResponse
+	52,  // 143: jennahapi.agent.v1.MemoryService.FormMemory:output_type -> jennahapi.agent.v1.FormMemoryResponse
+	54,  // 144: jennahapi.agent.v1.MemoryService.SubmitFormation:output_type -> jennahapi.agent.v1.SubmitFormationResponse
+	56,  // 145: jennahapi.agent.v1.MemoryService.GetFormation:output_type -> jennahapi.agent.v1.GetFormationResponse
+	63,  // 146: jennahapi.agent.v1.MemoryService.DeclareMemoryVocabulary:output_type -> jennahapi.agent.v1.DeclareMemoryVocabularyResponse
+	65,  // 147: jennahapi.agent.v1.MemoryService.RemoveMemoryVocabulary:output_type -> jennahapi.agent.v1.RemoveMemoryVocabularyResponse
+	67,  // 148: jennahapi.agent.v1.MemoryService.GetMemoryVocabulary:output_type -> jennahapi.agent.v1.GetMemoryVocabularyResponse
+	76,  // 149: jennahapi.agent.v1.MemoryService.PrepareFormationModel:output_type -> jennahapi.agent.v1.PrepareFormationModelResponse
+	78,  // 150: jennahapi.agent.v1.MemoryService.SetFormationModel:output_type -> jennahapi.agent.v1.SetFormationModelResponse
+	80,  // 151: jennahapi.agent.v1.MemoryService.GetFormationModel:output_type -> jennahapi.agent.v1.GetFormationModelResponse
+	82,  // 152: jennahapi.agent.v1.MemoryService.RemoveFormationModel:output_type -> jennahapi.agent.v1.RemoveFormationModelResponse
+	84,  // 153: jennahapi.agent.v1.MemoryService.CheckFormationModel:output_type -> jennahapi.agent.v1.CheckFormationModelResponse
+	138, // [138:154] is the sub-list for method output_type
+	122, // [122:138] is the sub-list for method input_type
+	122, // [122:122] is the sub-list for extension type_name
+	122, // [122:122] is the sub-list for extension extendee
+	0,   // [0:122] is the sub-list for field type_name
 }
 
 func init() { file_jennah_agent_v1_memory_proto_init() }
@@ -7455,7 +7558,7 @@ func file_jennah_agent_v1_memory_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_jennah_agent_v1_memory_proto_rawDesc), len(file_jennah_agent_v1_memory_proto_rawDesc)),
 			NumEnums:      10,
-			NumMessages:   80,
+			NumMessages:   81,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

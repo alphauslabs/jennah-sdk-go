@@ -19,7 +19,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	PlatformService_ListLocations_FullMethodName = "/jennahapi.platform.v1.PlatformService/ListLocations"
+	PlatformService_ListLocations_FullMethodName   = "/jennahapi.platform.v1.PlatformService/ListLocations"
+	PlatformService_GetCapabilities_FullMethodName = "/jennahapi.platform.v1.PlatformService/GetCapabilities"
 )
 
 // PlatformServiceClient is the client API for PlatformService service.
@@ -40,6 +41,13 @@ type PlatformServiceClient interface {
 	//
 	// Replaces AgentService.ListRegions, which was removed rather than deprecated.
 	ListLocations(ctx context.Context, in *ListLocationsRequest, opts ...grpc.CallOption) (*ListLocationsResponse, error)
+	// Reports the active storage backend and declared platform capabilities so
+	// SDKs, CLIs, and web consoles adapt cleanly across PostgreSQL and Spanner
+	// deployments without probing for UNIMPLEMENTED errors at runtime.
+	//
+	// Available without authentication: capabilities describe non-sensitive
+	// operator deployment properties identical for every caller.
+	GetCapabilities(ctx context.Context, in *GetCapabilitiesRequest, opts ...grpc.CallOption) (*GetCapabilitiesResponse, error)
 }
 
 type platformServiceClient struct {
@@ -54,6 +62,16 @@ func (c *platformServiceClient) ListLocations(ctx context.Context, in *ListLocat
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListLocationsResponse)
 	err := c.cc.Invoke(ctx, PlatformService_ListLocations_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *platformServiceClient) GetCapabilities(ctx context.Context, in *GetCapabilitiesRequest, opts ...grpc.CallOption) (*GetCapabilitiesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetCapabilitiesResponse)
+	err := c.cc.Invoke(ctx, PlatformService_GetCapabilities_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -78,6 +96,13 @@ type PlatformServiceServer interface {
 	//
 	// Replaces AgentService.ListRegions, which was removed rather than deprecated.
 	ListLocations(context.Context, *ListLocationsRequest) (*ListLocationsResponse, error)
+	// Reports the active storage backend and declared platform capabilities so
+	// SDKs, CLIs, and web consoles adapt cleanly across PostgreSQL and Spanner
+	// deployments without probing for UNIMPLEMENTED errors at runtime.
+	//
+	// Available without authentication: capabilities describe non-sensitive
+	// operator deployment properties identical for every caller.
+	GetCapabilities(context.Context, *GetCapabilitiesRequest) (*GetCapabilitiesResponse, error)
 	mustEmbedUnimplementedPlatformServiceServer()
 }
 
@@ -90,6 +115,9 @@ type UnimplementedPlatformServiceServer struct{}
 
 func (UnimplementedPlatformServiceServer) ListLocations(context.Context, *ListLocationsRequest) (*ListLocationsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListLocations not implemented")
+}
+func (UnimplementedPlatformServiceServer) GetCapabilities(context.Context, *GetCapabilitiesRequest) (*GetCapabilitiesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetCapabilities not implemented")
 }
 func (UnimplementedPlatformServiceServer) mustEmbedUnimplementedPlatformServiceServer() {}
 func (UnimplementedPlatformServiceServer) testEmbeddedByValue()                         {}
@@ -130,6 +158,24 @@ func _PlatformService_ListLocations_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _PlatformService_GetCapabilities_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetCapabilitiesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PlatformServiceServer).GetCapabilities(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PlatformService_GetCapabilities_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PlatformServiceServer).GetCapabilities(ctx, req.(*GetCapabilitiesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // PlatformService_ServiceDesc is the grpc.ServiceDesc for PlatformService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -140,6 +186,10 @@ var PlatformService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListLocations",
 			Handler:    _PlatformService_ListLocations_Handler,
+		},
+		{
+			MethodName: "GetCapabilities",
+			Handler:    _PlatformService_GetCapabilities_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
