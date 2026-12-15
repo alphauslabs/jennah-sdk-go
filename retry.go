@@ -9,6 +9,7 @@ import (
 	authv1 "github.com/alphauslabs/jennah-sdk-go/jennah/auth/v1"
 	billingv1 "github.com/alphauslabs/jennah-sdk-go/jennah/billing/v1"
 	datastorev1 "github.com/alphauslabs/jennah-sdk-go/jennah/datastore/v1"
+	gatewayv1 "github.com/alphauslabs/jennah-sdk-go/jennah/gateway/v1"
 	platformv1 "github.com/alphauslabs/jennah-sdk-go/jennah/platform/v1"
 	gax "github.com/googleapis/gax-go/v2"
 	"google.golang.org/grpc"
@@ -165,6 +166,12 @@ var replayableReads = map[string]bool{
 	billingv1.BillingService_GetBillingState_FullMethodName:        true,
 	billingv1.BillingService_GetFormationTokenUsage_FullMethodName: true,
 
+	gatewayv1.GatewayService_GetGatewayStatus_FullMethodName:    true,
+	gatewayv1.GatewayService_ListGatewayPolicies_FullMethodName: true,
+	gatewayv1.GatewayService_ListGatewayBudgets_FullMethodName:  true,
+	gatewayv1.GatewayService_ListGatewayEvents_FullMethodName:   true,
+	gatewayv1.GatewayService_GetGatewayUsage_FullMethodName:     true,
+
 	platformv1.PlatformService_ListLocations_FullMethodName:   true,
 	platformv1.PlatformService_GetCapabilities_FullMethodName: true,
 
@@ -269,6 +276,13 @@ var neverReplay = map[string]bool{
 
 	// Commits the enterprise to more spend, and records each change.
 	billingv1.BillingService_SetFormationOverageCap_FullMethodName: true,
+
+	// Gateway policy and budget mutations: administrative writes that an
+	// automatic replay across another administrator's edit could overwrite.
+	gatewayv1.GatewayService_UpsertGatewayPolicy_FullMethodName: true,
+	gatewayv1.GatewayService_DeleteGatewayPolicy_FullMethodName: true,
+	gatewayv1.GatewayService_UpsertGatewayBudget_FullMethodName: true,
+	gatewayv1.GatewayService_DeleteGatewayBudget_FullMethodName: true,
 }
 
 // retryInterceptor replays eligible calls on transient errors using gax.Invoke.

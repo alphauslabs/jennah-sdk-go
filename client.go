@@ -12,6 +12,7 @@ import (
 	authv1 "github.com/alphauslabs/jennah-sdk-go/jennah/auth/v1"
 	billingv1 "github.com/alphauslabs/jennah-sdk-go/jennah/billing/v1"
 	datastorev1 "github.com/alphauslabs/jennah-sdk-go/jennah/datastore/v1"
+	gatewayv1 "github.com/alphauslabs/jennah-sdk-go/jennah/gateway/v1"
 	platformv1 "github.com/alphauslabs/jennah-sdk-go/jennah/platform/v1"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
@@ -104,6 +105,8 @@ type Client struct {
 	Approvals ApprovalsAPI
 	// Billing reads subscription and entitlement state.
 	Billing BillingAPI
+	// Gateway manages enterprise LLM and MCP proxy policies, budgets, and audit events.
+	Gateway GatewayAPI
 	// Platform is operator topology: where tenant resources can live.
 	Platform PlatformAPI
 
@@ -116,6 +119,7 @@ type Client struct {
 	auth         authv1.AuthServiceClient
 	approvals    approvalv1.ApprovalServiceClient
 	billing      billingv1.BillingServiceClient
+	gateway      gatewayv1.GatewayServiceClient
 	platform     platformv1.PlatformServiceClient
 	health       healthpb.HealthClient
 	endpoint     string
@@ -172,6 +176,7 @@ func NewClient(cfg Config) (*Client, error) {
 		auth:         authv1.NewAuthServiceClient(conn),
 		approvals:    approvalv1.NewApprovalServiceClient(conn),
 		billing:      billingv1.NewBillingServiceClient(conn),
+		gateway:      gatewayv1.NewGatewayServiceClient(conn),
 		platform:     platformv1.NewPlatformServiceClient(conn),
 		health:       healthpb.NewHealthClient(conn),
 		endpoint:     endpoint,
@@ -190,6 +195,7 @@ func NewClient(cfg Config) (*Client, error) {
 	c.Datasets = DatasetsAPI{c: c}
 	c.Approvals = ApprovalsAPI{c: c, Approvers: ApproversAPI{c: c}}
 	c.Billing = BillingAPI{c: c}
+	c.Gateway = GatewayAPI{c: c}
 	c.Platform = PlatformAPI{c: c}
 	c.attachRenewer(source)
 	return c, nil

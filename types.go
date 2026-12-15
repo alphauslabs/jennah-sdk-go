@@ -6,6 +6,7 @@ import (
 	authv1 "github.com/alphauslabs/jennah-sdk-go/jennah/auth/v1"
 	billingv1 "github.com/alphauslabs/jennah-sdk-go/jennah/billing/v1"
 	datastorev1 "github.com/alphauslabs/jennah-sdk-go/jennah/datastore/v1"
+	gatewayv1 "github.com/alphauslabs/jennah-sdk-go/jennah/gateway/v1"
 	platformv1 "github.com/alphauslabs/jennah-sdk-go/jennah/platform/v1"
 )
 
@@ -425,4 +426,58 @@ const (
 	Geography_GEOGRAPHY_MULTI_REGION  = platformv1.Geography_GEOGRAPHY_MULTI_REGION
 	Geography_GEOGRAPHY_SINGLE_REGION = platformv1.Geography_GEOGRAPHY_SINGLE_REGION
 	Geography_GEOGRAPHY_UNSPECIFIED   = platformv1.Geography_GEOGRAPHY_UNSPECIFIED
+)
+
+// Gateway governance (jennah/gateway/v1).
+type (
+	DeleteGatewayBudgetRequest  = gatewayv1.DeleteGatewayBudgetRequest
+	DeleteGatewayBudgetResponse = gatewayv1.DeleteGatewayBudgetResponse
+	DeleteGatewayPolicyRequest  = gatewayv1.DeleteGatewayPolicyRequest
+	DeleteGatewayPolicyResponse = gatewayv1.DeleteGatewayPolicyResponse
+	GatewayBudget               = gatewayv1.GatewayBudget
+	GatewayBudgetPeriod         = gatewayv1.GatewayBudgetPeriod
+	GatewayBudgetScope          = gatewayv1.GatewayBudgetScope
+	GatewayBudgetUsage          = gatewayv1.GatewayBudgetUsage
+	GatewayEffect               = gatewayv1.GatewayEffect
+	GatewayEvent                = gatewayv1.GatewayEvent
+	GatewayKeyUsage             = gatewayv1.GatewayKeyUsage
+	GatewayModelUsage           = gatewayv1.GatewayModelUsage
+	GatewayOutcome              = gatewayv1.GatewayOutcome
+	GatewayPolicy               = gatewayv1.GatewayPolicy
+	GatewayPricingStatus        = gatewayv1.GatewayPricingStatus
+	GetGatewayStatusRequest     = gatewayv1.GetGatewayStatusRequest
+	GetGatewayStatusResponse    = gatewayv1.GetGatewayStatusResponse
+	GetGatewayUsageRequest      = gatewayv1.GetGatewayUsageRequest
+	GetGatewayUsageResponse     = gatewayv1.GetGatewayUsageResponse
+	ListGatewayBudgetsRequest   = gatewayv1.ListGatewayBudgetsRequest
+	ListGatewayBudgetsResponse  = gatewayv1.ListGatewayBudgetsResponse
+	ListGatewayEventsRequest    = gatewayv1.ListGatewayEventsRequest
+	ListGatewayEventsResponse   = gatewayv1.ListGatewayEventsResponse
+	ListGatewayPoliciesRequest  = gatewayv1.ListGatewayPoliciesRequest
+	ListGatewayPoliciesResponse = gatewayv1.ListGatewayPoliciesResponse
+	UpsertGatewayBudgetRequest  = gatewayv1.UpsertGatewayBudgetRequest
+	UpsertGatewayBudgetResponse = gatewayv1.UpsertGatewayBudgetResponse
+	UpsertGatewayPolicyRequest  = gatewayv1.UpsertGatewayPolicyRequest
+	UpsertGatewayPolicyResponse = gatewayv1.UpsertGatewayPolicyResponse
+)
+
+// Gateway governance enum values (jennah/gateway/v1).
+const (
+	GatewayBudgetPeriod_GATEWAY_BUDGET_PERIOD_DAILY            = gatewayv1.GatewayBudgetPeriod_GATEWAY_BUDGET_PERIOD_DAILY
+	GatewayBudgetPeriod_GATEWAY_BUDGET_PERIOD_MONTHLY          = gatewayv1.GatewayBudgetPeriod_GATEWAY_BUDGET_PERIOD_MONTHLY
+	GatewayBudgetPeriod_GATEWAY_BUDGET_PERIOD_UNSPECIFIED      = gatewayv1.GatewayBudgetPeriod_GATEWAY_BUDGET_PERIOD_UNSPECIFIED
+	GatewayBudgetScope_GATEWAY_BUDGET_SCOPE_API_KEY            = gatewayv1.GatewayBudgetScope_GATEWAY_BUDGET_SCOPE_API_KEY
+	GatewayBudgetScope_GATEWAY_BUDGET_SCOPE_ENTERPRISE         = gatewayv1.GatewayBudgetScope_GATEWAY_BUDGET_SCOPE_ENTERPRISE
+	GatewayBudgetScope_GATEWAY_BUDGET_SCOPE_UNSPECIFIED        = gatewayv1.GatewayBudgetScope_GATEWAY_BUDGET_SCOPE_UNSPECIFIED
+	GatewayEffect_GATEWAY_EFFECT_ALLOW                         = gatewayv1.GatewayEffect_GATEWAY_EFFECT_ALLOW
+	GatewayEffect_GATEWAY_EFFECT_DENY                          = gatewayv1.GatewayEffect_GATEWAY_EFFECT_DENY
+	GatewayEffect_GATEWAY_EFFECT_UNSPECIFIED                   = gatewayv1.GatewayEffect_GATEWAY_EFFECT_UNSPECIFIED
+	GatewayOutcome_GATEWAY_OUTCOME_ALLOW                       = gatewayv1.GatewayOutcome_GATEWAY_OUTCOME_ALLOW
+	GatewayOutcome_GATEWAY_OUTCOME_DENY                        = gatewayv1.GatewayOutcome_GATEWAY_OUTCOME_DENY
+	GatewayOutcome_GATEWAY_OUTCOME_ERROR                       = gatewayv1.GatewayOutcome_GATEWAY_OUTCOME_ERROR
+	GatewayOutcome_GATEWAY_OUTCOME_UNSPECIFIED                 = gatewayv1.GatewayOutcome_GATEWAY_OUTCOME_UNSPECIFIED
+	GatewayPricingStatus_GATEWAY_PRICING_STATUS_NOT_APPLICABLE = gatewayv1.GatewayPricingStatus_GATEWAY_PRICING_STATUS_NOT_APPLICABLE
+	GatewayPricingStatus_GATEWAY_PRICING_STATUS_PRICED         = gatewayv1.GatewayPricingStatus_GATEWAY_PRICING_STATUS_PRICED
+	GatewayPricingStatus_GATEWAY_PRICING_STATUS_UNPRICED       = gatewayv1.GatewayPricingStatus_GATEWAY_PRICING_STATUS_UNPRICED
+	GatewayPricingStatus_GATEWAY_PRICING_STATUS_UNSPECIFIED    = gatewayv1.GatewayPricingStatus_GATEWAY_PRICING_STATUS_UNSPECIFIED
 )

@@ -10,6 +10,7 @@ import (
 	authv1 "github.com/alphauslabs/jennah-sdk-go/jennah/auth/v1"
 	billingv1 "github.com/alphauslabs/jennah-sdk-go/jennah/billing/v1"
 	datastorev1 "github.com/alphauslabs/jennah-sdk-go/jennah/datastore/v1"
+	gatewayv1 "github.com/alphauslabs/jennah-sdk-go/jennah/gateway/v1"
 	platformv1 "github.com/alphauslabs/jennah-sdk-go/jennah/platform/v1"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
@@ -27,6 +28,7 @@ type fakeServices struct {
 	authv1.UnimplementedAuthServiceServer
 	approvalv1.UnimplementedApprovalServiceServer
 	billingv1.UnimplementedBillingServiceServer
+	gatewayv1.UnimplementedGatewayServiceServer
 	platformv1.UnimplementedPlatformServiceServer
 
 	hits map[string]bool
@@ -163,6 +165,11 @@ func (f *fakeServices) ListLocations(context.Context, *platformv1.ListLocationsR
 	return &platformv1.ListLocationsResponse{}, nil
 }
 
+func (f *fakeServices) GetGatewayStatus(context.Context, *gatewayv1.GetGatewayStatusRequest) (*gatewayv1.GetGatewayStatusResponse, error) {
+	f.hit("GetGatewayStatus")
+	return &gatewayv1.GetGatewayStatusResponse{}, nil
+}
+
 // newServicesClient wires a Client to a server carrying every non-agent service.
 func newServicesClient(t *testing.T) (*jennah.Client, *fakeServices) {
 	t.Helper()
@@ -176,6 +183,7 @@ func newServicesClient(t *testing.T) (*jennah.Client, *fakeServices) {
 	authv1.RegisterAuthServiceServer(srv, fake)
 	approvalv1.RegisterApprovalServiceServer(srv, fake)
 	billingv1.RegisterBillingServiceServer(srv, fake)
+	gatewayv1.RegisterGatewayServiceServer(srv, fake)
 	platformv1.RegisterPlatformServiceServer(srv, fake)
 	go func() { _ = srv.Serve(lis) }()
 
@@ -233,12 +241,15 @@ func TestEveryServiceIsReachable(t *testing.T) {
 	if _, err := jc.Dataset("ds1").Data.Query(ctx, nil); err != nil { // DataService
 		t.Fatalf("Data.Query: %v", err)
 	}
+	if _, err := jc.Gateway.Status(ctx); err != nil { // GatewayService
+		t.Fatalf("Gateway.Status: %v", err)
+	}
 
 	// AgentService and MemoryService are covered against their own fake in
-	// client_test.go; the seven above are the rest of the published set.
+	// client_test.go; the eight above are the rest of the published set.
 	for _, want := range []string{
 		"ListLocations", "GetBillingState", "GetFormationTokenUsage", "WhoAmI", "ListApprovals",
-		"ListDatasets", "GetSchema", "QueryData",
+		"ListDatasets", "GetSchema", "QueryData", "GetGatewayStatus",
 	} {
 		if !fake.hits[want] {
 			t.Errorf("%s was never reached", want)

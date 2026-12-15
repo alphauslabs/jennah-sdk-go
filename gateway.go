@@ -1,0 +1,66 @@
+package jennah
+
+import (
+	"context"
+
+	gatewayv1 "github.com/alphauslabs/jennah-sdk-go/jennah/gateway/v1"
+)
+
+// GatewayAPI manages enterprise LLM and MCP governance policies, token and USD
+// budgets, and audit/usage telemetry for deployments running agentgateway.
+type GatewayAPI struct{ c *Client }
+
+// Status reports whether gateway governance and OTLP ingestion are enabled,
+// along with operator-level defaults and read-only guardrails.
+func (g GatewayAPI) Status(ctx context.Context) (*gatewayv1.GetGatewayStatusResponse, error) {
+	return g.c.gateway.GetGatewayStatus(ctx, &gatewayv1.GetGatewayStatusRequest{})
+}
+
+// ListPolicies returns the enterprise's ordered gateway policies alongside any
+// read-only operator-enforced static guardrails.
+func (g GatewayAPI) ListPolicies(ctx context.Context) (*gatewayv1.ListGatewayPoliciesResponse, error) {
+	return g.c.gateway.ListGatewayPolicies(ctx, &gatewayv1.ListGatewayPoliciesRequest{})
+}
+
+// UpsertPolicy creates or replaces one enterprise gateway policy.
+func (g GatewayAPI) UpsertPolicy(ctx context.Context, in *gatewayv1.UpsertGatewayPolicyRequest) (*gatewayv1.UpsertGatewayPolicyResponse, error) {
+	return g.c.gateway.UpsertGatewayPolicy(ctx, in)
+}
+
+// DeletePolicy deletes one enterprise gateway policy by policy_id.
+func (g GatewayAPI) DeletePolicy(ctx context.Context, policyID string) (*gatewayv1.DeleteGatewayPolicyResponse, error) {
+	return g.c.gateway.DeleteGatewayPolicy(ctx, &gatewayv1.DeleteGatewayPolicyRequest{PolicyId: policyID})
+}
+
+// ListBudgets returns the enterprise's token and USD budgets with current UTC
+// window consumption.
+func (g GatewayAPI) ListBudgets(ctx context.Context) (*gatewayv1.ListGatewayBudgetsResponse, error) {
+	return g.c.gateway.ListGatewayBudgets(ctx, &gatewayv1.ListGatewayBudgetsRequest{})
+}
+
+// UpsertBudget creates or replaces one enterprise or API-key budget.
+func (g GatewayAPI) UpsertBudget(ctx context.Context, in *gatewayv1.UpsertGatewayBudgetRequest) (*gatewayv1.UpsertGatewayBudgetResponse, error) {
+	return g.c.gateway.UpsertGatewayBudget(ctx, in)
+}
+
+// DeleteBudget deletes one gateway budget by budget_id.
+func (g GatewayAPI) DeleteBudget(ctx context.Context, budgetID string) (*gatewayv1.DeleteGatewayBudgetResponse, error) {
+	return g.c.gateway.DeleteGatewayBudget(ctx, &gatewayv1.DeleteGatewayBudgetRequest{BudgetId: budgetID})
+}
+
+// ListEvents lists governed gateway audit events newest first.
+func (g GatewayAPI) ListEvents(ctx context.Context, in *gatewayv1.ListGatewayEventsRequest) (*gatewayv1.ListGatewayEventsResponse, error) {
+	if in == nil {
+		in = &gatewayv1.ListGatewayEventsRequest{}
+	}
+	return g.c.gateway.ListGatewayEvents(ctx, in)
+}
+
+// Usage returns aggregated gateway request, token, and micro-USD spend totals
+// over a time window.
+func (g GatewayAPI) Usage(ctx context.Context, in *gatewayv1.GetGatewayUsageRequest) (*gatewayv1.GetGatewayUsageResponse, error) {
+	if in == nil {
+		in = &gatewayv1.GetGatewayUsageRequest{}
+	}
+	return g.c.gateway.GetGatewayUsage(ctx, in)
+}
