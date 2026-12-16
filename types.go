@@ -430,6 +430,8 @@ const (
 
 // Gateway governance (jennah/gateway/v1).
 type (
+	CreateGatewayTokenRequest   = gatewayv1.CreateGatewayTokenRequest
+	CreateGatewayTokenResponse  = gatewayv1.CreateGatewayTokenResponse
 	DeleteGatewayBudgetRequest  = gatewayv1.DeleteGatewayBudgetRequest
 	DeleteGatewayBudgetResponse = gatewayv1.DeleteGatewayBudgetResponse
 	DeleteGatewayPolicyRequest  = gatewayv1.DeleteGatewayPolicyRequest
@@ -445,6 +447,7 @@ type (
 	GatewayOutcome              = gatewayv1.GatewayOutcome
 	GatewayPolicy               = gatewayv1.GatewayPolicy
 	GatewayPricingStatus        = gatewayv1.GatewayPricingStatus
+	GatewayToken                = gatewayv1.GatewayToken
 	GetGatewayStatusRequest     = gatewayv1.GetGatewayStatusRequest
 	GetGatewayStatusResponse    = gatewayv1.GetGatewayStatusResponse
 	GetGatewayUsageRequest      = gatewayv1.GetGatewayUsageRequest
@@ -455,6 +458,10 @@ type (
 	ListGatewayEventsResponse   = gatewayv1.ListGatewayEventsResponse
 	ListGatewayPoliciesRequest  = gatewayv1.ListGatewayPoliciesRequest
 	ListGatewayPoliciesResponse = gatewayv1.ListGatewayPoliciesResponse
+	ListGatewayTokensRequest    = gatewayv1.ListGatewayTokensRequest
+	ListGatewayTokensResponse   = gatewayv1.ListGatewayTokensResponse
+	RevokeGatewayTokenRequest   = gatewayv1.RevokeGatewayTokenRequest
+	RevokeGatewayTokenResponse  = gatewayv1.RevokeGatewayTokenResponse
 	UpsertGatewayBudgetRequest  = gatewayv1.UpsertGatewayBudgetRequest
 	UpsertGatewayBudgetResponse = gatewayv1.UpsertGatewayBudgetResponse
 	UpsertGatewayPolicyRequest  = gatewayv1.UpsertGatewayPolicyRequest

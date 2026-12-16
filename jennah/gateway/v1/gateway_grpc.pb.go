@@ -28,6 +28,9 @@ const (
 	GatewayService_DeleteGatewayBudget_FullMethodName = "/jennahapi.gateway.v1.GatewayService/DeleteGatewayBudget"
 	GatewayService_ListGatewayEvents_FullMethodName   = "/jennahapi.gateway.v1.GatewayService/ListGatewayEvents"
 	GatewayService_GetGatewayUsage_FullMethodName     = "/jennahapi.gateway.v1.GatewayService/GetGatewayUsage"
+	GatewayService_CreateGatewayToken_FullMethodName  = "/jennahapi.gateway.v1.GatewayService/CreateGatewayToken"
+	GatewayService_ListGatewayTokens_FullMethodName   = "/jennahapi.gateway.v1.GatewayService/ListGatewayTokens"
+	GatewayService_RevokeGatewayToken_FullMethodName  = "/jennahapi.gateway.v1.GatewayService/RevokeGatewayToken"
 )
 
 // GatewayServiceClient is the client API for GatewayService service.
@@ -74,6 +77,20 @@ type GatewayServiceClient interface {
 	// across a time window, including breakdowns by model and API key.
 	// Authenticated, gated on `gateway.events:read`.
 	GetGatewayUsage(ctx context.Context, in *GetGatewayUsageRequest, opts ...grpc.CallOption) (*GetGatewayUsageResponse, error)
+	// Creates an enterprise-scoped remote gateway token (`jennah_gw_`) used by
+	// customer-hosted agentgateway instances to authenticate ext_authz and
+	// OTLP/gRPC calls. Returns the raw token once. Authenticated, gated on
+	// `gateway.policies:manage` (management-class; refused unconditionally for
+	// API-key callers).
+	CreateGatewayToken(ctx context.Context, in *CreateGatewayTokenRequest, opts ...grpc.CallOption) (*CreateGatewayTokenResponse, error)
+	// Lists metadata for enterprise-scoped remote gateway tokens (never raw
+	// secrets). Authenticated, gated on `gateway.policies:read`.
+	ListGatewayTokens(ctx context.Context, in *ListGatewayTokensRequest, opts ...grpc.CallOption) (*ListGatewayTokensResponse, error)
+	// Revokes one remote gateway token by token_id so future ext_authz and OTLP
+	// calls presenting it are rejected. Authenticated, gated on
+	// `gateway.policies:manage` (management-class; refused unconditionally for
+	// API-key callers).
+	RevokeGatewayToken(ctx context.Context, in *RevokeGatewayTokenRequest, opts ...grpc.CallOption) (*RevokeGatewayTokenResponse, error)
 }
 
 type gatewayServiceClient struct {
@@ -174,6 +191,36 @@ func (c *gatewayServiceClient) GetGatewayUsage(ctx context.Context, in *GetGatew
 	return out, nil
 }
 
+func (c *gatewayServiceClient) CreateGatewayToken(ctx context.Context, in *CreateGatewayTokenRequest, opts ...grpc.CallOption) (*CreateGatewayTokenResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateGatewayTokenResponse)
+	err := c.cc.Invoke(ctx, GatewayService_CreateGatewayToken_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gatewayServiceClient) ListGatewayTokens(ctx context.Context, in *ListGatewayTokensRequest, opts ...grpc.CallOption) (*ListGatewayTokensResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListGatewayTokensResponse)
+	err := c.cc.Invoke(ctx, GatewayService_ListGatewayTokens_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gatewayServiceClient) RevokeGatewayToken(ctx context.Context, in *RevokeGatewayTokenRequest, opts ...grpc.CallOption) (*RevokeGatewayTokenResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RevokeGatewayTokenResponse)
+	err := c.cc.Invoke(ctx, GatewayService_RevokeGatewayToken_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // GatewayServiceServer is the server API for GatewayService service.
 // All implementations must embed UnimplementedGatewayServiceServer
 // for forward compatibility.
@@ -218,6 +265,20 @@ type GatewayServiceServer interface {
 	// across a time window, including breakdowns by model and API key.
 	// Authenticated, gated on `gateway.events:read`.
 	GetGatewayUsage(context.Context, *GetGatewayUsageRequest) (*GetGatewayUsageResponse, error)
+	// Creates an enterprise-scoped remote gateway token (`jennah_gw_`) used by
+	// customer-hosted agentgateway instances to authenticate ext_authz and
+	// OTLP/gRPC calls. Returns the raw token once. Authenticated, gated on
+	// `gateway.policies:manage` (management-class; refused unconditionally for
+	// API-key callers).
+	CreateGatewayToken(context.Context, *CreateGatewayTokenRequest) (*CreateGatewayTokenResponse, error)
+	// Lists metadata for enterprise-scoped remote gateway tokens (never raw
+	// secrets). Authenticated, gated on `gateway.policies:read`.
+	ListGatewayTokens(context.Context, *ListGatewayTokensRequest) (*ListGatewayTokensResponse, error)
+	// Revokes one remote gateway token by token_id so future ext_authz and OTLP
+	// calls presenting it are rejected. Authenticated, gated on
+	// `gateway.policies:manage` (management-class; refused unconditionally for
+	// API-key callers).
+	RevokeGatewayToken(context.Context, *RevokeGatewayTokenRequest) (*RevokeGatewayTokenResponse, error)
 	mustEmbedUnimplementedGatewayServiceServer()
 }
 
@@ -254,6 +315,15 @@ func (UnimplementedGatewayServiceServer) ListGatewayEvents(context.Context, *Lis
 }
 func (UnimplementedGatewayServiceServer) GetGatewayUsage(context.Context, *GetGatewayUsageRequest) (*GetGatewayUsageResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetGatewayUsage not implemented")
+}
+func (UnimplementedGatewayServiceServer) CreateGatewayToken(context.Context, *CreateGatewayTokenRequest) (*CreateGatewayTokenResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CreateGatewayToken not implemented")
+}
+func (UnimplementedGatewayServiceServer) ListGatewayTokens(context.Context, *ListGatewayTokensRequest) (*ListGatewayTokensResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListGatewayTokens not implemented")
+}
+func (UnimplementedGatewayServiceServer) RevokeGatewayToken(context.Context, *RevokeGatewayTokenRequest) (*RevokeGatewayTokenResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RevokeGatewayToken not implemented")
 }
 func (UnimplementedGatewayServiceServer) mustEmbedUnimplementedGatewayServiceServer() {}
 func (UnimplementedGatewayServiceServer) testEmbeddedByValue()                        {}
@@ -438,6 +508,60 @@ func _GatewayService_GetGatewayUsage_Handler(srv interface{}, ctx context.Contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _GatewayService_CreateGatewayToken_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateGatewayTokenRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GatewayServiceServer).CreateGatewayToken(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: GatewayService_CreateGatewayToken_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GatewayServiceServer).CreateGatewayToken(ctx, req.(*CreateGatewayTokenRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _GatewayService_ListGatewayTokens_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListGatewayTokensRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GatewayServiceServer).ListGatewayTokens(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: GatewayService_ListGatewayTokens_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GatewayServiceServer).ListGatewayTokens(ctx, req.(*ListGatewayTokensRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _GatewayService_RevokeGatewayToken_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RevokeGatewayTokenRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GatewayServiceServer).RevokeGatewayToken(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: GatewayService_RevokeGatewayToken_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GatewayServiceServer).RevokeGatewayToken(ctx, req.(*RevokeGatewayTokenRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // GatewayService_ServiceDesc is the grpc.ServiceDesc for GatewayService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -480,6 +604,18 @@ var GatewayService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetGatewayUsage",
 			Handler:    _GatewayService_GetGatewayUsage_Handler,
+		},
+		{
+			MethodName: "CreateGatewayToken",
+			Handler:    _GatewayService_CreateGatewayToken_Handler,
+		},
+		{
+			MethodName: "ListGatewayTokens",
+			Handler:    _GatewayService_ListGatewayTokens_Handler,
+		},
+		{
+			MethodName: "RevokeGatewayToken",
+			Handler:    _GatewayService_RevokeGatewayToken_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

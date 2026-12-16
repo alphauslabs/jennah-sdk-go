@@ -64,3 +64,18 @@ func (g GatewayAPI) Usage(ctx context.Context, in *gatewayv1.GetGatewayUsageRequ
 	}
 	return g.c.gateway.GetGatewayUsage(ctx, in)
 }
+
+// CreateToken mints a new enterprise-scoped remote gateway token (`jennah_gw_`).
+func (g GatewayAPI) CreateToken(ctx context.Context, name string) (*gatewayv1.CreateGatewayTokenResponse, error) {
+	return g.c.gateway.CreateGatewayToken(ctx, &gatewayv1.CreateGatewayTokenRequest{Name: name})
+}
+
+// ListTokens lists remote gateway token metadata (never raw secrets).
+func (g GatewayAPI) ListTokens(ctx context.Context, includeRevoked bool) (*gatewayv1.ListGatewayTokensResponse, error) {
+	return g.c.gateway.ListGatewayTokens(ctx, &gatewayv1.ListGatewayTokensRequest{IncludeRevoked: includeRevoked})
+}
+
+// RevokeToken revokes one remote gateway token by token_id.
+func (g GatewayAPI) RevokeToken(ctx context.Context, tokenID string) (*gatewayv1.RevokeGatewayTokenResponse, error) {
+	return g.c.gateway.RevokeGatewayToken(ctx, &gatewayv1.RevokeGatewayTokenRequest{TokenId: tokenID})
+}

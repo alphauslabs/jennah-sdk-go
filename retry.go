@@ -171,6 +171,7 @@ var replayableReads = map[string]bool{
 	gatewayv1.GatewayService_ListGatewayBudgets_FullMethodName:  true,
 	gatewayv1.GatewayService_ListGatewayEvents_FullMethodName:   true,
 	gatewayv1.GatewayService_GetGatewayUsage_FullMethodName:     true,
+	gatewayv1.GatewayService_ListGatewayTokens_FullMethodName:   true,
 
 	platformv1.PlatformService_ListLocations_FullMethodName:   true,
 	platformv1.PlatformService_GetCapabilities_FullMethodName: true,
@@ -277,12 +278,14 @@ var neverReplay = map[string]bool{
 	// Commits the enterprise to more spend, and records each change.
 	billingv1.BillingService_SetFormationOverageCap_FullMethodName: true,
 
-	// Gateway policy and budget mutations: administrative writes that an
-	// automatic replay across another administrator's edit could overwrite.
+	// Gateway policy, budget, and token mutations: administrative writes that an
+	// automatic replay could overwrite or mint an unheld token.
 	gatewayv1.GatewayService_UpsertGatewayPolicy_FullMethodName: true,
 	gatewayv1.GatewayService_DeleteGatewayPolicy_FullMethodName: true,
 	gatewayv1.GatewayService_UpsertGatewayBudget_FullMethodName: true,
 	gatewayv1.GatewayService_DeleteGatewayBudget_FullMethodName: true,
+	gatewayv1.GatewayService_CreateGatewayToken_FullMethodName:  true,
+	gatewayv1.GatewayService_RevokeGatewayToken_FullMethodName:  true,
 }
 
 // retryInterceptor replays eligible calls on transient errors using gax.Invoke.
