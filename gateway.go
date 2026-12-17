@@ -79,3 +79,25 @@ func (g GatewayAPI) ListTokens(ctx context.Context, includeRevoked bool) (*gatew
 func (g GatewayAPI) RevokeToken(ctx context.Context, tokenID string) (*gatewayv1.RevokeGatewayTokenResponse, error) {
 	return g.c.gateway.RevokeGatewayToken(ctx, &gatewayv1.RevokeGatewayTokenRequest{TokenId: tokenID})
 }
+
+// ListPrices lists the enterprise's own model prices, with their newest changes
+// when includeHistory is true. Server prices are not listed; see ResolvePrice.
+func (g GatewayAPI) ListPrices(ctx context.Context, includeHistory bool) (*gatewayv1.ListGatewayPricesResponse, error) {
+	return g.c.gateway.ListGatewayPrices(ctx, &gatewayv1.ListGatewayPricesRequest{IncludeHistory: includeHistory})
+}
+
+// SetPrice creates or replaces the enterprise's price for one model name or '*'
+// pattern. Input and output rates are required; zero means free.
+func (g GatewayAPI) SetPrice(ctx context.Context, pattern string, terms *gatewayv1.GatewayPriceTerms) (*gatewayv1.SetGatewayPriceResponse, error) {
+	return g.c.gateway.SetGatewayPrice(ctx, &gatewayv1.SetGatewayPriceRequest{Pattern: pattern, Terms: terms})
+}
+
+// DeletePrice deletes the enterprise's price for one model name or pattern.
+func (g GatewayAPI) DeletePrice(ctx context.Context, pattern string) (*gatewayv1.DeleteGatewayPriceResponse, error) {
+	return g.c.gateway.DeleteGatewayPrice(ctx, &gatewayv1.DeleteGatewayPriceRequest{Pattern: pattern})
+}
+
+// ResolvePrice returns the price one model gets, and where it comes from.
+func (g GatewayAPI) ResolvePrice(ctx context.Context, model string) (*gatewayv1.ResolveGatewayPriceResponse, error) {
+	return g.c.gateway.ResolveGatewayPrice(ctx, &gatewayv1.ResolveGatewayPriceRequest{Model: model})
+}

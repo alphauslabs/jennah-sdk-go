@@ -464,6 +464,19 @@ type (
 	RevokeGatewayTokenResponse  = gatewayv1.RevokeGatewayTokenResponse
 	UpsertGatewayBudgetRequest  = gatewayv1.UpsertGatewayBudgetRequest
 	UpsertGatewayBudgetResponse = gatewayv1.UpsertGatewayBudgetResponse
+	DeleteGatewayPriceRequest   = gatewayv1.DeleteGatewayPriceRequest
+	DeleteGatewayPriceResponse  = gatewayv1.DeleteGatewayPriceResponse
+	GatewayPrice                = gatewayv1.GatewayPrice
+	GatewayPriceChange          = gatewayv1.GatewayPriceChange
+	GatewayPriceRates           = gatewayv1.GatewayPriceRates
+	GatewayPriceSource          = gatewayv1.GatewayPriceSource
+	GatewayPriceTerms           = gatewayv1.GatewayPriceTerms
+	ListGatewayPricesRequest    = gatewayv1.ListGatewayPricesRequest
+	ListGatewayPricesResponse   = gatewayv1.ListGatewayPricesResponse
+	ResolveGatewayPriceRequest  = gatewayv1.ResolveGatewayPriceRequest
+	ResolveGatewayPriceResponse = gatewayv1.ResolveGatewayPriceResponse
+	SetGatewayPriceRequest      = gatewayv1.SetGatewayPriceRequest
+	SetGatewayPriceResponse     = gatewayv1.SetGatewayPriceResponse
 	UpsertGatewayPolicyRequest  = gatewayv1.UpsertGatewayPolicyRequest
 	UpsertGatewayPolicyResponse = gatewayv1.UpsertGatewayPolicyResponse
 )
@@ -487,4 +500,8 @@ const (
 	GatewayPricingStatus_GATEWAY_PRICING_STATUS_PRICED         = gatewayv1.GatewayPricingStatus_GATEWAY_PRICING_STATUS_PRICED
 	GatewayPricingStatus_GATEWAY_PRICING_STATUS_UNPRICED       = gatewayv1.GatewayPricingStatus_GATEWAY_PRICING_STATUS_UNPRICED
 	GatewayPricingStatus_GATEWAY_PRICING_STATUS_UNSPECIFIED    = gatewayv1.GatewayPricingStatus_GATEWAY_PRICING_STATUS_UNSPECIFIED
+	GatewayPriceSource_GATEWAY_PRICE_SOURCE_BUILT_IN           = gatewayv1.GatewayPriceSource_GATEWAY_PRICE_SOURCE_BUILT_IN
+	GatewayPriceSource_GATEWAY_PRICE_SOURCE_ENTERPRISE         = gatewayv1.GatewayPriceSource_GATEWAY_PRICE_SOURCE_ENTERPRISE
+	GatewayPriceSource_GATEWAY_PRICE_SOURCE_SERVER             = gatewayv1.GatewayPriceSource_GATEWAY_PRICE_SOURCE_SERVER
+	GatewayPriceSource_GATEWAY_PRICE_SOURCE_UNSPECIFIED        = gatewayv1.GatewayPriceSource_GATEWAY_PRICE_SOURCE_UNSPECIFIED
 )

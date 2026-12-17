@@ -31,6 +31,10 @@ const (
 	GatewayService_CreateGatewayToken_FullMethodName  = "/jennahapi.gateway.v1.GatewayService/CreateGatewayToken"
 	GatewayService_ListGatewayTokens_FullMethodName   = "/jennahapi.gateway.v1.GatewayService/ListGatewayTokens"
 	GatewayService_RevokeGatewayToken_FullMethodName  = "/jennahapi.gateway.v1.GatewayService/RevokeGatewayToken"
+	GatewayService_ListGatewayPrices_FullMethodName   = "/jennahapi.gateway.v1.GatewayService/ListGatewayPrices"
+	GatewayService_SetGatewayPrice_FullMethodName     = "/jennahapi.gateway.v1.GatewayService/SetGatewayPrice"
+	GatewayService_DeleteGatewayPrice_FullMethodName  = "/jennahapi.gateway.v1.GatewayService/DeleteGatewayPrice"
+	GatewayService_ResolveGatewayPrice_FullMethodName = "/jennahapi.gateway.v1.GatewayService/ResolveGatewayPrice"
 )
 
 // GatewayServiceClient is the client API for GatewayService service.
@@ -91,6 +95,23 @@ type GatewayServiceClient interface {
 	// `gateway.policies:manage` (management-class; refused unconditionally for
 	// API-key callers).
 	RevokeGatewayToken(ctx context.Context, in *RevokeGatewayTokenRequest, opts ...grpc.CallOption) (*RevokeGatewayTokenResponse, error)
+	// Lists the enterprise's own model prices, and optionally their newest
+	// changes. Server prices are not listed; use ResolveGatewayPrice to see which
+	// price a model gets. Authenticated, gated on `gateway.budgets:read`.
+	ListGatewayPrices(ctx context.Context, in *ListGatewayPricesRequest, opts ...grpc.CallOption) (*ListGatewayPricesResponse, error)
+	// Creates or replaces the enterprise's price for one model name or '*'
+	// pattern. It applies to usage recorded afterwards. Authenticated, gated on
+	// `gateway.budgets:manage` (management-class; refused unconditionally for
+	// API-key callers).
+	SetGatewayPrice(ctx context.Context, in *SetGatewayPriceRequest, opts ...grpc.CallOption) (*SetGatewayPriceResponse, error)
+	// Deletes the enterprise's price for one model name or pattern, so the server
+	// price, if any, applies again. Authenticated, gated on
+	// `gateway.budgets:manage` (management-class; refused unconditionally for
+	// API-key callers).
+	DeleteGatewayPrice(ctx context.Context, in *DeleteGatewayPriceRequest, opts ...grpc.CallOption) (*DeleteGatewayPriceResponse, error)
+	// Returns the price one model gets in the caller's enterprise, and where it
+	// comes from. Authenticated, gated on `gateway.budgets:read`.
+	ResolveGatewayPrice(ctx context.Context, in *ResolveGatewayPriceRequest, opts ...grpc.CallOption) (*ResolveGatewayPriceResponse, error)
 }
 
 type gatewayServiceClient struct {
@@ -221,6 +242,46 @@ func (c *gatewayServiceClient) RevokeGatewayToken(ctx context.Context, in *Revok
 	return out, nil
 }
 
+func (c *gatewayServiceClient) ListGatewayPrices(ctx context.Context, in *ListGatewayPricesRequest, opts ...grpc.CallOption) (*ListGatewayPricesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListGatewayPricesResponse)
+	err := c.cc.Invoke(ctx, GatewayService_ListGatewayPrices_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gatewayServiceClient) SetGatewayPrice(ctx context.Context, in *SetGatewayPriceRequest, opts ...grpc.CallOption) (*SetGatewayPriceResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetGatewayPriceResponse)
+	err := c.cc.Invoke(ctx, GatewayService_SetGatewayPrice_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gatewayServiceClient) DeleteGatewayPrice(ctx context.Context, in *DeleteGatewayPriceRequest, opts ...grpc.CallOption) (*DeleteGatewayPriceResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DeleteGatewayPriceResponse)
+	err := c.cc.Invoke(ctx, GatewayService_DeleteGatewayPrice_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gatewayServiceClient) ResolveGatewayPrice(ctx context.Context, in *ResolveGatewayPriceRequest, opts ...grpc.CallOption) (*ResolveGatewayPriceResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResolveGatewayPriceResponse)
+	err := c.cc.Invoke(ctx, GatewayService_ResolveGatewayPrice_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // GatewayServiceServer is the server API for GatewayService service.
 // All implementations must embed UnimplementedGatewayServiceServer
 // for forward compatibility.
@@ -279,6 +340,23 @@ type GatewayServiceServer interface {
 	// `gateway.policies:manage` (management-class; refused unconditionally for
 	// API-key callers).
 	RevokeGatewayToken(context.Context, *RevokeGatewayTokenRequest) (*RevokeGatewayTokenResponse, error)
+	// Lists the enterprise's own model prices, and optionally their newest
+	// changes. Server prices are not listed; use ResolveGatewayPrice to see which
+	// price a model gets. Authenticated, gated on `gateway.budgets:read`.
+	ListGatewayPrices(context.Context, *ListGatewayPricesRequest) (*ListGatewayPricesResponse, error)
+	// Creates or replaces the enterprise's price for one model name or '*'
+	// pattern. It applies to usage recorded afterwards. Authenticated, gated on
+	// `gateway.budgets:manage` (management-class; refused unconditionally for
+	// API-key callers).
+	SetGatewayPrice(context.Context, *SetGatewayPriceRequest) (*SetGatewayPriceResponse, error)
+	// Deletes the enterprise's price for one model name or pattern, so the server
+	// price, if any, applies again. Authenticated, gated on
+	// `gateway.budgets:manage` (management-class; refused unconditionally for
+	// API-key callers).
+	DeleteGatewayPrice(context.Context, *DeleteGatewayPriceRequest) (*DeleteGatewayPriceResponse, error)
+	// Returns the price one model gets in the caller's enterprise, and where it
+	// comes from. Authenticated, gated on `gateway.budgets:read`.
+	ResolveGatewayPrice(context.Context, *ResolveGatewayPriceRequest) (*ResolveGatewayPriceResponse, error)
 	mustEmbedUnimplementedGatewayServiceServer()
 }
 
@@ -324,6 +402,18 @@ func (UnimplementedGatewayServiceServer) ListGatewayTokens(context.Context, *Lis
 }
 func (UnimplementedGatewayServiceServer) RevokeGatewayToken(context.Context, *RevokeGatewayTokenRequest) (*RevokeGatewayTokenResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method RevokeGatewayToken not implemented")
+}
+func (UnimplementedGatewayServiceServer) ListGatewayPrices(context.Context, *ListGatewayPricesRequest) (*ListGatewayPricesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListGatewayPrices not implemented")
+}
+func (UnimplementedGatewayServiceServer) SetGatewayPrice(context.Context, *SetGatewayPriceRequest) (*SetGatewayPriceResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetGatewayPrice not implemented")
+}
+func (UnimplementedGatewayServiceServer) DeleteGatewayPrice(context.Context, *DeleteGatewayPriceRequest) (*DeleteGatewayPriceResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeleteGatewayPrice not implemented")
+}
+func (UnimplementedGatewayServiceServer) ResolveGatewayPrice(context.Context, *ResolveGatewayPriceRequest) (*ResolveGatewayPriceResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ResolveGatewayPrice not implemented")
 }
 func (UnimplementedGatewayServiceServer) mustEmbedUnimplementedGatewayServiceServer() {}
 func (UnimplementedGatewayServiceServer) testEmbeddedByValue()                        {}
@@ -562,6 +652,78 @@ func _GatewayService_RevokeGatewayToken_Handler(srv interface{}, ctx context.Con
 	return interceptor(ctx, in, info, handler)
 }
 
+func _GatewayService_ListGatewayPrices_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListGatewayPricesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GatewayServiceServer).ListGatewayPrices(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: GatewayService_ListGatewayPrices_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GatewayServiceServer).ListGatewayPrices(ctx, req.(*ListGatewayPricesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _GatewayService_SetGatewayPrice_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetGatewayPriceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GatewayServiceServer).SetGatewayPrice(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: GatewayService_SetGatewayPrice_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GatewayServiceServer).SetGatewayPrice(ctx, req.(*SetGatewayPriceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _GatewayService_DeleteGatewayPrice_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteGatewayPriceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GatewayServiceServer).DeleteGatewayPrice(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: GatewayService_DeleteGatewayPrice_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GatewayServiceServer).DeleteGatewayPrice(ctx, req.(*DeleteGatewayPriceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _GatewayService_ResolveGatewayPrice_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResolveGatewayPriceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GatewayServiceServer).ResolveGatewayPrice(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: GatewayService_ResolveGatewayPrice_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GatewayServiceServer).ResolveGatewayPrice(ctx, req.(*ResolveGatewayPriceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // GatewayService_ServiceDesc is the grpc.ServiceDesc for GatewayService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -616,6 +778,22 @@ var GatewayService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "RevokeGatewayToken",
 			Handler:    _GatewayService_RevokeGatewayToken_Handler,
+		},
+		{
+			MethodName: "ListGatewayPrices",
+			Handler:    _GatewayService_ListGatewayPrices_Handler,
+		},
+		{
+			MethodName: "SetGatewayPrice",
+			Handler:    _GatewayService_SetGatewayPrice_Handler,
+		},
+		{
+			MethodName: "DeleteGatewayPrice",
+			Handler:    _GatewayService_DeleteGatewayPrice_Handler,
+		},
+		{
+			MethodName: "ResolveGatewayPrice",
+			Handler:    _GatewayService_ResolveGatewayPrice_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
