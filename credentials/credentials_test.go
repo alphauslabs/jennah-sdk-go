@@ -29,8 +29,7 @@ const cliWritten = `{
 // touches the developer's real session.
 func isolate(t *testing.T) string {
 	t.Helper()
-	dir := t.TempDir()
-	t.Setenv("XDG_CONFIG_HOME", dir)
+	dir := isolateConfigDir(t)
 	// Resolve through the package so the test asserts against the same path the
 	// code writes, rather than re-deriving the layout.
 	path, err := credentials.Path()

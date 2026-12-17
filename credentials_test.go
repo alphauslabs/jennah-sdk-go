@@ -21,8 +21,7 @@ import (
 // fail in CI for reasons having nothing to do with the code.
 func isolateCredentials(t *testing.T) string {
 	t.Helper()
-	dir := t.TempDir()
-	t.Setenv("XDG_CONFIG_HOME", dir)
+	dir := isolateConfigDir(t)
 	t.Setenv(credentials.EnvAPIKey, "")
 	return filepath.Join(dir, "jennah", "credentials")
 }
