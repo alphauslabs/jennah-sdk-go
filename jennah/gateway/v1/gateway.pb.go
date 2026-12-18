@@ -445,8 +445,12 @@ type GetGatewayStatusResponse struct {
 	// Public TLS gRPC endpoint (for example, "https://jennah-gw.alphaus.cloud")
 	// that remote customer-hosted agentgateway instances connect to.
 	ControlPlaneEndpoint string `protobuf:"bytes,9,opt,name=control_plane_endpoint,json=controlPlaneEndpoint,proto3" json:"control_plane_endpoint,omitempty"`
-	unknownFields        protoimpl.UnknownFields
-	sizeCache            protoimpl.SizeCache
+	// The most active (not revoked) gateway tokens the caller's plan allows, and
+	// how many the enterprise has. max_gateway_tokens is 0 when no limit applies.
+	MaxGatewayTokens    int32 `protobuf:"varint,10,opt,name=max_gateway_tokens,json=maxGatewayTokens,proto3" json:"max_gateway_tokens,omitempty"`
+	ActiveGatewayTokens int32 `protobuf:"varint,11,opt,name=active_gateway_tokens,json=activeGatewayTokens,proto3" json:"active_gateway_tokens,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
 }
 
 func (x *GetGatewayStatusResponse) Reset() {
@@ -540,6 +544,20 @@ func (x *GetGatewayStatusResponse) GetControlPlaneEndpoint() string {
 		return x.ControlPlaneEndpoint
 	}
 	return ""
+}
+
+func (x *GetGatewayStatusResponse) GetMaxGatewayTokens() int32 {
+	if x != nil {
+		return x.MaxGatewayTokens
+	}
+	return 0
+}
+
+func (x *GetGatewayStatusResponse) GetActiveGatewayTokens() int32 {
+	if x != nil {
+		return x.ActiveGatewayTokens
+	}
+	return 0
 }
 
 // One ordered governance rule evaluated by ext_authz. A rule matches a request
@@ -3542,7 +3560,7 @@ var File_jennah_gateway_v1_gateway_proto protoreflect.FileDescriptor
 const file_jennah_gateway_v1_gateway_proto_rawDesc = "" +
 	"\n" +
 	"\x1fjennah/gateway/v1/gateway.proto\x12\x14jennahapi.gateway.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x19\n" +
-	"\x17GetGatewayStatusRequest\"\xfc\x03\n" +
+	"\x17GetGatewayStatusRequest\"\xde\x04\n" +
 	"\x18GetGatewayStatusResponse\x12\x18\n" +
 	"\aenabled\x18\x01 \x01(\bR\aenabled\x12!\n" +
 	"\fotlp_enabled\x18\x02 \x01(\bR\votlpEnabled\x12J\n" +
@@ -3552,7 +3570,10 @@ const file_jennah_gateway_v1_gateway_proto_rawDesc = "" +
 	"\x14event_retention_days\x18\x06 \x01(\x05R\x12eventRetentionDays\x122\n" +
 	"\x15body_redaction_active\x18\a \x01(\bR\x13bodyRedactionActive\x12P\n" +
 	"\x11operator_policies\x18\b \x03(\v2#.jennahapi.gateway.v1.GatewayPolicyR\x10operatorPolicies\x124\n" +
-	"\x16control_plane_endpoint\x18\t \x01(\tR\x14controlPlaneEndpoint\"\x9e\x06\n" +
+	"\x16control_plane_endpoint\x18\t \x01(\tR\x14controlPlaneEndpoint\x12,\n" +
+	"\x12max_gateway_tokens\x18\n" +
+	" \x01(\x05R\x10maxGatewayTokens\x122\n" +
+	"\x15active_gateway_tokens\x18\v \x01(\x05R\x13activeGatewayTokens\"\x9e\x06\n" +
 	"\rGatewayPolicy\x12\x1b\n" +
 	"\tpolicy_id\x18\x01 \x01(\tR\bpolicyId\x12\x1a\n" +
 	"\bpriority\x18\x02 \x01(\x05R\bpriority\x12\x18\n" +
