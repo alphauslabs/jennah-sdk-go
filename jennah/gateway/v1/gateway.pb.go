@@ -449,8 +449,14 @@ type GetGatewayStatusResponse struct {
 	// how many the enterprise has. max_gateway_tokens is 0 when no limit applies.
 	MaxGatewayTokens    int32 `protobuf:"varint,10,opt,name=max_gateway_tokens,json=maxGatewayTokens,proto3" json:"max_gateway_tokens,omitempty"`
 	ActiveGatewayTokens int32 `protobuf:"varint,11,opt,name=active_gateway_tokens,json=activeGatewayTokens,proto3" json:"active_gateway_tokens,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
+	// Monthly governed gateway event allowance for the caller's plan (0 when
+	// unlimited or unmetered), current UTC-month governed event count, and
+	// whether storing new gateway audit events is currently paused.
+	MonthlyGatewayEventsLimit int64 `protobuf:"varint,12,opt,name=monthly_gateway_events_limit,json=monthlyGatewayEventsLimit,proto3" json:"monthly_gateway_events_limit,omitempty"`
+	MonthlyGatewayEventsUsed  int64 `protobuf:"varint,13,opt,name=monthly_gateway_events_used,json=monthlyGatewayEventsUsed,proto3" json:"monthly_gateway_events_used,omitempty"`
+	AuditStoragePaused        bool  `protobuf:"varint,14,opt,name=audit_storage_paused,json=auditStoragePaused,proto3" json:"audit_storage_paused,omitempty"`
+	unknownFields             protoimpl.UnknownFields
+	sizeCache                 protoimpl.SizeCache
 }
 
 func (x *GetGatewayStatusResponse) Reset() {
@@ -558,6 +564,27 @@ func (x *GetGatewayStatusResponse) GetActiveGatewayTokens() int32 {
 		return x.ActiveGatewayTokens
 	}
 	return 0
+}
+
+func (x *GetGatewayStatusResponse) GetMonthlyGatewayEventsLimit() int64 {
+	if x != nil {
+		return x.MonthlyGatewayEventsLimit
+	}
+	return 0
+}
+
+func (x *GetGatewayStatusResponse) GetMonthlyGatewayEventsUsed() int64 {
+	if x != nil {
+		return x.MonthlyGatewayEventsUsed
+	}
+	return 0
+}
+
+func (x *GetGatewayStatusResponse) GetAuditStoragePaused() bool {
+	if x != nil {
+		return x.AuditStoragePaused
+	}
+	return false
 }
 
 // One ordered governance rule evaluated by ext_authz. A rule matches a request
@@ -3560,7 +3587,7 @@ var File_jennah_gateway_v1_gateway_proto protoreflect.FileDescriptor
 const file_jennah_gateway_v1_gateway_proto_rawDesc = "" +
 	"\n" +
 	"\x1fjennah/gateway/v1/gateway.proto\x12\x14jennahapi.gateway.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x19\n" +
-	"\x17GetGatewayStatusRequest\"\xde\x04\n" +
+	"\x17GetGatewayStatusRequest\"\x90\x06\n" +
 	"\x18GetGatewayStatusResponse\x12\x18\n" +
 	"\aenabled\x18\x01 \x01(\bR\aenabled\x12!\n" +
 	"\fotlp_enabled\x18\x02 \x01(\bR\votlpEnabled\x12J\n" +
@@ -3573,7 +3600,10 @@ const file_jennah_gateway_v1_gateway_proto_rawDesc = "" +
 	"\x16control_plane_endpoint\x18\t \x01(\tR\x14controlPlaneEndpoint\x12,\n" +
 	"\x12max_gateway_tokens\x18\n" +
 	" \x01(\x05R\x10maxGatewayTokens\x122\n" +
-	"\x15active_gateway_tokens\x18\v \x01(\x05R\x13activeGatewayTokens\"\x9e\x06\n" +
+	"\x15active_gateway_tokens\x18\v \x01(\x05R\x13activeGatewayTokens\x12?\n" +
+	"\x1cmonthly_gateway_events_limit\x18\f \x01(\x03R\x19monthlyGatewayEventsLimit\x12=\n" +
+	"\x1bmonthly_gateway_events_used\x18\r \x01(\x03R\x18monthlyGatewayEventsUsed\x120\n" +
+	"\x14audit_storage_paused\x18\x0e \x01(\bR\x12auditStoragePaused\"\x9e\x06\n" +
 	"\rGatewayPolicy\x12\x1b\n" +
 	"\tpolicy_id\x18\x01 \x01(\tR\bpolicyId\x12\x1a\n" +
 	"\bpriority\x18\x02 \x01(\x05R\bpriority\x12\x18\n" +
