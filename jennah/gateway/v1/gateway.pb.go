@@ -2230,6 +2230,10 @@ type GatewayKeyUsage struct {
 	RequestCount  int64                  `protobuf:"varint,2,opt,name=request_count,json=requestCount,proto3" json:"request_count,omitempty"`
 	TotalTokens   int64                  `protobuf:"varint,3,opt,name=total_tokens,json=totalTokens,proto3" json:"total_tokens,omitempty"`
 	UsdMicros     int64                  `protobuf:"varint,4,opt,name=usd_micros,json=usdMicros,proto3" json:"usd_micros,omitempty"`
+	InputTokens   int64                  `protobuf:"varint,5,opt,name=input_tokens,json=inputTokens,proto3" json:"input_tokens,omitempty"`
+	OutputTokens  int64                  `protobuf:"varint,6,opt,name=output_tokens,json=outputTokens,proto3" json:"output_tokens,omitempty"`
+	CachedTokens  int64                  `protobuf:"varint,7,opt,name=cached_tokens,json=cachedTokens,proto3" json:"cached_tokens,omitempty"`
+	HasUnpriced   bool                   `protobuf:"varint,8,opt,name=has_unpriced,json=hasUnpriced,proto3" json:"has_unpriced,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2290,6 +2294,34 @@ func (x *GatewayKeyUsage) GetUsdMicros() int64 {
 		return x.UsdMicros
 	}
 	return 0
+}
+
+func (x *GatewayKeyUsage) GetInputTokens() int64 {
+	if x != nil {
+		return x.InputTokens
+	}
+	return 0
+}
+
+func (x *GatewayKeyUsage) GetOutputTokens() int64 {
+	if x != nil {
+		return x.OutputTokens
+	}
+	return 0
+}
+
+func (x *GatewayKeyUsage) GetCachedTokens() int64 {
+	if x != nil {
+		return x.CachedTokens
+	}
+	return 0
+}
+
+func (x *GatewayKeyUsage) GetHasUnpriced() bool {
+	if x != nil {
+		return x.HasUnpriced
+	}
+	return false
 }
 
 // Request message for GatewayService.GetGatewayUsage.
@@ -3758,13 +3790,17 @@ const file_jennah_gateway_v1_gateway_proto_rawDesc = "" +
 	"\rcached_tokens\x18\x05 \x01(\x03R\fcachedTokens\x12\x1d\n" +
 	"\n" +
 	"usd_micros\x18\x06 \x01(\x03R\tusdMicros\x12!\n" +
-	"\fhas_unpriced\x18\a \x01(\bR\vhasUnpriced\"\x8f\x01\n" +
+	"\fhas_unpriced\x18\a \x01(\bR\vhasUnpriced\"\x9f\x02\n" +
 	"\x0fGatewayKeyUsage\x12\x15\n" +
 	"\x06key_id\x18\x01 \x01(\tR\x05keyId\x12#\n" +
 	"\rrequest_count\x18\x02 \x01(\x03R\frequestCount\x12!\n" +
 	"\ftotal_tokens\x18\x03 \x01(\x03R\vtotalTokens\x12\x1d\n" +
 	"\n" +
-	"usd_micros\x18\x04 \x01(\x03R\tusdMicros\"|\n" +
+	"usd_micros\x18\x04 \x01(\x03R\tusdMicros\x12!\n" +
+	"\finput_tokens\x18\x05 \x01(\x03R\vinputTokens\x12#\n" +
+	"\routput_tokens\x18\x06 \x01(\x03R\foutputTokens\x12#\n" +
+	"\rcached_tokens\x18\a \x01(\x03R\fcachedTokens\x12!\n" +
+	"\fhas_unpriced\x18\b \x01(\bR\vhasUnpriced\"|\n" +
 	"\x16GetGatewayUsageRequest\x120\n" +
 	"\x05since\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\x05since\x120\n" +
 	"\x05until\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\x05until\"\xfd\x04\n" +
