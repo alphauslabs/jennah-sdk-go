@@ -2330,7 +2330,11 @@ type GetGatewayUsageRequest struct {
 	// Inclusive window start (defaults to 24 hours before until when omitted).
 	Since *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=since,proto3" json:"since,omitempty"`
 	// Exclusive window end (defaults to now when omitted).
-	Until         *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=until,proto3" json:"until,omitempty"`
+	Until *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=until,proto3" json:"until,omitempty"`
+	// When true, returns lifetime totals across all recorded UTC days from
+	// the persistent daily usage rollup table. Mutually exclusive with
+	// `since` and `until` (combining them returns InvalidArgument).
+	AllTime       bool `protobuf:"varint,3,opt,name=all_time,json=allTime,proto3" json:"all_time,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2377,6 +2381,13 @@ func (x *GetGatewayUsageRequest) GetUntil() *timestamppb.Timestamp {
 		return x.Until
 	}
 	return nil
+}
+
+func (x *GetGatewayUsageRequest) GetAllTime() bool {
+	if x != nil {
+		return x.AllTime
+	}
+	return false
 }
 
 // Response message for GatewayService.GetGatewayUsage.
@@ -3800,10 +3811,11 @@ const file_jennah_gateway_v1_gateway_proto_rawDesc = "" +
 	"\finput_tokens\x18\x05 \x01(\x03R\vinputTokens\x12#\n" +
 	"\routput_tokens\x18\x06 \x01(\x03R\foutputTokens\x12#\n" +
 	"\rcached_tokens\x18\a \x01(\x03R\fcachedTokens\x12!\n" +
-	"\fhas_unpriced\x18\b \x01(\bR\vhasUnpriced\"|\n" +
+	"\fhas_unpriced\x18\b \x01(\bR\vhasUnpriced\"\x97\x01\n" +
 	"\x16GetGatewayUsageRequest\x120\n" +
 	"\x05since\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\x05since\x120\n" +
-	"\x05until\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\x05until\"\xfd\x04\n" +
+	"\x05until\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\x05until\x12\x19\n" +
+	"\ball_time\x18\x03 \x01(\bR\aallTime\"\xfd\x04\n" +
 	"\x17GetGatewayUsageResponse\x120\n" +
 	"\x05since\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\x05since\x120\n" +
 	"\x05until\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\x05until\x12%\n" +
