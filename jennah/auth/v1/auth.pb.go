@@ -738,7 +738,11 @@ type WhoAmIResponse struct {
 	// with all of its own selectors. Set only for an API-key caller; unset for a
 	// user token, and left unset if the key's record can't be read. A key with no
 	// expires_at here never expires; a missing api_key means unknown.
-	ApiKey        *ApiKey `protobuf:"bytes,4,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	ApiKey *ApiKey `protobuf:"bytes,4,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	// The OAuth grant the caller authenticated with when presenting an opaque
+	// jennah_oat_ bearer token. Set only for OAuth-delegated callers; unset for
+	// user JWTs and API keys.
+	OauthGrant    *OAuthGrant `protobuf:"bytes,5,opt,name=oauth_grant,json=oauthGrant,proto3" json:"oauth_grant,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -797,6 +801,13 @@ func (x *WhoAmIResponse) GetPermissions() []string {
 func (x *WhoAmIResponse) GetApiKey() *ApiKey {
 	if x != nil {
 		return x.ApiKey
+	}
+	return nil
+}
+
+func (x *WhoAmIResponse) GetOauthGrant() *OAuthGrant {
+	if x != nil {
+		return x.OauthGrant
 	}
 	return nil
 }
@@ -4719,7 +4730,7 @@ var File_jennah_auth_v1_auth_proto protoreflect.FileDescriptor
 
 const file_jennah_auth_v1_auth_proto_rawDesc = "" +
 	"\n" +
-	"\x19jennah/auth/v1/auth.proto\x12\x11jennahapi.auth.v1\x1a$gnostic/openapi/v3/annotations.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xad\x01\n" +
+	"\x19jennah/auth/v1/auth.proto\x12\x11jennahapi.auth.v1\x1a$gnostic/openapi/v3/annotations.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1ajennah/auth/v1/oauth.proto\"\xad\x01\n" +
 	"\n" +
 	"Membership\x12#\n" +
 	"\renterprise_id\x18\x01 \x01(\tR\fenterpriseId\x12+\n" +
@@ -4741,12 +4752,14 @@ const file_jennah_auth_v1_auth_proto_rawDesc = "" +
 	"\rtrial_ends_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\vtrialEndsAt\x12!\n" +
 	"\ftrial_active\x18\x03 \x01(\bR\vtrialActive\x12D\n" +
 	"\x10gateway_stops_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\x0egatewayStopsAt\"\x0f\n" +
-	"\rWhoAmIRequest\"\xe1\x01\n" +
+	"\rWhoAmIRequest\"\xa1\x02\n" +
 	"\x0eWhoAmIResponse\x127\n" +
 	"\bidentity\x18\x01 \x01(\v2\x1b.jennahapi.auth.v1.IdentityR\bidentity\x12@\n" +
 	"\ventitlement\x18\x02 \x01(\v2\x1e.jennahapi.auth.v1.EntitlementR\ventitlement\x12 \n" +
 	"\vpermissions\x18\x03 \x03(\tR\vpermissions\x122\n" +
-	"\aapi_key\x18\x04 \x01(\v2\x19.jennahapi.auth.v1.ApiKeyR\x06apiKey\"\xf5\x01\n" +
+	"\aapi_key\x18\x04 \x01(\v2\x19.jennahapi.auth.v1.ApiKeyR\x06apiKey\x12>\n" +
+	"\voauth_grant\x18\x05 \x01(\v2\x1d.jennahapi.auth.v1.OAuthGrantR\n" +
+	"oauthGrant\"\xf5\x01\n" +
 	"\x11StartLoginRequest\x127\n" +
 	"\bprovider\x18\x01 \x01(\x0e2\x1b.jennahapi.auth.v1.ProviderR\bprovider\x12>\n" +
 	"\vclient_type\x18\x02 \x01(\x0e2\x1d.jennahapi.auth.v1.ClientTypeR\n" +
@@ -5184,6 +5197,7 @@ var file_jennah_auth_v1_auth_proto_goTypes = []any{
 	(*DeleteRoleRequest)(nil),                  // 73: jennahapi.auth.v1.DeleteRoleRequest
 	(*DeleteRoleResponse)(nil),                 // 74: jennahapi.auth.v1.DeleteRoleResponse
 	(*timestamppb.Timestamp)(nil),              // 75: google.protobuf.Timestamp
+	(*OAuthGrant)(nil),                         // 76: jennahapi.auth.v1.OAuthGrant
 }
 var file_jennah_auth_v1_auth_proto_depIdxs = []int32{
 	3,  // 0: jennahapi.auth.v1.Membership.role:type_name -> jennahapi.auth.v1.Role
@@ -5195,114 +5209,115 @@ var file_jennah_auth_v1_auth_proto_depIdxs = []int32{
 	8,  // 6: jennahapi.auth.v1.WhoAmIResponse.identity:type_name -> jennahapi.auth.v1.Identity
 	9,  // 7: jennahapi.auth.v1.WhoAmIResponse.entitlement:type_name -> jennahapi.auth.v1.Entitlement
 	30, // 8: jennahapi.auth.v1.WhoAmIResponse.api_key:type_name -> jennahapi.auth.v1.ApiKey
-	0,  // 9: jennahapi.auth.v1.StartLoginRequest.provider:type_name -> jennahapi.auth.v1.Provider
-	1,  // 10: jennahapi.auth.v1.StartLoginRequest.client_type:type_name -> jennahapi.auth.v1.ClientType
-	2,  // 11: jennahapi.auth.v1.StartLoginRequest.response_mode:type_name -> jennahapi.auth.v1.ResponseMode
-	0,  // 12: jennahapi.auth.v1.CompleteLoginRequest.provider:type_name -> jennahapi.auth.v1.Provider
-	8,  // 13: jennahapi.auth.v1.CompleteLoginResponse.identity:type_name -> jennahapi.auth.v1.Identity
-	2,  // 14: jennahapi.auth.v1.CompleteLoginResponse.response_mode:type_name -> jennahapi.auth.v1.ResponseMode
-	0,  // 15: jennahapi.auth.v1.StartDeviceLoginRequest.provider:type_name -> jennahapi.auth.v1.Provider
-	5,  // 16: jennahapi.auth.v1.PollDeviceLoginResponse.status:type_name -> jennahapi.auth.v1.PollDeviceLoginResponse.Status
-	8,  // 17: jennahapi.auth.v1.PollDeviceLoginResponse.identity:type_name -> jennahapi.auth.v1.Identity
-	2,  // 18: jennahapi.auth.v1.RipplePasswordLoginRequest.response_mode:type_name -> jennahapi.auth.v1.ResponseMode
-	6,  // 19: jennahapi.auth.v1.RipplePasswordLoginResponse.challenge:type_name -> jennahapi.auth.v1.RipplePasswordLoginResponse.Challenge
-	8,  // 20: jennahapi.auth.v1.RipplePasswordLoginResponse.identity:type_name -> jennahapi.auth.v1.Identity
-	2,  // 21: jennahapi.auth.v1.RipplePasswordLoginResponse.response_mode:type_name -> jennahapi.auth.v1.ResponseMode
-	75, // 22: jennahapi.auth.v1.ApiKey.created_at:type_name -> google.protobuf.Timestamp
-	75, // 23: jennahapi.auth.v1.ApiKey.last_used_at:type_name -> google.protobuf.Timestamp
-	75, // 24: jennahapi.auth.v1.ApiKey.expires_at:type_name -> google.protobuf.Timestamp
-	75, // 25: jennahapi.auth.v1.ApiKey.revoked_at:type_name -> google.protobuf.Timestamp
-	75, // 26: jennahapi.auth.v1.CreateApiKeyRequest.expires_at:type_name -> google.protobuf.Timestamp
-	30, // 27: jennahapi.auth.v1.CreateApiKeyResponse.key:type_name -> jennahapi.auth.v1.ApiKey
-	30, // 28: jennahapi.auth.v1.ListApiKeysResponse.keys:type_name -> jennahapi.auth.v1.ApiKey
-	75, // 29: jennahapi.auth.v1.RevokeApiKeyResponse.revoked_at:type_name -> google.protobuf.Timestamp
-	3,  // 30: jennahapi.auth.v1.Invitation.role:type_name -> jennahapi.auth.v1.Role
-	4,  // 31: jennahapi.auth.v1.Invitation.status:type_name -> jennahapi.auth.v1.InvitationStatus
-	75, // 32: jennahapi.auth.v1.Invitation.created_at:type_name -> google.protobuf.Timestamp
-	75, // 33: jennahapi.auth.v1.Invitation.expires_at:type_name -> google.protobuf.Timestamp
-	3,  // 34: jennahapi.auth.v1.Member.role:type_name -> jennahapi.auth.v1.Role
-	75, // 35: jennahapi.auth.v1.Member.joined_at:type_name -> google.protobuf.Timestamp
-	3,  // 36: jennahapi.auth.v1.InviteMemberRequest.role:type_name -> jennahapi.auth.v1.Role
-	37, // 37: jennahapi.auth.v1.InviteMemberResponse.invitation:type_name -> jennahapi.auth.v1.Invitation
-	37, // 38: jennahapi.auth.v1.ListInvitationsResponse.invitations:type_name -> jennahapi.auth.v1.Invitation
-	3,  // 39: jennahapi.auth.v1.AcceptInvitationResponse.role:type_name -> jennahapi.auth.v1.Role
-	38, // 40: jennahapi.auth.v1.ListMembersResponse.members:type_name -> jennahapi.auth.v1.Member
-	3,  // 41: jennahapi.auth.v1.ChangeMemberRoleRequest.role:type_name -> jennahapi.auth.v1.Role
-	38, // 42: jennahapi.auth.v1.ChangeMemberRoleResponse.member:type_name -> jennahapi.auth.v1.Member
-	38, // 43: jennahapi.auth.v1.TransferRootResponse.new_root:type_name -> jennahapi.auth.v1.Member
-	38, // 44: jennahapi.auth.v1.TransferRootResponse.previous_root:type_name -> jennahapi.auth.v1.Member
-	55, // 45: jennahapi.auth.v1.UpdateEnterpriseResponse.enterprise:type_name -> jennahapi.auth.v1.Enterprise
-	75, // 46: jennahapi.auth.v1.CustomRole.created_at:type_name -> google.protobuf.Timestamp
-	75, // 47: jennahapi.auth.v1.CustomRole.updated_at:type_name -> google.protobuf.Timestamp
-	58, // 48: jennahapi.auth.v1.ListPermissionsResponse.permissions:type_name -> jennahapi.auth.v1.Permission
-	59, // 49: jennahapi.auth.v1.CreateRoleResponse.role:type_name -> jennahapi.auth.v1.CustomRole
-	59, // 50: jennahapi.auth.v1.ListRolesResponse.roles:type_name -> jennahapi.auth.v1.CustomRole
-	59, // 51: jennahapi.auth.v1.GetRoleResponse.role:type_name -> jennahapi.auth.v1.CustomRole
-	60, // 52: jennahapi.auth.v1.UpdateRoleRequest.agent_selectors:type_name -> jennahapi.auth.v1.AgentSelectorList
-	61, // 53: jennahapi.auth.v1.UpdateRoleRequest.dataset_selectors:type_name -> jennahapi.auth.v1.DatasetSelectorList
-	62, // 54: jennahapi.auth.v1.UpdateRoleRequest.subject_selectors:type_name -> jennahapi.auth.v1.SubjectSelectorList
-	59, // 55: jennahapi.auth.v1.UpdateRoleResponse.role:type_name -> jennahapi.auth.v1.CustomRole
-	10, // 56: jennahapi.auth.v1.AuthService.WhoAmI:input_type -> jennahapi.auth.v1.WhoAmIRequest
-	12, // 57: jennahapi.auth.v1.AuthService.StartLogin:input_type -> jennahapi.auth.v1.StartLoginRequest
-	14, // 58: jennahapi.auth.v1.AuthService.CompleteLogin:input_type -> jennahapi.auth.v1.CompleteLoginRequest
-	16, // 59: jennahapi.auth.v1.AuthService.ExchangeCode:input_type -> jennahapi.auth.v1.ExchangeCodeRequest
-	18, // 60: jennahapi.auth.v1.AuthService.StartDeviceLogin:input_type -> jennahapi.auth.v1.StartDeviceLoginRequest
-	20, // 61: jennahapi.auth.v1.AuthService.PollDeviceLogin:input_type -> jennahapi.auth.v1.PollDeviceLoginRequest
-	22, // 62: jennahapi.auth.v1.AuthService.RefreshToken:input_type -> jennahapi.auth.v1.RefreshTokenRequest
-	24, // 63: jennahapi.auth.v1.AuthService.Logout:input_type -> jennahapi.auth.v1.LogoutRequest
-	26, // 64: jennahapi.auth.v1.AuthService.RipplePasswordLogin:input_type -> jennahapi.auth.v1.RipplePasswordLoginRequest
-	28, // 65: jennahapi.auth.v1.AuthService.RequestRippleEmailCode:input_type -> jennahapi.auth.v1.RequestRippleEmailCodeRequest
-	31, // 66: jennahapi.auth.v1.AuthService.CreateApiKey:input_type -> jennahapi.auth.v1.CreateApiKeyRequest
-	33, // 67: jennahapi.auth.v1.AuthService.ListApiKeys:input_type -> jennahapi.auth.v1.ListApiKeysRequest
-	35, // 68: jennahapi.auth.v1.AuthService.RevokeApiKey:input_type -> jennahapi.auth.v1.RevokeApiKeyRequest
-	39, // 69: jennahapi.auth.v1.AuthService.InviteMember:input_type -> jennahapi.auth.v1.InviteMemberRequest
-	41, // 70: jennahapi.auth.v1.AuthService.ListInvitations:input_type -> jennahapi.auth.v1.ListInvitationsRequest
-	43, // 71: jennahapi.auth.v1.AuthService.RevokeInvitation:input_type -> jennahapi.auth.v1.RevokeInvitationRequest
-	45, // 72: jennahapi.auth.v1.AuthService.AcceptInvitation:input_type -> jennahapi.auth.v1.AcceptInvitationRequest
-	47, // 73: jennahapi.auth.v1.AuthService.ListMembers:input_type -> jennahapi.auth.v1.ListMembersRequest
-	49, // 74: jennahapi.auth.v1.AuthService.ChangeMemberRole:input_type -> jennahapi.auth.v1.ChangeMemberRoleRequest
-	51, // 75: jennahapi.auth.v1.AuthService.RemoveMember:input_type -> jennahapi.auth.v1.RemoveMemberRequest
-	53, // 76: jennahapi.auth.v1.AuthService.TransferRoot:input_type -> jennahapi.auth.v1.TransferRootRequest
-	56, // 77: jennahapi.auth.v1.AuthService.UpdateEnterprise:input_type -> jennahapi.auth.v1.UpdateEnterpriseRequest
-	63, // 78: jennahapi.auth.v1.AuthService.ListPermissions:input_type -> jennahapi.auth.v1.ListPermissionsRequest
-	65, // 79: jennahapi.auth.v1.AuthService.CreateRole:input_type -> jennahapi.auth.v1.CreateRoleRequest
-	67, // 80: jennahapi.auth.v1.AuthService.ListRoles:input_type -> jennahapi.auth.v1.ListRolesRequest
-	69, // 81: jennahapi.auth.v1.AuthService.GetRole:input_type -> jennahapi.auth.v1.GetRoleRequest
-	71, // 82: jennahapi.auth.v1.AuthService.UpdateRole:input_type -> jennahapi.auth.v1.UpdateRoleRequest
-	73, // 83: jennahapi.auth.v1.AuthService.DeleteRole:input_type -> jennahapi.auth.v1.DeleteRoleRequest
-	11, // 84: jennahapi.auth.v1.AuthService.WhoAmI:output_type -> jennahapi.auth.v1.WhoAmIResponse
-	13, // 85: jennahapi.auth.v1.AuthService.StartLogin:output_type -> jennahapi.auth.v1.StartLoginResponse
-	15, // 86: jennahapi.auth.v1.AuthService.CompleteLogin:output_type -> jennahapi.auth.v1.CompleteLoginResponse
-	17, // 87: jennahapi.auth.v1.AuthService.ExchangeCode:output_type -> jennahapi.auth.v1.ExchangeCodeResponse
-	19, // 88: jennahapi.auth.v1.AuthService.StartDeviceLogin:output_type -> jennahapi.auth.v1.StartDeviceLoginResponse
-	21, // 89: jennahapi.auth.v1.AuthService.PollDeviceLogin:output_type -> jennahapi.auth.v1.PollDeviceLoginResponse
-	23, // 90: jennahapi.auth.v1.AuthService.RefreshToken:output_type -> jennahapi.auth.v1.RefreshTokenResponse
-	25, // 91: jennahapi.auth.v1.AuthService.Logout:output_type -> jennahapi.auth.v1.LogoutResponse
-	27, // 92: jennahapi.auth.v1.AuthService.RipplePasswordLogin:output_type -> jennahapi.auth.v1.RipplePasswordLoginResponse
-	29, // 93: jennahapi.auth.v1.AuthService.RequestRippleEmailCode:output_type -> jennahapi.auth.v1.RequestRippleEmailCodeResponse
-	32, // 94: jennahapi.auth.v1.AuthService.CreateApiKey:output_type -> jennahapi.auth.v1.CreateApiKeyResponse
-	34, // 95: jennahapi.auth.v1.AuthService.ListApiKeys:output_type -> jennahapi.auth.v1.ListApiKeysResponse
-	36, // 96: jennahapi.auth.v1.AuthService.RevokeApiKey:output_type -> jennahapi.auth.v1.RevokeApiKeyResponse
-	40, // 97: jennahapi.auth.v1.AuthService.InviteMember:output_type -> jennahapi.auth.v1.InviteMemberResponse
-	42, // 98: jennahapi.auth.v1.AuthService.ListInvitations:output_type -> jennahapi.auth.v1.ListInvitationsResponse
-	44, // 99: jennahapi.auth.v1.AuthService.RevokeInvitation:output_type -> jennahapi.auth.v1.RevokeInvitationResponse
-	46, // 100: jennahapi.auth.v1.AuthService.AcceptInvitation:output_type -> jennahapi.auth.v1.AcceptInvitationResponse
-	48, // 101: jennahapi.auth.v1.AuthService.ListMembers:output_type -> jennahapi.auth.v1.ListMembersResponse
-	50, // 102: jennahapi.auth.v1.AuthService.ChangeMemberRole:output_type -> jennahapi.auth.v1.ChangeMemberRoleResponse
-	52, // 103: jennahapi.auth.v1.AuthService.RemoveMember:output_type -> jennahapi.auth.v1.RemoveMemberResponse
-	54, // 104: jennahapi.auth.v1.AuthService.TransferRoot:output_type -> jennahapi.auth.v1.TransferRootResponse
-	57, // 105: jennahapi.auth.v1.AuthService.UpdateEnterprise:output_type -> jennahapi.auth.v1.UpdateEnterpriseResponse
-	64, // 106: jennahapi.auth.v1.AuthService.ListPermissions:output_type -> jennahapi.auth.v1.ListPermissionsResponse
-	66, // 107: jennahapi.auth.v1.AuthService.CreateRole:output_type -> jennahapi.auth.v1.CreateRoleResponse
-	68, // 108: jennahapi.auth.v1.AuthService.ListRoles:output_type -> jennahapi.auth.v1.ListRolesResponse
-	70, // 109: jennahapi.auth.v1.AuthService.GetRole:output_type -> jennahapi.auth.v1.GetRoleResponse
-	72, // 110: jennahapi.auth.v1.AuthService.UpdateRole:output_type -> jennahapi.auth.v1.UpdateRoleResponse
-	74, // 111: jennahapi.auth.v1.AuthService.DeleteRole:output_type -> jennahapi.auth.v1.DeleteRoleResponse
-	84, // [84:112] is the sub-list for method output_type
-	56, // [56:84] is the sub-list for method input_type
-	56, // [56:56] is the sub-list for extension type_name
-	56, // [56:56] is the sub-list for extension extendee
-	0,  // [0:56] is the sub-list for field type_name
+	76, // 9: jennahapi.auth.v1.WhoAmIResponse.oauth_grant:type_name -> jennahapi.auth.v1.OAuthGrant
+	0,  // 10: jennahapi.auth.v1.StartLoginRequest.provider:type_name -> jennahapi.auth.v1.Provider
+	1,  // 11: jennahapi.auth.v1.StartLoginRequest.client_type:type_name -> jennahapi.auth.v1.ClientType
+	2,  // 12: jennahapi.auth.v1.StartLoginRequest.response_mode:type_name -> jennahapi.auth.v1.ResponseMode
+	0,  // 13: jennahapi.auth.v1.CompleteLoginRequest.provider:type_name -> jennahapi.auth.v1.Provider
+	8,  // 14: jennahapi.auth.v1.CompleteLoginResponse.identity:type_name -> jennahapi.auth.v1.Identity
+	2,  // 15: jennahapi.auth.v1.CompleteLoginResponse.response_mode:type_name -> jennahapi.auth.v1.ResponseMode
+	0,  // 16: jennahapi.auth.v1.StartDeviceLoginRequest.provider:type_name -> jennahapi.auth.v1.Provider
+	5,  // 17: jennahapi.auth.v1.PollDeviceLoginResponse.status:type_name -> jennahapi.auth.v1.PollDeviceLoginResponse.Status
+	8,  // 18: jennahapi.auth.v1.PollDeviceLoginResponse.identity:type_name -> jennahapi.auth.v1.Identity
+	2,  // 19: jennahapi.auth.v1.RipplePasswordLoginRequest.response_mode:type_name -> jennahapi.auth.v1.ResponseMode
+	6,  // 20: jennahapi.auth.v1.RipplePasswordLoginResponse.challenge:type_name -> jennahapi.auth.v1.RipplePasswordLoginResponse.Challenge
+	8,  // 21: jennahapi.auth.v1.RipplePasswordLoginResponse.identity:type_name -> jennahapi.auth.v1.Identity
+	2,  // 22: jennahapi.auth.v1.RipplePasswordLoginResponse.response_mode:type_name -> jennahapi.auth.v1.ResponseMode
+	75, // 23: jennahapi.auth.v1.ApiKey.created_at:type_name -> google.protobuf.Timestamp
+	75, // 24: jennahapi.auth.v1.ApiKey.last_used_at:type_name -> google.protobuf.Timestamp
+	75, // 25: jennahapi.auth.v1.ApiKey.expires_at:type_name -> google.protobuf.Timestamp
+	75, // 26: jennahapi.auth.v1.ApiKey.revoked_at:type_name -> google.protobuf.Timestamp
+	75, // 27: jennahapi.auth.v1.CreateApiKeyRequest.expires_at:type_name -> google.protobuf.Timestamp
+	30, // 28: jennahapi.auth.v1.CreateApiKeyResponse.key:type_name -> jennahapi.auth.v1.ApiKey
+	30, // 29: jennahapi.auth.v1.ListApiKeysResponse.keys:type_name -> jennahapi.auth.v1.ApiKey
+	75, // 30: jennahapi.auth.v1.RevokeApiKeyResponse.revoked_at:type_name -> google.protobuf.Timestamp
+	3,  // 31: jennahapi.auth.v1.Invitation.role:type_name -> jennahapi.auth.v1.Role
+	4,  // 32: jennahapi.auth.v1.Invitation.status:type_name -> jennahapi.auth.v1.InvitationStatus
+	75, // 33: jennahapi.auth.v1.Invitation.created_at:type_name -> google.protobuf.Timestamp
+	75, // 34: jennahapi.auth.v1.Invitation.expires_at:type_name -> google.protobuf.Timestamp
+	3,  // 35: jennahapi.auth.v1.Member.role:type_name -> jennahapi.auth.v1.Role
+	75, // 36: jennahapi.auth.v1.Member.joined_at:type_name -> google.protobuf.Timestamp
+	3,  // 37: jennahapi.auth.v1.InviteMemberRequest.role:type_name -> jennahapi.auth.v1.Role
+	37, // 38: jennahapi.auth.v1.InviteMemberResponse.invitation:type_name -> jennahapi.auth.v1.Invitation
+	37, // 39: jennahapi.auth.v1.ListInvitationsResponse.invitations:type_name -> jennahapi.auth.v1.Invitation
+	3,  // 40: jennahapi.auth.v1.AcceptInvitationResponse.role:type_name -> jennahapi.auth.v1.Role
+	38, // 41: jennahapi.auth.v1.ListMembersResponse.members:type_name -> jennahapi.auth.v1.Member
+	3,  // 42: jennahapi.auth.v1.ChangeMemberRoleRequest.role:type_name -> jennahapi.auth.v1.Role
+	38, // 43: jennahapi.auth.v1.ChangeMemberRoleResponse.member:type_name -> jennahapi.auth.v1.Member
+	38, // 44: jennahapi.auth.v1.TransferRootResponse.new_root:type_name -> jennahapi.auth.v1.Member
+	38, // 45: jennahapi.auth.v1.TransferRootResponse.previous_root:type_name -> jennahapi.auth.v1.Member
+	55, // 46: jennahapi.auth.v1.UpdateEnterpriseResponse.enterprise:type_name -> jennahapi.auth.v1.Enterprise
+	75, // 47: jennahapi.auth.v1.CustomRole.created_at:type_name -> google.protobuf.Timestamp
+	75, // 48: jennahapi.auth.v1.CustomRole.updated_at:type_name -> google.protobuf.Timestamp
+	58, // 49: jennahapi.auth.v1.ListPermissionsResponse.permissions:type_name -> jennahapi.auth.v1.Permission
+	59, // 50: jennahapi.auth.v1.CreateRoleResponse.role:type_name -> jennahapi.auth.v1.CustomRole
+	59, // 51: jennahapi.auth.v1.ListRolesResponse.roles:type_name -> jennahapi.auth.v1.CustomRole
+	59, // 52: jennahapi.auth.v1.GetRoleResponse.role:type_name -> jennahapi.auth.v1.CustomRole
+	60, // 53: jennahapi.auth.v1.UpdateRoleRequest.agent_selectors:type_name -> jennahapi.auth.v1.AgentSelectorList
+	61, // 54: jennahapi.auth.v1.UpdateRoleRequest.dataset_selectors:type_name -> jennahapi.auth.v1.DatasetSelectorList
+	62, // 55: jennahapi.auth.v1.UpdateRoleRequest.subject_selectors:type_name -> jennahapi.auth.v1.SubjectSelectorList
+	59, // 56: jennahapi.auth.v1.UpdateRoleResponse.role:type_name -> jennahapi.auth.v1.CustomRole
+	10, // 57: jennahapi.auth.v1.AuthService.WhoAmI:input_type -> jennahapi.auth.v1.WhoAmIRequest
+	12, // 58: jennahapi.auth.v1.AuthService.StartLogin:input_type -> jennahapi.auth.v1.StartLoginRequest
+	14, // 59: jennahapi.auth.v1.AuthService.CompleteLogin:input_type -> jennahapi.auth.v1.CompleteLoginRequest
+	16, // 60: jennahapi.auth.v1.AuthService.ExchangeCode:input_type -> jennahapi.auth.v1.ExchangeCodeRequest
+	18, // 61: jennahapi.auth.v1.AuthService.StartDeviceLogin:input_type -> jennahapi.auth.v1.StartDeviceLoginRequest
+	20, // 62: jennahapi.auth.v1.AuthService.PollDeviceLogin:input_type -> jennahapi.auth.v1.PollDeviceLoginRequest
+	22, // 63: jennahapi.auth.v1.AuthService.RefreshToken:input_type -> jennahapi.auth.v1.RefreshTokenRequest
+	24, // 64: jennahapi.auth.v1.AuthService.Logout:input_type -> jennahapi.auth.v1.LogoutRequest
+	26, // 65: jennahapi.auth.v1.AuthService.RipplePasswordLogin:input_type -> jennahapi.auth.v1.RipplePasswordLoginRequest
+	28, // 66: jennahapi.auth.v1.AuthService.RequestRippleEmailCode:input_type -> jennahapi.auth.v1.RequestRippleEmailCodeRequest
+	31, // 67: jennahapi.auth.v1.AuthService.CreateApiKey:input_type -> jennahapi.auth.v1.CreateApiKeyRequest
+	33, // 68: jennahapi.auth.v1.AuthService.ListApiKeys:input_type -> jennahapi.auth.v1.ListApiKeysRequest
+	35, // 69: jennahapi.auth.v1.AuthService.RevokeApiKey:input_type -> jennahapi.auth.v1.RevokeApiKeyRequest
+	39, // 70: jennahapi.auth.v1.AuthService.InviteMember:input_type -> jennahapi.auth.v1.InviteMemberRequest
+	41, // 71: jennahapi.auth.v1.AuthService.ListInvitations:input_type -> jennahapi.auth.v1.ListInvitationsRequest
+	43, // 72: jennahapi.auth.v1.AuthService.RevokeInvitation:input_type -> jennahapi.auth.v1.RevokeInvitationRequest
+	45, // 73: jennahapi.auth.v1.AuthService.AcceptInvitation:input_type -> jennahapi.auth.v1.AcceptInvitationRequest
+	47, // 74: jennahapi.auth.v1.AuthService.ListMembers:input_type -> jennahapi.auth.v1.ListMembersRequest
+	49, // 75: jennahapi.auth.v1.AuthService.ChangeMemberRole:input_type -> jennahapi.auth.v1.ChangeMemberRoleRequest
+	51, // 76: jennahapi.auth.v1.AuthService.RemoveMember:input_type -> jennahapi.auth.v1.RemoveMemberRequest
+	53, // 77: jennahapi.auth.v1.AuthService.TransferRoot:input_type -> jennahapi.auth.v1.TransferRootRequest
+	56, // 78: jennahapi.auth.v1.AuthService.UpdateEnterprise:input_type -> jennahapi.auth.v1.UpdateEnterpriseRequest
+	63, // 79: jennahapi.auth.v1.AuthService.ListPermissions:input_type -> jennahapi.auth.v1.ListPermissionsRequest
+	65, // 80: jennahapi.auth.v1.AuthService.CreateRole:input_type -> jennahapi.auth.v1.CreateRoleRequest
+	67, // 81: jennahapi.auth.v1.AuthService.ListRoles:input_type -> jennahapi.auth.v1.ListRolesRequest
+	69, // 82: jennahapi.auth.v1.AuthService.GetRole:input_type -> jennahapi.auth.v1.GetRoleRequest
+	71, // 83: jennahapi.auth.v1.AuthService.UpdateRole:input_type -> jennahapi.auth.v1.UpdateRoleRequest
+	73, // 84: jennahapi.auth.v1.AuthService.DeleteRole:input_type -> jennahapi.auth.v1.DeleteRoleRequest
+	11, // 85: jennahapi.auth.v1.AuthService.WhoAmI:output_type -> jennahapi.auth.v1.WhoAmIResponse
+	13, // 86: jennahapi.auth.v1.AuthService.StartLogin:output_type -> jennahapi.auth.v1.StartLoginResponse
+	15, // 87: jennahapi.auth.v1.AuthService.CompleteLogin:output_type -> jennahapi.auth.v1.CompleteLoginResponse
+	17, // 88: jennahapi.auth.v1.AuthService.ExchangeCode:output_type -> jennahapi.auth.v1.ExchangeCodeResponse
+	19, // 89: jennahapi.auth.v1.AuthService.StartDeviceLogin:output_type -> jennahapi.auth.v1.StartDeviceLoginResponse
+	21, // 90: jennahapi.auth.v1.AuthService.PollDeviceLogin:output_type -> jennahapi.auth.v1.PollDeviceLoginResponse
+	23, // 91: jennahapi.auth.v1.AuthService.RefreshToken:output_type -> jennahapi.auth.v1.RefreshTokenResponse
+	25, // 92: jennahapi.auth.v1.AuthService.Logout:output_type -> jennahapi.auth.v1.LogoutResponse
+	27, // 93: jennahapi.auth.v1.AuthService.RipplePasswordLogin:output_type -> jennahapi.auth.v1.RipplePasswordLoginResponse
+	29, // 94: jennahapi.auth.v1.AuthService.RequestRippleEmailCode:output_type -> jennahapi.auth.v1.RequestRippleEmailCodeResponse
+	32, // 95: jennahapi.auth.v1.AuthService.CreateApiKey:output_type -> jennahapi.auth.v1.CreateApiKeyResponse
+	34, // 96: jennahapi.auth.v1.AuthService.ListApiKeys:output_type -> jennahapi.auth.v1.ListApiKeysResponse
+	36, // 97: jennahapi.auth.v1.AuthService.RevokeApiKey:output_type -> jennahapi.auth.v1.RevokeApiKeyResponse
+	40, // 98: jennahapi.auth.v1.AuthService.InviteMember:output_type -> jennahapi.auth.v1.InviteMemberResponse
+	42, // 99: jennahapi.auth.v1.AuthService.ListInvitations:output_type -> jennahapi.auth.v1.ListInvitationsResponse
+	44, // 100: jennahapi.auth.v1.AuthService.RevokeInvitation:output_type -> jennahapi.auth.v1.RevokeInvitationResponse
+	46, // 101: jennahapi.auth.v1.AuthService.AcceptInvitation:output_type -> jennahapi.auth.v1.AcceptInvitationResponse
+	48, // 102: jennahapi.auth.v1.AuthService.ListMembers:output_type -> jennahapi.auth.v1.ListMembersResponse
+	50, // 103: jennahapi.auth.v1.AuthService.ChangeMemberRole:output_type -> jennahapi.auth.v1.ChangeMemberRoleResponse
+	52, // 104: jennahapi.auth.v1.AuthService.RemoveMember:output_type -> jennahapi.auth.v1.RemoveMemberResponse
+	54, // 105: jennahapi.auth.v1.AuthService.TransferRoot:output_type -> jennahapi.auth.v1.TransferRootResponse
+	57, // 106: jennahapi.auth.v1.AuthService.UpdateEnterprise:output_type -> jennahapi.auth.v1.UpdateEnterpriseResponse
+	64, // 107: jennahapi.auth.v1.AuthService.ListPermissions:output_type -> jennahapi.auth.v1.ListPermissionsResponse
+	66, // 108: jennahapi.auth.v1.AuthService.CreateRole:output_type -> jennahapi.auth.v1.CreateRoleResponse
+	68, // 109: jennahapi.auth.v1.AuthService.ListRoles:output_type -> jennahapi.auth.v1.ListRolesResponse
+	70, // 110: jennahapi.auth.v1.AuthService.GetRole:output_type -> jennahapi.auth.v1.GetRoleResponse
+	72, // 111: jennahapi.auth.v1.AuthService.UpdateRole:output_type -> jennahapi.auth.v1.UpdateRoleResponse
+	74, // 112: jennahapi.auth.v1.AuthService.DeleteRole:output_type -> jennahapi.auth.v1.DeleteRoleResponse
+	85, // [85:113] is the sub-list for method output_type
+	57, // [57:85] is the sub-list for method input_type
+	57, // [57:57] is the sub-list for extension type_name
+	57, // [57:57] is the sub-list for extension extendee
+	0,  // [0:57] is the sub-list for field type_name
 }
 
 func init() { file_jennah_auth_v1_auth_proto_init() }
@@ -5310,6 +5325,7 @@ func file_jennah_auth_v1_auth_proto_init() {
 	if File_jennah_auth_v1_auth_proto != nil {
 		return
 	}
+	file_jennah_auth_v1_oauth_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

@@ -149,14 +149,16 @@ var replayableReads = map[string]bool{
 	datastorev1.SchemaService_GetSchema_FullMethodName:     true,
 	datastorev1.DataService_QueryData_FullMethodName:       true,
 
-	authv1.AuthService_WhoAmI_FullMethodName:          true,
-	authv1.AuthService_ListApiKeys_FullMethodName:     true,
-	authv1.AuthService_ListMembers_FullMethodName:     true,
-	authv1.AuthService_ListInvitations_FullMethodName: true,
-	authv1.AuthService_ListPermissions_FullMethodName: true,
-	authv1.AuthService_ListRoles_FullMethodName:       true,
-	authv1.AuthService_GetRole_FullMethodName:         true,
-	authv1.AuthService_PollDeviceLogin_FullMethodName: true,
+	authv1.AuthService_WhoAmI_FullMethodName:                true,
+	authv1.AuthService_ListApiKeys_FullMethodName:           true,
+	authv1.AuthService_ListMembers_FullMethodName:           true,
+	authv1.AuthService_ListInvitations_FullMethodName:       true,
+	authv1.AuthService_ListPermissions_FullMethodName:       true,
+	authv1.AuthService_ListRoles_FullMethodName:             true,
+	authv1.AuthService_GetRole_FullMethodName:               true,
+	authv1.AuthService_PollDeviceLogin_FullMethodName:       true,
+	authv1.OAuthService_DescribeOAuthRequest_FullMethodName: true,
+	authv1.OAuthService_ListOAuthGrants_FullMethodName:      true,
 
 	approvalv1.ApprovalService_GetApproval_FullMethodName:             true,
 	approvalv1.ApprovalService_ListApprovals_FullMethodName:           true,
@@ -255,6 +257,16 @@ var neverReplay = map[string]bool{
 	authv1.AuthService_Logout_FullMethodName:           true,
 	authv1.AuthService_CreateApiKey_FullMethodName:     true,
 	authv1.AuthService_RevokeApiKey_FullMethodName:     true,
+
+	// OAuth 2.1 authorization server mutations and token exchanges. Replaying a
+	// code exchange or refresh triggers single-use or reuse revocation.
+	authv1.OAuthService_RegisterOAuthClient_FullMethodName:     true,
+	authv1.OAuthService_StartOAuthAuthorization_FullMethodName: true,
+	authv1.OAuthService_ApproveOAuthRequest_FullMethodName:     true,
+	authv1.OAuthService_DenyOAuthRequest_FullMethodName:        true,
+	authv1.OAuthService_ExchangeOAuthToken_FullMethodName:      true,
+	authv1.OAuthService_RevokeOAuthToken_FullMethodName:        true,
+	authv1.OAuthService_RevokeOAuthGrant_FullMethodName:        true,
 
 	// Ripple sign-in. A replayed wrong-password attempt counts toward Ripple's
 	// account lockout, and a replayed email-code request sends another email.
