@@ -1,8 +1,8 @@
 ## jennah-sdk-go
 
-Go client library for the Jennah agent memory and context platform.
+Go client library for [Jennah](https://getjennah.alphaus.cloud/), the governance control plane (LLM and MCP policies, gateway-enforced human approvals, fail-closed USD and token budgets, model pricing, and remote gateways) and shared memory and context platform (unified agent memory, datasets, and human approvals) for AI agents.
 
-The `jennah/` package tree is generated from [jennah-api](https://github.com/alphauslabs/jennah-api/). For production use, pin to tagged releases.
+See the [documentation](https://getjennah.alphaus.cloud/docs/) for platform guides and architecture details. The `jennah/` package tree is generated from [jennah-api](https://github.com/alphauslabs/jennah-api/). For production use, pin to tagged releases.
 
 ## Installation
 
@@ -12,7 +12,7 @@ go get github.com/alphauslabs/jennah-sdk-go
 
 ## Quickstart
 
-Sign in once with `jnh login`, or set `JENNAH_API_KEY`. This stores a memory and
+Sign in once with the [`jnh` CLI](https://getjennah.alphaus.cloud/docs/cli/) (`jnh login`), or set `JENNAH_API_KEY`. This stores a memory and
 recalls it by meaning:
 
 ```go
@@ -78,7 +78,7 @@ health service, so it says nothing about whether the credential is accepted.
 
 ## Connection
 
-The SDK connects to the public gRPC endpoint `jennah-grpc.alphaus.cloud:443` (`jennah.DefaultEndpoint`). This is distinct from the HTTP gateway at `jennah.alphaus.cloud`. Leave `Config.Endpoint` empty to use the default gRPC endpoint.
+The SDK connects to the public gRPC endpoint `jennah-grpc.alphaus.cloud:443` (`jennah.DefaultEndpoint`). This is distinct from the HTTP gateway at `jennah.alphaus.cloud`. Leave `Config.Endpoint` empty to use the default gRPC endpoint. For self-hosted deployments, set `Config.Endpoint` to your gRPC server address (and `Config.Insecure: true` only for local or test servers without TLS).
 
 Standard TLS transport credentials are used on port 443.
 
@@ -123,10 +123,33 @@ All platform services can be accessed from a single `Client` instance:
 | `Client.Datasets`, `Client.Dataset(id)` | Datasets with `Schema` and `Data` operations |
 | `Client.Auth` | Identity, API keys, members, invitations, roles, and enterprise administration |
 | `Client.Approvals` | Human approvals and approver allowlists |
-| `Client.Billing` | Subscriptions, entitlements, and marketplace bindings |
-| `Client.Platform` | Tenant resource locations |
+| `Client.Billing` | Subscriptions, entitlements, formation token usage, overage caps, and marketplace bindings |
+| `Client.Gateway` | Agent gateway status, LLM and MCP policies, fail-closed token and USD budgets, model prices, remote gateway tokens, audit events, and usage |
+| `Client.Platform` | Tenant resource locations (`Locations`) and active storage driver and platform capabilities (`Capabilities`) |
+
+Services and RPCs without top-level wrappers (such as `ScopeService`, `OAuthService`, `GetGatewayUsageSeries`, and memory formation RPCs) are reachable through `Client.Conn()` with the same authentication and retry interceptors.
 
 Generated protobuf types and enums are aliased in the root package (`types.go`) for direct access without deep imports.
+
+### Agent gateway
+
+Manage agent gateway governance, policies, and remote gateway tokens directly from `Client.Gateway`:
+
+```go
+status, err := jc.Gateway.Status(ctx)
+if err != nil {
+	log.Fatal(err)
+}
+policies, err := jc.Gateway.ListPolicies(ctx)
+if err != nil {
+	log.Fatal(err)
+}
+tok, err := jc.Gateway.CreateToken(ctx, "aws-vpc-prod")
+if err != nil {
+	log.Fatal(err)
+}
+_, _, _ = status, policies, tok
+```
 
 ## Features
 
@@ -145,9 +168,10 @@ for ds, err := range jc.Datasets.All(ctx, nil) {
 
 Paging iterators are available across resources:
 - `Client.All` (agents)
+- `Datasets.All` (datasets)
 - `Approvals.All`, `Approvals.Approvers.All`
-- `Auth.Keys.All`, `Auth.Members.All`, `Auth.Invitations.All`, `Auth.Roles.All`
-- Inspect sections: `Vectors.AllChunks`, `Graph.AllNodes`, `Graph.AllEdges`, `Logs.AllSteps`
+- `Auth.Keys.All`, `Auth.Members.All`, `Auth.Invitations.All`, and `Auth.Roles.All`
+- Inspect sections: `Vectors.AllChunks`, `Graph.AllNodes`, `Graph.AllEdges`, and `Logs.AllSteps`
 
 ### Long-polling approvals
 
@@ -168,6 +192,7 @@ Retries are evaluated per request based on idempotency:
 | Call | Retried When |
 |---|---|
 | `Memory.Commit` | No log section is present (vector and graph writes are idempotent; log steps are append-only) |
+| `FormMemory`, `SubmitFormation` | `FormationKey` is set |
 | `Data.Commit` | `IdempotencyKey` is set |
 | `Approvals.Create` | `RequestKey` is set |
 | Read operations | Always |
@@ -193,9 +218,13 @@ Helper functions classify gRPC errors returned by the platform:
 To access underlying gRPC service stubs directly, use `Client.Conn()`:
 
 ```go
-import authv1 "github.com/alphauslabs/jennah-sdk-go/jennah/auth/v1"
+import (
+	authv1 "github.com/alphauslabs/jennah-sdk-go/jennah/auth/v1"
+	gatewayv1 "github.com/alphauslabs/jennah-sdk-go/jennah/gateway/v1"
+)
 
-stub := authv1.NewAuthServiceClient(jc.Conn())
+oauthStub := authv1.NewOAuthServiceClient(jc.Conn())
+gwStub := gatewayv1.NewGatewayServiceClient(jc.Conn())
 ```
 
-Stubs created with `Client.Conn()` automatically inherit the client's authentication interceptor and credentials.
+Stubs created with `Client.Conn()` automatically inherit the client's authentication and retry interceptors and credentials.
