@@ -336,6 +336,56 @@ func (GatewayApprovalQuorum) EnumDescriptor() ([]byte, []int) {
 	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{5}
 }
 
+// Bucket granularity for GatewayService.GetGatewayUsageSeries.
+type GatewayUsageGranularity int32
+
+const (
+	GatewayUsageGranularity_GATEWAY_USAGE_GRANULARITY_UNSPECIFIED GatewayUsageGranularity = 0
+	GatewayUsageGranularity_GATEWAY_USAGE_GRANULARITY_DAILY       GatewayUsageGranularity = 1
+	GatewayUsageGranularity_GATEWAY_USAGE_GRANULARITY_MONTHLY     GatewayUsageGranularity = 2
+)
+
+// Enum value maps for GatewayUsageGranularity.
+var (
+	GatewayUsageGranularity_name = map[int32]string{
+		0: "GATEWAY_USAGE_GRANULARITY_UNSPECIFIED",
+		1: "GATEWAY_USAGE_GRANULARITY_DAILY",
+		2: "GATEWAY_USAGE_GRANULARITY_MONTHLY",
+	}
+	GatewayUsageGranularity_value = map[string]int32{
+		"GATEWAY_USAGE_GRANULARITY_UNSPECIFIED": 0,
+		"GATEWAY_USAGE_GRANULARITY_DAILY":       1,
+		"GATEWAY_USAGE_GRANULARITY_MONTHLY":     2,
+	}
+)
+
+func (x GatewayUsageGranularity) Enum() *GatewayUsageGranularity {
+	p := new(GatewayUsageGranularity)
+	*p = x
+	return p
+}
+
+func (x GatewayUsageGranularity) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (GatewayUsageGranularity) Descriptor() protoreflect.EnumDescriptor {
+	return file_jennah_gateway_v1_gateway_proto_enumTypes[6].Descriptor()
+}
+
+func (GatewayUsageGranularity) Type() protoreflect.EnumType {
+	return &file_jennah_gateway_v1_gateway_proto_enumTypes[6]
+}
+
+func (x GatewayUsageGranularity) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use GatewayUsageGranularity.Descriptor instead.
+func (GatewayUsageGranularity) EnumDescriptor() ([]byte, []int) {
+	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{6}
+}
+
 // Where a model's price comes from, in the order prices are looked up.
 type GatewayPriceSource int32
 
@@ -376,11 +426,11 @@ func (x GatewayPriceSource) String() string {
 }
 
 func (GatewayPriceSource) Descriptor() protoreflect.EnumDescriptor {
-	return file_jennah_gateway_v1_gateway_proto_enumTypes[6].Descriptor()
+	return file_jennah_gateway_v1_gateway_proto_enumTypes[7].Descriptor()
 }
 
 func (GatewayPriceSource) Type() protoreflect.EnumType {
-	return &file_jennah_gateway_v1_gateway_proto_enumTypes[6]
+	return &file_jennah_gateway_v1_gateway_proto_enumTypes[7]
 }
 
 func (x GatewayPriceSource) Number() protoreflect.EnumNumber {
@@ -389,7 +439,7 @@ func (x GatewayPriceSource) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use GatewayPriceSource.Descriptor instead.
 func (GatewayPriceSource) EnumDescriptor() ([]byte, []int) {
-	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{6}
+	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{7}
 }
 
 // Request message for GatewayService.GetGatewayStatus.
@@ -2539,6 +2589,282 @@ func (x *GetGatewayUsageResponse) GetByKey() []*GatewayKeyUsage {
 	return nil
 }
 
+// Aggregated gateway usage counters for one UTC day or UTC month bucket.
+type GatewayUsageBucket struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	BucketStart      *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=bucket_start,json=bucketStart,proto3" json:"bucket_start,omitempty"`
+	TotalRequests    int64                  `protobuf:"varint,2,opt,name=total_requests,json=totalRequests,proto3" json:"total_requests,omitempty"`
+	AllowedRequests  int64                  `protobuf:"varint,3,opt,name=allowed_requests,json=allowedRequests,proto3" json:"allowed_requests,omitempty"`
+	DeniedRequests   int64                  `protobuf:"varint,4,opt,name=denied_requests,json=deniedRequests,proto3" json:"denied_requests,omitempty"`
+	ErrorRequests    int64                  `protobuf:"varint,5,opt,name=error_requests,json=errorRequests,proto3" json:"error_requests,omitempty"`
+	UnpricedRequests int64                  `protobuf:"varint,6,opt,name=unpriced_requests,json=unpricedRequests,proto3" json:"unpriced_requests,omitempty"`
+	InputTokens      int64                  `protobuf:"varint,7,opt,name=input_tokens,json=inputTokens,proto3" json:"input_tokens,omitempty"`
+	OutputTokens     int64                  `protobuf:"varint,8,opt,name=output_tokens,json=outputTokens,proto3" json:"output_tokens,omitempty"`
+	CachedTokens     int64                  `protobuf:"varint,9,opt,name=cached_tokens,json=cachedTokens,proto3" json:"cached_tokens,omitempty"`
+	TotalTokens      int64                  `protobuf:"varint,10,opt,name=total_tokens,json=totalTokens,proto3" json:"total_tokens,omitempty"`
+	UsdMicros        int64                  `protobuf:"varint,11,opt,name=usd_micros,json=usdMicros,proto3" json:"usd_micros,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *GatewayUsageBucket) Reset() {
+	*x = GatewayUsageBucket{}
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GatewayUsageBucket) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GatewayUsageBucket) ProtoMessage() {}
+
+func (x *GatewayUsageBucket) ProtoReflect() protoreflect.Message {
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GatewayUsageBucket.ProtoReflect.Descriptor instead.
+func (*GatewayUsageBucket) Descriptor() ([]byte, []int) {
+	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *GatewayUsageBucket) GetBucketStart() *timestamppb.Timestamp {
+	if x != nil {
+		return x.BucketStart
+	}
+	return nil
+}
+
+func (x *GatewayUsageBucket) GetTotalRequests() int64 {
+	if x != nil {
+		return x.TotalRequests
+	}
+	return 0
+}
+
+func (x *GatewayUsageBucket) GetAllowedRequests() int64 {
+	if x != nil {
+		return x.AllowedRequests
+	}
+	return 0
+}
+
+func (x *GatewayUsageBucket) GetDeniedRequests() int64 {
+	if x != nil {
+		return x.DeniedRequests
+	}
+	return 0
+}
+
+func (x *GatewayUsageBucket) GetErrorRequests() int64 {
+	if x != nil {
+		return x.ErrorRequests
+	}
+	return 0
+}
+
+func (x *GatewayUsageBucket) GetUnpricedRequests() int64 {
+	if x != nil {
+		return x.UnpricedRequests
+	}
+	return 0
+}
+
+func (x *GatewayUsageBucket) GetInputTokens() int64 {
+	if x != nil {
+		return x.InputTokens
+	}
+	return 0
+}
+
+func (x *GatewayUsageBucket) GetOutputTokens() int64 {
+	if x != nil {
+		return x.OutputTokens
+	}
+	return 0
+}
+
+func (x *GatewayUsageBucket) GetCachedTokens() int64 {
+	if x != nil {
+		return x.CachedTokens
+	}
+	return 0
+}
+
+func (x *GatewayUsageBucket) GetTotalTokens() int64 {
+	if x != nil {
+		return x.TotalTokens
+	}
+	return 0
+}
+
+func (x *GatewayUsageBucket) GetUsdMicros() int64 {
+	if x != nil {
+		return x.UsdMicros
+	}
+	return 0
+}
+
+// Request message for GatewayService.GetGatewayUsageSeries.
+type GetGatewayUsageSeriesRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Bucket granularity (defaults to DAILY when unspecified).
+	Granularity GatewayUsageGranularity `protobuf:"varint,1,opt,name=granularity,proto3,enum=jennahapi.gateway.v1.GatewayUsageGranularity" json:"granularity,omitempty"`
+	// Inclusive window start (truncated to UTC day or month start).
+	Since *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=since,proto3" json:"since,omitempty"`
+	// Exclusive window end (truncated to UTC day or month start).
+	Until *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=until,proto3" json:"until,omitempty"`
+	// Optional exact model filter.
+	Model string `protobuf:"bytes,4,opt,name=model,proto3" json:"model,omitempty"`
+	// Optional exact API key ID filter.
+	KeyId         string `protobuf:"bytes,5,opt,name=key_id,json=keyId,proto3" json:"key_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetGatewayUsageSeriesRequest) Reset() {
+	*x = GetGatewayUsageSeriesRequest{}
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetGatewayUsageSeriesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetGatewayUsageSeriesRequest) ProtoMessage() {}
+
+func (x *GetGatewayUsageSeriesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetGatewayUsageSeriesRequest.ProtoReflect.Descriptor instead.
+func (*GetGatewayUsageSeriesRequest) Descriptor() ([]byte, []int) {
+	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *GetGatewayUsageSeriesRequest) GetGranularity() GatewayUsageGranularity {
+	if x != nil {
+		return x.Granularity
+	}
+	return GatewayUsageGranularity_GATEWAY_USAGE_GRANULARITY_UNSPECIFIED
+}
+
+func (x *GetGatewayUsageSeriesRequest) GetSince() *timestamppb.Timestamp {
+	if x != nil {
+		return x.Since
+	}
+	return nil
+}
+
+func (x *GetGatewayUsageSeriesRequest) GetUntil() *timestamppb.Timestamp {
+	if x != nil {
+		return x.Until
+	}
+	return nil
+}
+
+func (x *GetGatewayUsageSeriesRequest) GetModel() string {
+	if x != nil {
+		return x.Model
+	}
+	return ""
+}
+
+func (x *GetGatewayUsageSeriesRequest) GetKeyId() string {
+	if x != nil {
+		return x.KeyId
+	}
+	return ""
+}
+
+// Response message for GatewayService.GetGatewayUsageSeries.
+type GetGatewayUsageSeriesResponse struct {
+	state         protoimpl.MessageState  `protogen:"open.v1"`
+	Granularity   GatewayUsageGranularity `protobuf:"varint,1,opt,name=granularity,proto3,enum=jennahapi.gateway.v1.GatewayUsageGranularity" json:"granularity,omitempty"`
+	Since         *timestamppb.Timestamp  `protobuf:"bytes,2,opt,name=since,proto3" json:"since,omitempty"`
+	Until         *timestamppb.Timestamp  `protobuf:"bytes,3,opt,name=until,proto3" json:"until,omitempty"`
+	Buckets       []*GatewayUsageBucket   `protobuf:"bytes,4,rep,name=buckets,proto3" json:"buckets,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetGatewayUsageSeriesResponse) Reset() {
+	*x = GetGatewayUsageSeriesResponse{}
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetGatewayUsageSeriesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetGatewayUsageSeriesResponse) ProtoMessage() {}
+
+func (x *GetGatewayUsageSeriesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetGatewayUsageSeriesResponse.ProtoReflect.Descriptor instead.
+func (*GetGatewayUsageSeriesResponse) Descriptor() ([]byte, []int) {
+	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *GetGatewayUsageSeriesResponse) GetGranularity() GatewayUsageGranularity {
+	if x != nil {
+		return x.Granularity
+	}
+	return GatewayUsageGranularity_GATEWAY_USAGE_GRANULARITY_UNSPECIFIED
+}
+
+func (x *GetGatewayUsageSeriesResponse) GetSince() *timestamppb.Timestamp {
+	if x != nil {
+		return x.Since
+	}
+	return nil
+}
+
+func (x *GetGatewayUsageSeriesResponse) GetUntil() *timestamppb.Timestamp {
+	if x != nil {
+		return x.Until
+	}
+	return nil
+}
+
+func (x *GetGatewayUsageSeriesResponse) GetBuckets() []*GatewayUsageBucket {
+	if x != nil {
+		return x.Buckets
+	}
+	return nil
+}
+
 // Metadata for one enterprise-scoped remote gateway token (`jennah_gw_`).
 // Never carries the raw token secret after creation.
 type GatewayToken struct {
@@ -2556,7 +2882,7 @@ type GatewayToken struct {
 
 func (x *GatewayToken) Reset() {
 	*x = GatewayToken{}
-	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[24]
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2568,7 +2894,7 @@ func (x *GatewayToken) String() string {
 func (*GatewayToken) ProtoMessage() {}
 
 func (x *GatewayToken) ProtoReflect() protoreflect.Message {
-	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[24]
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2581,7 +2907,7 @@ func (x *GatewayToken) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GatewayToken.ProtoReflect.Descriptor instead.
 func (*GatewayToken) Descriptor() ([]byte, []int) {
-	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{24}
+	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *GatewayToken) GetTokenId() string {
@@ -2643,7 +2969,7 @@ type CreateGatewayTokenRequest struct {
 
 func (x *CreateGatewayTokenRequest) Reset() {
 	*x = CreateGatewayTokenRequest{}
-	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[25]
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2655,7 +2981,7 @@ func (x *CreateGatewayTokenRequest) String() string {
 func (*CreateGatewayTokenRequest) ProtoMessage() {}
 
 func (x *CreateGatewayTokenRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[25]
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2668,7 +2994,7 @@ func (x *CreateGatewayTokenRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateGatewayTokenRequest.ProtoReflect.Descriptor instead.
 func (*CreateGatewayTokenRequest) Descriptor() ([]byte, []int) {
-	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{25}
+	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *CreateGatewayTokenRequest) GetName() string {
@@ -2690,7 +3016,7 @@ type CreateGatewayTokenResponse struct {
 
 func (x *CreateGatewayTokenResponse) Reset() {
 	*x = CreateGatewayTokenResponse{}
-	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[26]
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2702,7 +3028,7 @@ func (x *CreateGatewayTokenResponse) String() string {
 func (*CreateGatewayTokenResponse) ProtoMessage() {}
 
 func (x *CreateGatewayTokenResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[26]
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2715,7 +3041,7 @@ func (x *CreateGatewayTokenResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateGatewayTokenResponse.ProtoReflect.Descriptor instead.
 func (*CreateGatewayTokenResponse) Descriptor() ([]byte, []int) {
-	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{26}
+	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *CreateGatewayTokenResponse) GetToken() *GatewayToken {
@@ -2743,7 +3069,7 @@ type ListGatewayTokensRequest struct {
 
 func (x *ListGatewayTokensRequest) Reset() {
 	*x = ListGatewayTokensRequest{}
-	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[27]
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2755,7 +3081,7 @@ func (x *ListGatewayTokensRequest) String() string {
 func (*ListGatewayTokensRequest) ProtoMessage() {}
 
 func (x *ListGatewayTokensRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[27]
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2768,7 +3094,7 @@ func (x *ListGatewayTokensRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListGatewayTokensRequest.ProtoReflect.Descriptor instead.
 func (*ListGatewayTokensRequest) Descriptor() ([]byte, []int) {
-	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{27}
+	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *ListGatewayTokensRequest) GetIncludeRevoked() bool {
@@ -2788,7 +3114,7 @@ type ListGatewayTokensResponse struct {
 
 func (x *ListGatewayTokensResponse) Reset() {
 	*x = ListGatewayTokensResponse{}
-	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[28]
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2800,7 +3126,7 @@ func (x *ListGatewayTokensResponse) String() string {
 func (*ListGatewayTokensResponse) ProtoMessage() {}
 
 func (x *ListGatewayTokensResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[28]
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2813,7 +3139,7 @@ func (x *ListGatewayTokensResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListGatewayTokensResponse.ProtoReflect.Descriptor instead.
 func (*ListGatewayTokensResponse) Descriptor() ([]byte, []int) {
-	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{28}
+	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *ListGatewayTokensResponse) GetTokens() []*GatewayToken {
@@ -2833,7 +3159,7 @@ type RevokeGatewayTokenRequest struct {
 
 func (x *RevokeGatewayTokenRequest) Reset() {
 	*x = RevokeGatewayTokenRequest{}
-	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[29]
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2845,7 +3171,7 @@ func (x *RevokeGatewayTokenRequest) String() string {
 func (*RevokeGatewayTokenRequest) ProtoMessage() {}
 
 func (x *RevokeGatewayTokenRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[29]
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2858,7 +3184,7 @@ func (x *RevokeGatewayTokenRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeGatewayTokenRequest.ProtoReflect.Descriptor instead.
 func (*RevokeGatewayTokenRequest) Descriptor() ([]byte, []int) {
-	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{29}
+	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *RevokeGatewayTokenRequest) GetTokenId() string {
@@ -2878,7 +3204,7 @@ type RevokeGatewayTokenResponse struct {
 
 func (x *RevokeGatewayTokenResponse) Reset() {
 	*x = RevokeGatewayTokenResponse{}
-	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[30]
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2890,7 +3216,7 @@ func (x *RevokeGatewayTokenResponse) String() string {
 func (*RevokeGatewayTokenResponse) ProtoMessage() {}
 
 func (x *RevokeGatewayTokenResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[30]
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2903,7 +3229,7 @@ func (x *RevokeGatewayTokenResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeGatewayTokenResponse.ProtoReflect.Descriptor instead.
 func (*RevokeGatewayTokenResponse) Descriptor() ([]byte, []int) {
-	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{30}
+	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *RevokeGatewayTokenResponse) GetRevoked() bool {
@@ -2929,7 +3255,7 @@ type GatewayPriceRates struct {
 
 func (x *GatewayPriceRates) Reset() {
 	*x = GatewayPriceRates{}
-	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[31]
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2941,7 +3267,7 @@ func (x *GatewayPriceRates) String() string {
 func (*GatewayPriceRates) ProtoMessage() {}
 
 func (x *GatewayPriceRates) ProtoReflect() protoreflect.Message {
-	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[31]
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2954,7 +3280,7 @@ func (x *GatewayPriceRates) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GatewayPriceRates.ProtoReflect.Descriptor instead.
 func (*GatewayPriceRates) Descriptor() ([]byte, []int) {
-	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{31}
+	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *GatewayPriceRates) GetInputMicrosPerMillion() int64 {
@@ -2993,7 +3319,7 @@ type GatewayPriceTerms struct {
 
 func (x *GatewayPriceTerms) Reset() {
 	*x = GatewayPriceTerms{}
-	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[32]
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3005,7 +3331,7 @@ func (x *GatewayPriceTerms) String() string {
 func (*GatewayPriceTerms) ProtoMessage() {}
 
 func (x *GatewayPriceTerms) ProtoReflect() protoreflect.Message {
-	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[32]
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3018,7 +3344,7 @@ func (x *GatewayPriceTerms) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GatewayPriceTerms.ProtoReflect.Descriptor instead.
 func (*GatewayPriceTerms) Descriptor() ([]byte, []int) {
-	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{32}
+	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *GatewayPriceTerms) GetRates() *GatewayPriceRates {
@@ -3058,7 +3384,7 @@ type GatewayPrice struct {
 
 func (x *GatewayPrice) Reset() {
 	*x = GatewayPrice{}
-	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[33]
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3070,7 +3396,7 @@ func (x *GatewayPrice) String() string {
 func (*GatewayPrice) ProtoMessage() {}
 
 func (x *GatewayPrice) ProtoReflect() protoreflect.Message {
-	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[33]
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3083,7 +3409,7 @@ func (x *GatewayPrice) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GatewayPrice.ProtoReflect.Descriptor instead.
 func (*GatewayPrice) Descriptor() ([]byte, []int) {
-	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{33}
+	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *GatewayPrice) GetPattern() string {
@@ -3139,7 +3465,7 @@ type GatewayPriceChange struct {
 
 func (x *GatewayPriceChange) Reset() {
 	*x = GatewayPriceChange{}
-	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[34]
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3151,7 +3477,7 @@ func (x *GatewayPriceChange) String() string {
 func (*GatewayPriceChange) ProtoMessage() {}
 
 func (x *GatewayPriceChange) ProtoReflect() protoreflect.Message {
-	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[34]
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3164,7 +3490,7 @@ func (x *GatewayPriceChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GatewayPriceChange.ProtoReflect.Descriptor instead.
 func (*GatewayPriceChange) Descriptor() ([]byte, []int) {
-	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{34}
+	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *GatewayPriceChange) GetChangeId() string {
@@ -3220,7 +3546,7 @@ type ListGatewayPricesRequest struct {
 
 func (x *ListGatewayPricesRequest) Reset() {
 	*x = ListGatewayPricesRequest{}
-	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[35]
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3232,7 +3558,7 @@ func (x *ListGatewayPricesRequest) String() string {
 func (*ListGatewayPricesRequest) ProtoMessage() {}
 
 func (x *ListGatewayPricesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[35]
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3245,7 +3571,7 @@ func (x *ListGatewayPricesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListGatewayPricesRequest.ProtoReflect.Descriptor instead.
 func (*ListGatewayPricesRequest) Descriptor() ([]byte, []int) {
-	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{35}
+	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *ListGatewayPricesRequest) GetIncludeHistory() bool {
@@ -3268,7 +3594,7 @@ type ListGatewayPricesResponse struct {
 
 func (x *ListGatewayPricesResponse) Reset() {
 	*x = ListGatewayPricesResponse{}
-	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[36]
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3280,7 +3606,7 @@ func (x *ListGatewayPricesResponse) String() string {
 func (*ListGatewayPricesResponse) ProtoMessage() {}
 
 func (x *ListGatewayPricesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[36]
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3293,7 +3619,7 @@ func (x *ListGatewayPricesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListGatewayPricesResponse.ProtoReflect.Descriptor instead.
 func (*ListGatewayPricesResponse) Descriptor() ([]byte, []int) {
-	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{36}
+	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *ListGatewayPricesResponse) GetPrices() []*GatewayPrice {
@@ -3321,7 +3647,7 @@ type SetGatewayPriceRequest struct {
 
 func (x *SetGatewayPriceRequest) Reset() {
 	*x = SetGatewayPriceRequest{}
-	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[37]
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3333,7 +3659,7 @@ func (x *SetGatewayPriceRequest) String() string {
 func (*SetGatewayPriceRequest) ProtoMessage() {}
 
 func (x *SetGatewayPriceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[37]
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3346,7 +3672,7 @@ func (x *SetGatewayPriceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetGatewayPriceRequest.ProtoReflect.Descriptor instead.
 func (*SetGatewayPriceRequest) Descriptor() ([]byte, []int) {
-	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{37}
+	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *SetGatewayPriceRequest) GetPattern() string {
@@ -3373,7 +3699,7 @@ type SetGatewayPriceResponse struct {
 
 func (x *SetGatewayPriceResponse) Reset() {
 	*x = SetGatewayPriceResponse{}
-	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[38]
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3385,7 +3711,7 @@ func (x *SetGatewayPriceResponse) String() string {
 func (*SetGatewayPriceResponse) ProtoMessage() {}
 
 func (x *SetGatewayPriceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[38]
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3398,7 +3724,7 @@ func (x *SetGatewayPriceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetGatewayPriceResponse.ProtoReflect.Descriptor instead.
 func (*SetGatewayPriceResponse) Descriptor() ([]byte, []int) {
-	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{38}
+	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *SetGatewayPriceResponse) GetPrice() *GatewayPrice {
@@ -3418,7 +3744,7 @@ type DeleteGatewayPriceRequest struct {
 
 func (x *DeleteGatewayPriceRequest) Reset() {
 	*x = DeleteGatewayPriceRequest{}
-	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[39]
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3430,7 +3756,7 @@ func (x *DeleteGatewayPriceRequest) String() string {
 func (*DeleteGatewayPriceRequest) ProtoMessage() {}
 
 func (x *DeleteGatewayPriceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[39]
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3443,7 +3769,7 @@ func (x *DeleteGatewayPriceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteGatewayPriceRequest.ProtoReflect.Descriptor instead.
 func (*DeleteGatewayPriceRequest) Descriptor() ([]byte, []int) {
-	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{39}
+	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *DeleteGatewayPriceRequest) GetPattern() string {
@@ -3463,7 +3789,7 @@ type DeleteGatewayPriceResponse struct {
 
 func (x *DeleteGatewayPriceResponse) Reset() {
 	*x = DeleteGatewayPriceResponse{}
-	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[40]
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3475,7 +3801,7 @@ func (x *DeleteGatewayPriceResponse) String() string {
 func (*DeleteGatewayPriceResponse) ProtoMessage() {}
 
 func (x *DeleteGatewayPriceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[40]
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3488,7 +3814,7 @@ func (x *DeleteGatewayPriceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteGatewayPriceResponse.ProtoReflect.Descriptor instead.
 func (*DeleteGatewayPriceResponse) Descriptor() ([]byte, []int) {
-	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{40}
+	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *DeleteGatewayPriceResponse) GetDeleted() bool {
@@ -3509,7 +3835,7 @@ type ResolveGatewayPriceRequest struct {
 
 func (x *ResolveGatewayPriceRequest) Reset() {
 	*x = ResolveGatewayPriceRequest{}
-	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[41]
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3521,7 +3847,7 @@ func (x *ResolveGatewayPriceRequest) String() string {
 func (*ResolveGatewayPriceRequest) ProtoMessage() {}
 
 func (x *ResolveGatewayPriceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[41]
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3534,7 +3860,7 @@ func (x *ResolveGatewayPriceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResolveGatewayPriceRequest.ProtoReflect.Descriptor instead.
 func (*ResolveGatewayPriceRequest) Descriptor() ([]byte, []int) {
-	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{41}
+	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *ResolveGatewayPriceRequest) GetModel() string {
@@ -3562,7 +3888,7 @@ type ResolveGatewayPriceResponse struct {
 
 func (x *ResolveGatewayPriceResponse) Reset() {
 	*x = ResolveGatewayPriceResponse{}
-	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[42]
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3574,7 +3900,7 @@ func (x *ResolveGatewayPriceResponse) String() string {
 func (*ResolveGatewayPriceResponse) ProtoMessage() {}
 
 func (x *ResolveGatewayPriceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[42]
+	mi := &file_jennah_gateway_v1_gateway_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3587,7 +3913,7 @@ func (x *ResolveGatewayPriceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResolveGatewayPriceResponse.ProtoReflect.Descriptor instead.
 func (*ResolveGatewayPriceResponse) Descriptor() ([]byte, []int) {
-	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{42}
+	return file_jennah_gateway_v1_gateway_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *ResolveGatewayPriceResponse) GetPriced() bool {
@@ -3832,7 +4158,32 @@ const file_jennah_gateway_v1_gateway_proto_rawDesc = "" +
 	"usd_micros\x18\v \x01(\x03R\tusdMicros\x12+\n" +
 	"\x11unpriced_requests\x18\f \x01(\x03R\x10unpricedRequests\x12B\n" +
 	"\bby_model\x18\r \x03(\v2'.jennahapi.gateway.v1.GatewayModelUsageR\abyModel\x12<\n" +
-	"\x06by_key\x18\x0e \x03(\v2%.jennahapi.gateway.v1.GatewayKeyUsageR\x05byKey\"\xa6\x02\n" +
+	"\x06by_key\x18\x0e \x03(\v2%.jennahapi.gateway.v1.GatewayKeyUsageR\x05byKey\"\xd1\x03\n" +
+	"\x12GatewayUsageBucket\x12=\n" +
+	"\fbucket_start\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\vbucketStart\x12%\n" +
+	"\x0etotal_requests\x18\x02 \x01(\x03R\rtotalRequests\x12)\n" +
+	"\x10allowed_requests\x18\x03 \x01(\x03R\x0fallowedRequests\x12'\n" +
+	"\x0fdenied_requests\x18\x04 \x01(\x03R\x0edeniedRequests\x12%\n" +
+	"\x0eerror_requests\x18\x05 \x01(\x03R\rerrorRequests\x12+\n" +
+	"\x11unpriced_requests\x18\x06 \x01(\x03R\x10unpricedRequests\x12!\n" +
+	"\finput_tokens\x18\a \x01(\x03R\vinputTokens\x12#\n" +
+	"\routput_tokens\x18\b \x01(\x03R\foutputTokens\x12#\n" +
+	"\rcached_tokens\x18\t \x01(\x03R\fcachedTokens\x12!\n" +
+	"\ftotal_tokens\x18\n" +
+	" \x01(\x03R\vtotalTokens\x12\x1d\n" +
+	"\n" +
+	"usd_micros\x18\v \x01(\x03R\tusdMicros\"\x80\x02\n" +
+	"\x1cGetGatewayUsageSeriesRequest\x12O\n" +
+	"\vgranularity\x18\x01 \x01(\x0e2-.jennahapi.gateway.v1.GatewayUsageGranularityR\vgranularity\x120\n" +
+	"\x05since\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\x05since\x120\n" +
+	"\x05until\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\x05until\x12\x14\n" +
+	"\x05model\x18\x04 \x01(\tR\x05model\x12\x15\n" +
+	"\x06key_id\x18\x05 \x01(\tR\x05keyId\"\x98\x02\n" +
+	"\x1dGetGatewayUsageSeriesResponse\x12O\n" +
+	"\vgranularity\x18\x01 \x01(\x0e2-.jennahapi.gateway.v1.GatewayUsageGranularityR\vgranularity\x120\n" +
+	"\x05since\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\x05since\x120\n" +
+	"\x05until\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\x05until\x12B\n" +
+	"\abuckets\x18\x04 \x03(\v2(.jennahapi.gateway.v1.GatewayUsageBucketR\abuckets\"\xa6\x02\n" +
 	"\fGatewayToken\x12\x19\n" +
 	"\btoken_id\x18\x01 \x01(\tR\atokenId\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x14\n" +
@@ -3933,12 +4284,16 @@ const file_jennah_gateway_v1_gateway_proto_rawDesc = "" +
 	"\x15GatewayApprovalQuorum\x12'\n" +
 	"#GATEWAY_APPROVAL_QUORUM_UNSPECIFIED\x10\x00\x12#\n" +
 	"\x1fGATEWAY_APPROVAL_QUORUM_ANY_ONE\x10\x01\x12\x1f\n" +
-	"\x1bGATEWAY_APPROVAL_QUORUM_ALL\x10\x02*\xa3\x01\n" +
+	"\x1bGATEWAY_APPROVAL_QUORUM_ALL\x10\x02*\x90\x01\n" +
+	"\x17GatewayUsageGranularity\x12)\n" +
+	"%GATEWAY_USAGE_GRANULARITY_UNSPECIFIED\x10\x00\x12#\n" +
+	"\x1fGATEWAY_USAGE_GRANULARITY_DAILY\x10\x01\x12%\n" +
+	"!GATEWAY_USAGE_GRANULARITY_MONTHLY\x10\x02*\xa3\x01\n" +
 	"\x12GatewayPriceSource\x12$\n" +
 	" GATEWAY_PRICE_SOURCE_UNSPECIFIED\x10\x00\x12#\n" +
 	"\x1fGATEWAY_PRICE_SOURCE_ENTERPRISE\x10\x01\x12\x1f\n" +
 	"\x1bGATEWAY_PRICE_SOURCE_SERVER\x10\x02\x12!\n" +
-	"\x1dGATEWAY_PRICE_SOURCE_BUILT_IN\x10\x032\xb8\x13\n" +
+	"\x1dGATEWAY_PRICE_SOURCE_BUILT_IN\x10\x032\xdd\x14\n" +
 	"\x0eGatewayService\x12\x8d\x01\n" +
 	"\x10GetGatewayStatus\x12-.jennahapi.gateway.v1.GetGatewayStatusRequest\x1a..jennahapi.gateway.v1.GetGatewayStatusResponse\"\x1a\x82\xd3\xe4\x93\x02\x14\x12\x12/v1/gateway/status\x12\x98\x01\n" +
 	"\x13ListGatewayPolicies\x120.jennahapi.gateway.v1.ListGatewayPoliciesRequest\x1a1.jennahapi.gateway.v1.ListGatewayPoliciesResponse\"\x1c\x82\xd3\xe4\x93\x02\x16\x12\x14/v1/gateway/policies\x12\xa7\x01\n" +
@@ -3948,7 +4303,8 @@ const file_jennah_gateway_v1_gateway_proto_rawDesc = "" +
 	"\x13UpsertGatewayBudget\x120.jennahapi.gateway.v1.UpsertGatewayBudgetRequest\x1a1.jennahapi.gateway.v1.UpsertGatewayBudgetResponse\"*\x82\xd3\xe4\x93\x02$:\x01*\x1a\x1f/v1/gateway/budgets/{budget_id}\x12\xa3\x01\n" +
 	"\x13DeleteGatewayBudget\x120.jennahapi.gateway.v1.DeleteGatewayBudgetRequest\x1a1.jennahapi.gateway.v1.DeleteGatewayBudgetResponse\"'\x82\xd3\xe4\x93\x02!*\x1f/v1/gateway/budgets/{budget_id}\x12\x90\x01\n" +
 	"\x11ListGatewayEvents\x12..jennahapi.gateway.v1.ListGatewayEventsRequest\x1a/.jennahapi.gateway.v1.ListGatewayEventsResponse\"\x1a\x82\xd3\xe4\x93\x02\x14\x12\x12/v1/gateway/events\x12\x89\x01\n" +
-	"\x0fGetGatewayUsage\x12,.jennahapi.gateway.v1.GetGatewayUsageRequest\x1a-.jennahapi.gateway.v1.GetGatewayUsageResponse\"\x19\x82\xd3\xe4\x93\x02\x13\x12\x11/v1/gateway/usage\x12\x96\x01\n" +
+	"\x0fGetGatewayUsage\x12,.jennahapi.gateway.v1.GetGatewayUsageRequest\x1a-.jennahapi.gateway.v1.GetGatewayUsageResponse\"\x19\x82\xd3\xe4\x93\x02\x13\x12\x11/v1/gateway/usage\x12\xa2\x01\n" +
+	"\x15GetGatewayUsageSeries\x122.jennahapi.gateway.v1.GetGatewayUsageSeriesRequest\x1a3.jennahapi.gateway.v1.GetGatewayUsageSeriesResponse\" \x82\xd3\xe4\x93\x02\x1a\x12\x18/v1/gateway/usage/series\x12\x96\x01\n" +
 	"\x12CreateGatewayToken\x12/.jennahapi.gateway.v1.CreateGatewayTokenRequest\x1a0.jennahapi.gateway.v1.CreateGatewayTokenResponse\"\x1d\x82\xd3\xe4\x93\x02\x17:\x01*\"\x12/v1/gateway/tokens\x12\x90\x01\n" +
 	"\x11ListGatewayTokens\x12..jennahapi.gateway.v1.ListGatewayTokensRequest\x1a/.jennahapi.gateway.v1.ListGatewayTokensResponse\"\x1a\x82\xd3\xe4\x93\x02\x14\x12\x12/v1/gateway/tokens\x12\x9e\x01\n" +
 	"\x12RevokeGatewayToken\x12/.jennahapi.gateway.v1.RevokeGatewayTokenRequest\x1a0.jennahapi.gateway.v1.RevokeGatewayTokenResponse\"%\x82\xd3\xe4\x93\x02\x1f*\x1d/v1/gateway/tokens/{token_id}\x12\x90\x01\n" +
@@ -3969,155 +4325,169 @@ func file_jennah_gateway_v1_gateway_proto_rawDescGZIP() []byte {
 	return file_jennah_gateway_v1_gateway_proto_rawDescData
 }
 
-var file_jennah_gateway_v1_gateway_proto_enumTypes = make([]protoimpl.EnumInfo, 7)
-var file_jennah_gateway_v1_gateway_proto_msgTypes = make([]protoimpl.MessageInfo, 43)
+var file_jennah_gateway_v1_gateway_proto_enumTypes = make([]protoimpl.EnumInfo, 8)
+var file_jennah_gateway_v1_gateway_proto_msgTypes = make([]protoimpl.MessageInfo, 46)
 var file_jennah_gateway_v1_gateway_proto_goTypes = []any{
-	(GatewayEffect)(0),                  // 0: jennahapi.gateway.v1.GatewayEffect
-	(GatewayBudgetScope)(0),             // 1: jennahapi.gateway.v1.GatewayBudgetScope
-	(GatewayBudgetPeriod)(0),            // 2: jennahapi.gateway.v1.GatewayBudgetPeriod
-	(GatewayOutcome)(0),                 // 3: jennahapi.gateway.v1.GatewayOutcome
-	(GatewayPricingStatus)(0),           // 4: jennahapi.gateway.v1.GatewayPricingStatus
-	(GatewayApprovalQuorum)(0),          // 5: jennahapi.gateway.v1.GatewayApprovalQuorum
-	(GatewayPriceSource)(0),             // 6: jennahapi.gateway.v1.GatewayPriceSource
-	(*GetGatewayStatusRequest)(nil),     // 7: jennahapi.gateway.v1.GetGatewayStatusRequest
-	(*GetGatewayStatusResponse)(nil),    // 8: jennahapi.gateway.v1.GetGatewayStatusResponse
-	(*GatewayPolicy)(nil),               // 9: jennahapi.gateway.v1.GatewayPolicy
-	(*ListGatewayPoliciesRequest)(nil),  // 10: jennahapi.gateway.v1.ListGatewayPoliciesRequest
-	(*ListGatewayPoliciesResponse)(nil), // 11: jennahapi.gateway.v1.ListGatewayPoliciesResponse
-	(*UpsertGatewayPolicyRequest)(nil),  // 12: jennahapi.gateway.v1.UpsertGatewayPolicyRequest
-	(*UpsertGatewayPolicyResponse)(nil), // 13: jennahapi.gateway.v1.UpsertGatewayPolicyResponse
-	(*DeleteGatewayPolicyRequest)(nil),  // 14: jennahapi.gateway.v1.DeleteGatewayPolicyRequest
-	(*DeleteGatewayPolicyResponse)(nil), // 15: jennahapi.gateway.v1.DeleteGatewayPolicyResponse
-	(*GatewayBudgetUsage)(nil),          // 16: jennahapi.gateway.v1.GatewayBudgetUsage
-	(*GatewayBudget)(nil),               // 17: jennahapi.gateway.v1.GatewayBudget
-	(*ListGatewayBudgetsRequest)(nil),   // 18: jennahapi.gateway.v1.ListGatewayBudgetsRequest
-	(*ListGatewayBudgetsResponse)(nil),  // 19: jennahapi.gateway.v1.ListGatewayBudgetsResponse
-	(*UpsertGatewayBudgetRequest)(nil),  // 20: jennahapi.gateway.v1.UpsertGatewayBudgetRequest
-	(*UpsertGatewayBudgetResponse)(nil), // 21: jennahapi.gateway.v1.UpsertGatewayBudgetResponse
-	(*DeleteGatewayBudgetRequest)(nil),  // 22: jennahapi.gateway.v1.DeleteGatewayBudgetRequest
-	(*DeleteGatewayBudgetResponse)(nil), // 23: jennahapi.gateway.v1.DeleteGatewayBudgetResponse
-	(*GatewayEvent)(nil),                // 24: jennahapi.gateway.v1.GatewayEvent
-	(*ListGatewayEventsRequest)(nil),    // 25: jennahapi.gateway.v1.ListGatewayEventsRequest
-	(*ListGatewayEventsResponse)(nil),   // 26: jennahapi.gateway.v1.ListGatewayEventsResponse
-	(*GatewayModelUsage)(nil),           // 27: jennahapi.gateway.v1.GatewayModelUsage
-	(*GatewayKeyUsage)(nil),             // 28: jennahapi.gateway.v1.GatewayKeyUsage
-	(*GetGatewayUsageRequest)(nil),      // 29: jennahapi.gateway.v1.GetGatewayUsageRequest
-	(*GetGatewayUsageResponse)(nil),     // 30: jennahapi.gateway.v1.GetGatewayUsageResponse
-	(*GatewayToken)(nil),                // 31: jennahapi.gateway.v1.GatewayToken
-	(*CreateGatewayTokenRequest)(nil),   // 32: jennahapi.gateway.v1.CreateGatewayTokenRequest
-	(*CreateGatewayTokenResponse)(nil),  // 33: jennahapi.gateway.v1.CreateGatewayTokenResponse
-	(*ListGatewayTokensRequest)(nil),    // 34: jennahapi.gateway.v1.ListGatewayTokensRequest
-	(*ListGatewayTokensResponse)(nil),   // 35: jennahapi.gateway.v1.ListGatewayTokensResponse
-	(*RevokeGatewayTokenRequest)(nil),   // 36: jennahapi.gateway.v1.RevokeGatewayTokenRequest
-	(*RevokeGatewayTokenResponse)(nil),  // 37: jennahapi.gateway.v1.RevokeGatewayTokenResponse
-	(*GatewayPriceRates)(nil),           // 38: jennahapi.gateway.v1.GatewayPriceRates
-	(*GatewayPriceTerms)(nil),           // 39: jennahapi.gateway.v1.GatewayPriceTerms
-	(*GatewayPrice)(nil),                // 40: jennahapi.gateway.v1.GatewayPrice
-	(*GatewayPriceChange)(nil),          // 41: jennahapi.gateway.v1.GatewayPriceChange
-	(*ListGatewayPricesRequest)(nil),    // 42: jennahapi.gateway.v1.ListGatewayPricesRequest
-	(*ListGatewayPricesResponse)(nil),   // 43: jennahapi.gateway.v1.ListGatewayPricesResponse
-	(*SetGatewayPriceRequest)(nil),      // 44: jennahapi.gateway.v1.SetGatewayPriceRequest
-	(*SetGatewayPriceResponse)(nil),     // 45: jennahapi.gateway.v1.SetGatewayPriceResponse
-	(*DeleteGatewayPriceRequest)(nil),   // 46: jennahapi.gateway.v1.DeleteGatewayPriceRequest
-	(*DeleteGatewayPriceResponse)(nil),  // 47: jennahapi.gateway.v1.DeleteGatewayPriceResponse
-	(*ResolveGatewayPriceRequest)(nil),  // 48: jennahapi.gateway.v1.ResolveGatewayPriceRequest
-	(*ResolveGatewayPriceResponse)(nil), // 49: jennahapi.gateway.v1.ResolveGatewayPriceResponse
-	(*timestamppb.Timestamp)(nil),       // 50: google.protobuf.Timestamp
+	(GatewayEffect)(0),                    // 0: jennahapi.gateway.v1.GatewayEffect
+	(GatewayBudgetScope)(0),               // 1: jennahapi.gateway.v1.GatewayBudgetScope
+	(GatewayBudgetPeriod)(0),              // 2: jennahapi.gateway.v1.GatewayBudgetPeriod
+	(GatewayOutcome)(0),                   // 3: jennahapi.gateway.v1.GatewayOutcome
+	(GatewayPricingStatus)(0),             // 4: jennahapi.gateway.v1.GatewayPricingStatus
+	(GatewayApprovalQuorum)(0),            // 5: jennahapi.gateway.v1.GatewayApprovalQuorum
+	(GatewayUsageGranularity)(0),          // 6: jennahapi.gateway.v1.GatewayUsageGranularity
+	(GatewayPriceSource)(0),               // 7: jennahapi.gateway.v1.GatewayPriceSource
+	(*GetGatewayStatusRequest)(nil),       // 8: jennahapi.gateway.v1.GetGatewayStatusRequest
+	(*GetGatewayStatusResponse)(nil),      // 9: jennahapi.gateway.v1.GetGatewayStatusResponse
+	(*GatewayPolicy)(nil),                 // 10: jennahapi.gateway.v1.GatewayPolicy
+	(*ListGatewayPoliciesRequest)(nil),    // 11: jennahapi.gateway.v1.ListGatewayPoliciesRequest
+	(*ListGatewayPoliciesResponse)(nil),   // 12: jennahapi.gateway.v1.ListGatewayPoliciesResponse
+	(*UpsertGatewayPolicyRequest)(nil),    // 13: jennahapi.gateway.v1.UpsertGatewayPolicyRequest
+	(*UpsertGatewayPolicyResponse)(nil),   // 14: jennahapi.gateway.v1.UpsertGatewayPolicyResponse
+	(*DeleteGatewayPolicyRequest)(nil),    // 15: jennahapi.gateway.v1.DeleteGatewayPolicyRequest
+	(*DeleteGatewayPolicyResponse)(nil),   // 16: jennahapi.gateway.v1.DeleteGatewayPolicyResponse
+	(*GatewayBudgetUsage)(nil),            // 17: jennahapi.gateway.v1.GatewayBudgetUsage
+	(*GatewayBudget)(nil),                 // 18: jennahapi.gateway.v1.GatewayBudget
+	(*ListGatewayBudgetsRequest)(nil),     // 19: jennahapi.gateway.v1.ListGatewayBudgetsRequest
+	(*ListGatewayBudgetsResponse)(nil),    // 20: jennahapi.gateway.v1.ListGatewayBudgetsResponse
+	(*UpsertGatewayBudgetRequest)(nil),    // 21: jennahapi.gateway.v1.UpsertGatewayBudgetRequest
+	(*UpsertGatewayBudgetResponse)(nil),   // 22: jennahapi.gateway.v1.UpsertGatewayBudgetResponse
+	(*DeleteGatewayBudgetRequest)(nil),    // 23: jennahapi.gateway.v1.DeleteGatewayBudgetRequest
+	(*DeleteGatewayBudgetResponse)(nil),   // 24: jennahapi.gateway.v1.DeleteGatewayBudgetResponse
+	(*GatewayEvent)(nil),                  // 25: jennahapi.gateway.v1.GatewayEvent
+	(*ListGatewayEventsRequest)(nil),      // 26: jennahapi.gateway.v1.ListGatewayEventsRequest
+	(*ListGatewayEventsResponse)(nil),     // 27: jennahapi.gateway.v1.ListGatewayEventsResponse
+	(*GatewayModelUsage)(nil),             // 28: jennahapi.gateway.v1.GatewayModelUsage
+	(*GatewayKeyUsage)(nil),               // 29: jennahapi.gateway.v1.GatewayKeyUsage
+	(*GetGatewayUsageRequest)(nil),        // 30: jennahapi.gateway.v1.GetGatewayUsageRequest
+	(*GetGatewayUsageResponse)(nil),       // 31: jennahapi.gateway.v1.GetGatewayUsageResponse
+	(*GatewayUsageBucket)(nil),            // 32: jennahapi.gateway.v1.GatewayUsageBucket
+	(*GetGatewayUsageSeriesRequest)(nil),  // 33: jennahapi.gateway.v1.GetGatewayUsageSeriesRequest
+	(*GetGatewayUsageSeriesResponse)(nil), // 34: jennahapi.gateway.v1.GetGatewayUsageSeriesResponse
+	(*GatewayToken)(nil),                  // 35: jennahapi.gateway.v1.GatewayToken
+	(*CreateGatewayTokenRequest)(nil),     // 36: jennahapi.gateway.v1.CreateGatewayTokenRequest
+	(*CreateGatewayTokenResponse)(nil),    // 37: jennahapi.gateway.v1.CreateGatewayTokenResponse
+	(*ListGatewayTokensRequest)(nil),      // 38: jennahapi.gateway.v1.ListGatewayTokensRequest
+	(*ListGatewayTokensResponse)(nil),     // 39: jennahapi.gateway.v1.ListGatewayTokensResponse
+	(*RevokeGatewayTokenRequest)(nil),     // 40: jennahapi.gateway.v1.RevokeGatewayTokenRequest
+	(*RevokeGatewayTokenResponse)(nil),    // 41: jennahapi.gateway.v1.RevokeGatewayTokenResponse
+	(*GatewayPriceRates)(nil),             // 42: jennahapi.gateway.v1.GatewayPriceRates
+	(*GatewayPriceTerms)(nil),             // 43: jennahapi.gateway.v1.GatewayPriceTerms
+	(*GatewayPrice)(nil),                  // 44: jennahapi.gateway.v1.GatewayPrice
+	(*GatewayPriceChange)(nil),            // 45: jennahapi.gateway.v1.GatewayPriceChange
+	(*ListGatewayPricesRequest)(nil),      // 46: jennahapi.gateway.v1.ListGatewayPricesRequest
+	(*ListGatewayPricesResponse)(nil),     // 47: jennahapi.gateway.v1.ListGatewayPricesResponse
+	(*SetGatewayPriceRequest)(nil),        // 48: jennahapi.gateway.v1.SetGatewayPriceRequest
+	(*SetGatewayPriceResponse)(nil),       // 49: jennahapi.gateway.v1.SetGatewayPriceResponse
+	(*DeleteGatewayPriceRequest)(nil),     // 50: jennahapi.gateway.v1.DeleteGatewayPriceRequest
+	(*DeleteGatewayPriceResponse)(nil),    // 51: jennahapi.gateway.v1.DeleteGatewayPriceResponse
+	(*ResolveGatewayPriceRequest)(nil),    // 52: jennahapi.gateway.v1.ResolveGatewayPriceRequest
+	(*ResolveGatewayPriceResponse)(nil),   // 53: jennahapi.gateway.v1.ResolveGatewayPriceResponse
+	(*timestamppb.Timestamp)(nil),         // 54: google.protobuf.Timestamp
 }
 var file_jennah_gateway_v1_gateway_proto_depIdxs = []int32{
 	0,  // 0: jennahapi.gateway.v1.GetGatewayStatusResponse.default_effect:type_name -> jennahapi.gateway.v1.GatewayEffect
-	9,  // 1: jennahapi.gateway.v1.GetGatewayStatusResponse.operator_policies:type_name -> jennahapi.gateway.v1.GatewayPolicy
+	10, // 1: jennahapi.gateway.v1.GetGatewayStatusResponse.operator_policies:type_name -> jennahapi.gateway.v1.GatewayPolicy
 	0,  // 2: jennahapi.gateway.v1.GatewayPolicy.effect:type_name -> jennahapi.gateway.v1.GatewayEffect
-	50, // 3: jennahapi.gateway.v1.GatewayPolicy.created_at:type_name -> google.protobuf.Timestamp
-	50, // 4: jennahapi.gateway.v1.GatewayPolicy.updated_at:type_name -> google.protobuf.Timestamp
+	54, // 3: jennahapi.gateway.v1.GatewayPolicy.created_at:type_name -> google.protobuf.Timestamp
+	54, // 4: jennahapi.gateway.v1.GatewayPolicy.updated_at:type_name -> google.protobuf.Timestamp
 	5,  // 5: jennahapi.gateway.v1.GatewayPolicy.approval_quorum:type_name -> jennahapi.gateway.v1.GatewayApprovalQuorum
-	9,  // 6: jennahapi.gateway.v1.ListGatewayPoliciesResponse.policies:type_name -> jennahapi.gateway.v1.GatewayPolicy
-	9,  // 7: jennahapi.gateway.v1.ListGatewayPoliciesResponse.operator_policies:type_name -> jennahapi.gateway.v1.GatewayPolicy
+	10, // 6: jennahapi.gateway.v1.ListGatewayPoliciesResponse.policies:type_name -> jennahapi.gateway.v1.GatewayPolicy
+	10, // 7: jennahapi.gateway.v1.ListGatewayPoliciesResponse.operator_policies:type_name -> jennahapi.gateway.v1.GatewayPolicy
 	0,  // 8: jennahapi.gateway.v1.ListGatewayPoliciesResponse.default_effect:type_name -> jennahapi.gateway.v1.GatewayEffect
 	0,  // 9: jennahapi.gateway.v1.UpsertGatewayPolicyRequest.effect:type_name -> jennahapi.gateway.v1.GatewayEffect
 	5,  // 10: jennahapi.gateway.v1.UpsertGatewayPolicyRequest.approval_quorum:type_name -> jennahapi.gateway.v1.GatewayApprovalQuorum
-	9,  // 11: jennahapi.gateway.v1.UpsertGatewayPolicyResponse.policy:type_name -> jennahapi.gateway.v1.GatewayPolicy
-	50, // 12: jennahapi.gateway.v1.GatewayBudgetUsage.window_start:type_name -> google.protobuf.Timestamp
-	50, // 13: jennahapi.gateway.v1.GatewayBudgetUsage.updated_at:type_name -> google.protobuf.Timestamp
+	10, // 11: jennahapi.gateway.v1.UpsertGatewayPolicyResponse.policy:type_name -> jennahapi.gateway.v1.GatewayPolicy
+	54, // 12: jennahapi.gateway.v1.GatewayBudgetUsage.window_start:type_name -> google.protobuf.Timestamp
+	54, // 13: jennahapi.gateway.v1.GatewayBudgetUsage.updated_at:type_name -> google.protobuf.Timestamp
 	1,  // 14: jennahapi.gateway.v1.GatewayBudget.scope_kind:type_name -> jennahapi.gateway.v1.GatewayBudgetScope
 	2,  // 15: jennahapi.gateway.v1.GatewayBudget.period:type_name -> jennahapi.gateway.v1.GatewayBudgetPeriod
-	16, // 16: jennahapi.gateway.v1.GatewayBudget.current_usage:type_name -> jennahapi.gateway.v1.GatewayBudgetUsage
-	50, // 17: jennahapi.gateway.v1.GatewayBudget.created_at:type_name -> google.protobuf.Timestamp
-	50, // 18: jennahapi.gateway.v1.GatewayBudget.updated_at:type_name -> google.protobuf.Timestamp
-	17, // 19: jennahapi.gateway.v1.ListGatewayBudgetsResponse.budgets:type_name -> jennahapi.gateway.v1.GatewayBudget
+	17, // 16: jennahapi.gateway.v1.GatewayBudget.current_usage:type_name -> jennahapi.gateway.v1.GatewayBudgetUsage
+	54, // 17: jennahapi.gateway.v1.GatewayBudget.created_at:type_name -> google.protobuf.Timestamp
+	54, // 18: jennahapi.gateway.v1.GatewayBudget.updated_at:type_name -> google.protobuf.Timestamp
+	18, // 19: jennahapi.gateway.v1.ListGatewayBudgetsResponse.budgets:type_name -> jennahapi.gateway.v1.GatewayBudget
 	1,  // 20: jennahapi.gateway.v1.UpsertGatewayBudgetRequest.scope_kind:type_name -> jennahapi.gateway.v1.GatewayBudgetScope
 	2,  // 21: jennahapi.gateway.v1.UpsertGatewayBudgetRequest.period:type_name -> jennahapi.gateway.v1.GatewayBudgetPeriod
-	17, // 22: jennahapi.gateway.v1.UpsertGatewayBudgetResponse.budget:type_name -> jennahapi.gateway.v1.GatewayBudget
-	50, // 23: jennahapi.gateway.v1.GatewayEvent.occurred_at:type_name -> google.protobuf.Timestamp
+	18, // 22: jennahapi.gateway.v1.UpsertGatewayBudgetResponse.budget:type_name -> jennahapi.gateway.v1.GatewayBudget
+	54, // 23: jennahapi.gateway.v1.GatewayEvent.occurred_at:type_name -> google.protobuf.Timestamp
 	3,  // 24: jennahapi.gateway.v1.GatewayEvent.outcome:type_name -> jennahapi.gateway.v1.GatewayOutcome
 	4,  // 25: jennahapi.gateway.v1.GatewayEvent.pricing_status:type_name -> jennahapi.gateway.v1.GatewayPricingStatus
 	3,  // 26: jennahapi.gateway.v1.ListGatewayEventsRequest.outcome:type_name -> jennahapi.gateway.v1.GatewayOutcome
-	50, // 27: jennahapi.gateway.v1.ListGatewayEventsRequest.since:type_name -> google.protobuf.Timestamp
-	50, // 28: jennahapi.gateway.v1.ListGatewayEventsRequest.until:type_name -> google.protobuf.Timestamp
-	24, // 29: jennahapi.gateway.v1.ListGatewayEventsResponse.events:type_name -> jennahapi.gateway.v1.GatewayEvent
-	50, // 30: jennahapi.gateway.v1.GetGatewayUsageRequest.since:type_name -> google.protobuf.Timestamp
-	50, // 31: jennahapi.gateway.v1.GetGatewayUsageRequest.until:type_name -> google.protobuf.Timestamp
-	50, // 32: jennahapi.gateway.v1.GetGatewayUsageResponse.since:type_name -> google.protobuf.Timestamp
-	50, // 33: jennahapi.gateway.v1.GetGatewayUsageResponse.until:type_name -> google.protobuf.Timestamp
-	27, // 34: jennahapi.gateway.v1.GetGatewayUsageResponse.by_model:type_name -> jennahapi.gateway.v1.GatewayModelUsage
-	28, // 35: jennahapi.gateway.v1.GetGatewayUsageResponse.by_key:type_name -> jennahapi.gateway.v1.GatewayKeyUsage
-	50, // 36: jennahapi.gateway.v1.GatewayToken.created_at:type_name -> google.protobuf.Timestamp
-	50, // 37: jennahapi.gateway.v1.GatewayToken.last_used_at:type_name -> google.protobuf.Timestamp
-	50, // 38: jennahapi.gateway.v1.GatewayToken.revoked_at:type_name -> google.protobuf.Timestamp
-	31, // 39: jennahapi.gateway.v1.CreateGatewayTokenResponse.token:type_name -> jennahapi.gateway.v1.GatewayToken
-	31, // 40: jennahapi.gateway.v1.ListGatewayTokensResponse.tokens:type_name -> jennahapi.gateway.v1.GatewayToken
-	38, // 41: jennahapi.gateway.v1.GatewayPriceTerms.rates:type_name -> jennahapi.gateway.v1.GatewayPriceRates
-	38, // 42: jennahapi.gateway.v1.GatewayPriceTerms.long_context_rates:type_name -> jennahapi.gateway.v1.GatewayPriceRates
-	39, // 43: jennahapi.gateway.v1.GatewayPrice.terms:type_name -> jennahapi.gateway.v1.GatewayPriceTerms
-	50, // 44: jennahapi.gateway.v1.GatewayPrice.created_at:type_name -> google.protobuf.Timestamp
-	50, // 45: jennahapi.gateway.v1.GatewayPrice.updated_at:type_name -> google.protobuf.Timestamp
-	39, // 46: jennahapi.gateway.v1.GatewayPriceChange.before:type_name -> jennahapi.gateway.v1.GatewayPriceTerms
-	39, // 47: jennahapi.gateway.v1.GatewayPriceChange.after:type_name -> jennahapi.gateway.v1.GatewayPriceTerms
-	50, // 48: jennahapi.gateway.v1.GatewayPriceChange.changed_at:type_name -> google.protobuf.Timestamp
-	40, // 49: jennahapi.gateway.v1.ListGatewayPricesResponse.prices:type_name -> jennahapi.gateway.v1.GatewayPrice
-	41, // 50: jennahapi.gateway.v1.ListGatewayPricesResponse.history:type_name -> jennahapi.gateway.v1.GatewayPriceChange
-	39, // 51: jennahapi.gateway.v1.SetGatewayPriceRequest.terms:type_name -> jennahapi.gateway.v1.GatewayPriceTerms
-	40, // 52: jennahapi.gateway.v1.SetGatewayPriceResponse.price:type_name -> jennahapi.gateway.v1.GatewayPrice
-	6,  // 53: jennahapi.gateway.v1.ResolveGatewayPriceResponse.source:type_name -> jennahapi.gateway.v1.GatewayPriceSource
-	39, // 54: jennahapi.gateway.v1.ResolveGatewayPriceResponse.terms:type_name -> jennahapi.gateway.v1.GatewayPriceTerms
-	39, // 55: jennahapi.gateway.v1.ResolveGatewayPriceResponse.server_terms:type_name -> jennahapi.gateway.v1.GatewayPriceTerms
-	7,  // 56: jennahapi.gateway.v1.GatewayService.GetGatewayStatus:input_type -> jennahapi.gateway.v1.GetGatewayStatusRequest
-	10, // 57: jennahapi.gateway.v1.GatewayService.ListGatewayPolicies:input_type -> jennahapi.gateway.v1.ListGatewayPoliciesRequest
-	12, // 58: jennahapi.gateway.v1.GatewayService.UpsertGatewayPolicy:input_type -> jennahapi.gateway.v1.UpsertGatewayPolicyRequest
-	14, // 59: jennahapi.gateway.v1.GatewayService.DeleteGatewayPolicy:input_type -> jennahapi.gateway.v1.DeleteGatewayPolicyRequest
-	18, // 60: jennahapi.gateway.v1.GatewayService.ListGatewayBudgets:input_type -> jennahapi.gateway.v1.ListGatewayBudgetsRequest
-	20, // 61: jennahapi.gateway.v1.GatewayService.UpsertGatewayBudget:input_type -> jennahapi.gateway.v1.UpsertGatewayBudgetRequest
-	22, // 62: jennahapi.gateway.v1.GatewayService.DeleteGatewayBudget:input_type -> jennahapi.gateway.v1.DeleteGatewayBudgetRequest
-	25, // 63: jennahapi.gateway.v1.GatewayService.ListGatewayEvents:input_type -> jennahapi.gateway.v1.ListGatewayEventsRequest
-	29, // 64: jennahapi.gateway.v1.GatewayService.GetGatewayUsage:input_type -> jennahapi.gateway.v1.GetGatewayUsageRequest
-	32, // 65: jennahapi.gateway.v1.GatewayService.CreateGatewayToken:input_type -> jennahapi.gateway.v1.CreateGatewayTokenRequest
-	34, // 66: jennahapi.gateway.v1.GatewayService.ListGatewayTokens:input_type -> jennahapi.gateway.v1.ListGatewayTokensRequest
-	36, // 67: jennahapi.gateway.v1.GatewayService.RevokeGatewayToken:input_type -> jennahapi.gateway.v1.RevokeGatewayTokenRequest
-	42, // 68: jennahapi.gateway.v1.GatewayService.ListGatewayPrices:input_type -> jennahapi.gateway.v1.ListGatewayPricesRequest
-	44, // 69: jennahapi.gateway.v1.GatewayService.SetGatewayPrice:input_type -> jennahapi.gateway.v1.SetGatewayPriceRequest
-	46, // 70: jennahapi.gateway.v1.GatewayService.DeleteGatewayPrice:input_type -> jennahapi.gateway.v1.DeleteGatewayPriceRequest
-	48, // 71: jennahapi.gateway.v1.GatewayService.ResolveGatewayPrice:input_type -> jennahapi.gateway.v1.ResolveGatewayPriceRequest
-	8,  // 72: jennahapi.gateway.v1.GatewayService.GetGatewayStatus:output_type -> jennahapi.gateway.v1.GetGatewayStatusResponse
-	11, // 73: jennahapi.gateway.v1.GatewayService.ListGatewayPolicies:output_type -> jennahapi.gateway.v1.ListGatewayPoliciesResponse
-	13, // 74: jennahapi.gateway.v1.GatewayService.UpsertGatewayPolicy:output_type -> jennahapi.gateway.v1.UpsertGatewayPolicyResponse
-	15, // 75: jennahapi.gateway.v1.GatewayService.DeleteGatewayPolicy:output_type -> jennahapi.gateway.v1.DeleteGatewayPolicyResponse
-	19, // 76: jennahapi.gateway.v1.GatewayService.ListGatewayBudgets:output_type -> jennahapi.gateway.v1.ListGatewayBudgetsResponse
-	21, // 77: jennahapi.gateway.v1.GatewayService.UpsertGatewayBudget:output_type -> jennahapi.gateway.v1.UpsertGatewayBudgetResponse
-	23, // 78: jennahapi.gateway.v1.GatewayService.DeleteGatewayBudget:output_type -> jennahapi.gateway.v1.DeleteGatewayBudgetResponse
-	26, // 79: jennahapi.gateway.v1.GatewayService.ListGatewayEvents:output_type -> jennahapi.gateway.v1.ListGatewayEventsResponse
-	30, // 80: jennahapi.gateway.v1.GatewayService.GetGatewayUsage:output_type -> jennahapi.gateway.v1.GetGatewayUsageResponse
-	33, // 81: jennahapi.gateway.v1.GatewayService.CreateGatewayToken:output_type -> jennahapi.gateway.v1.CreateGatewayTokenResponse
-	35, // 82: jennahapi.gateway.v1.GatewayService.ListGatewayTokens:output_type -> jennahapi.gateway.v1.ListGatewayTokensResponse
-	37, // 83: jennahapi.gateway.v1.GatewayService.RevokeGatewayToken:output_type -> jennahapi.gateway.v1.RevokeGatewayTokenResponse
-	43, // 84: jennahapi.gateway.v1.GatewayService.ListGatewayPrices:output_type -> jennahapi.gateway.v1.ListGatewayPricesResponse
-	45, // 85: jennahapi.gateway.v1.GatewayService.SetGatewayPrice:output_type -> jennahapi.gateway.v1.SetGatewayPriceResponse
-	47, // 86: jennahapi.gateway.v1.GatewayService.DeleteGatewayPrice:output_type -> jennahapi.gateway.v1.DeleteGatewayPriceResponse
-	49, // 87: jennahapi.gateway.v1.GatewayService.ResolveGatewayPrice:output_type -> jennahapi.gateway.v1.ResolveGatewayPriceResponse
-	72, // [72:88] is the sub-list for method output_type
-	56, // [56:72] is the sub-list for method input_type
-	56, // [56:56] is the sub-list for extension type_name
-	56, // [56:56] is the sub-list for extension extendee
-	0,  // [0:56] is the sub-list for field type_name
+	54, // 27: jennahapi.gateway.v1.ListGatewayEventsRequest.since:type_name -> google.protobuf.Timestamp
+	54, // 28: jennahapi.gateway.v1.ListGatewayEventsRequest.until:type_name -> google.protobuf.Timestamp
+	25, // 29: jennahapi.gateway.v1.ListGatewayEventsResponse.events:type_name -> jennahapi.gateway.v1.GatewayEvent
+	54, // 30: jennahapi.gateway.v1.GetGatewayUsageRequest.since:type_name -> google.protobuf.Timestamp
+	54, // 31: jennahapi.gateway.v1.GetGatewayUsageRequest.until:type_name -> google.protobuf.Timestamp
+	54, // 32: jennahapi.gateway.v1.GetGatewayUsageResponse.since:type_name -> google.protobuf.Timestamp
+	54, // 33: jennahapi.gateway.v1.GetGatewayUsageResponse.until:type_name -> google.protobuf.Timestamp
+	28, // 34: jennahapi.gateway.v1.GetGatewayUsageResponse.by_model:type_name -> jennahapi.gateway.v1.GatewayModelUsage
+	29, // 35: jennahapi.gateway.v1.GetGatewayUsageResponse.by_key:type_name -> jennahapi.gateway.v1.GatewayKeyUsage
+	54, // 36: jennahapi.gateway.v1.GatewayUsageBucket.bucket_start:type_name -> google.protobuf.Timestamp
+	6,  // 37: jennahapi.gateway.v1.GetGatewayUsageSeriesRequest.granularity:type_name -> jennahapi.gateway.v1.GatewayUsageGranularity
+	54, // 38: jennahapi.gateway.v1.GetGatewayUsageSeriesRequest.since:type_name -> google.protobuf.Timestamp
+	54, // 39: jennahapi.gateway.v1.GetGatewayUsageSeriesRequest.until:type_name -> google.protobuf.Timestamp
+	6,  // 40: jennahapi.gateway.v1.GetGatewayUsageSeriesResponse.granularity:type_name -> jennahapi.gateway.v1.GatewayUsageGranularity
+	54, // 41: jennahapi.gateway.v1.GetGatewayUsageSeriesResponse.since:type_name -> google.protobuf.Timestamp
+	54, // 42: jennahapi.gateway.v1.GetGatewayUsageSeriesResponse.until:type_name -> google.protobuf.Timestamp
+	32, // 43: jennahapi.gateway.v1.GetGatewayUsageSeriesResponse.buckets:type_name -> jennahapi.gateway.v1.GatewayUsageBucket
+	54, // 44: jennahapi.gateway.v1.GatewayToken.created_at:type_name -> google.protobuf.Timestamp
+	54, // 45: jennahapi.gateway.v1.GatewayToken.last_used_at:type_name -> google.protobuf.Timestamp
+	54, // 46: jennahapi.gateway.v1.GatewayToken.revoked_at:type_name -> google.protobuf.Timestamp
+	35, // 47: jennahapi.gateway.v1.CreateGatewayTokenResponse.token:type_name -> jennahapi.gateway.v1.GatewayToken
+	35, // 48: jennahapi.gateway.v1.ListGatewayTokensResponse.tokens:type_name -> jennahapi.gateway.v1.GatewayToken
+	42, // 49: jennahapi.gateway.v1.GatewayPriceTerms.rates:type_name -> jennahapi.gateway.v1.GatewayPriceRates
+	42, // 50: jennahapi.gateway.v1.GatewayPriceTerms.long_context_rates:type_name -> jennahapi.gateway.v1.GatewayPriceRates
+	43, // 51: jennahapi.gateway.v1.GatewayPrice.terms:type_name -> jennahapi.gateway.v1.GatewayPriceTerms
+	54, // 52: jennahapi.gateway.v1.GatewayPrice.created_at:type_name -> google.protobuf.Timestamp
+	54, // 53: jennahapi.gateway.v1.GatewayPrice.updated_at:type_name -> google.protobuf.Timestamp
+	43, // 54: jennahapi.gateway.v1.GatewayPriceChange.before:type_name -> jennahapi.gateway.v1.GatewayPriceTerms
+	43, // 55: jennahapi.gateway.v1.GatewayPriceChange.after:type_name -> jennahapi.gateway.v1.GatewayPriceTerms
+	54, // 56: jennahapi.gateway.v1.GatewayPriceChange.changed_at:type_name -> google.protobuf.Timestamp
+	44, // 57: jennahapi.gateway.v1.ListGatewayPricesResponse.prices:type_name -> jennahapi.gateway.v1.GatewayPrice
+	45, // 58: jennahapi.gateway.v1.ListGatewayPricesResponse.history:type_name -> jennahapi.gateway.v1.GatewayPriceChange
+	43, // 59: jennahapi.gateway.v1.SetGatewayPriceRequest.terms:type_name -> jennahapi.gateway.v1.GatewayPriceTerms
+	44, // 60: jennahapi.gateway.v1.SetGatewayPriceResponse.price:type_name -> jennahapi.gateway.v1.GatewayPrice
+	7,  // 61: jennahapi.gateway.v1.ResolveGatewayPriceResponse.source:type_name -> jennahapi.gateway.v1.GatewayPriceSource
+	43, // 62: jennahapi.gateway.v1.ResolveGatewayPriceResponse.terms:type_name -> jennahapi.gateway.v1.GatewayPriceTerms
+	43, // 63: jennahapi.gateway.v1.ResolveGatewayPriceResponse.server_terms:type_name -> jennahapi.gateway.v1.GatewayPriceTerms
+	8,  // 64: jennahapi.gateway.v1.GatewayService.GetGatewayStatus:input_type -> jennahapi.gateway.v1.GetGatewayStatusRequest
+	11, // 65: jennahapi.gateway.v1.GatewayService.ListGatewayPolicies:input_type -> jennahapi.gateway.v1.ListGatewayPoliciesRequest
+	13, // 66: jennahapi.gateway.v1.GatewayService.UpsertGatewayPolicy:input_type -> jennahapi.gateway.v1.UpsertGatewayPolicyRequest
+	15, // 67: jennahapi.gateway.v1.GatewayService.DeleteGatewayPolicy:input_type -> jennahapi.gateway.v1.DeleteGatewayPolicyRequest
+	19, // 68: jennahapi.gateway.v1.GatewayService.ListGatewayBudgets:input_type -> jennahapi.gateway.v1.ListGatewayBudgetsRequest
+	21, // 69: jennahapi.gateway.v1.GatewayService.UpsertGatewayBudget:input_type -> jennahapi.gateway.v1.UpsertGatewayBudgetRequest
+	23, // 70: jennahapi.gateway.v1.GatewayService.DeleteGatewayBudget:input_type -> jennahapi.gateway.v1.DeleteGatewayBudgetRequest
+	26, // 71: jennahapi.gateway.v1.GatewayService.ListGatewayEvents:input_type -> jennahapi.gateway.v1.ListGatewayEventsRequest
+	30, // 72: jennahapi.gateway.v1.GatewayService.GetGatewayUsage:input_type -> jennahapi.gateway.v1.GetGatewayUsageRequest
+	33, // 73: jennahapi.gateway.v1.GatewayService.GetGatewayUsageSeries:input_type -> jennahapi.gateway.v1.GetGatewayUsageSeriesRequest
+	36, // 74: jennahapi.gateway.v1.GatewayService.CreateGatewayToken:input_type -> jennahapi.gateway.v1.CreateGatewayTokenRequest
+	38, // 75: jennahapi.gateway.v1.GatewayService.ListGatewayTokens:input_type -> jennahapi.gateway.v1.ListGatewayTokensRequest
+	40, // 76: jennahapi.gateway.v1.GatewayService.RevokeGatewayToken:input_type -> jennahapi.gateway.v1.RevokeGatewayTokenRequest
+	46, // 77: jennahapi.gateway.v1.GatewayService.ListGatewayPrices:input_type -> jennahapi.gateway.v1.ListGatewayPricesRequest
+	48, // 78: jennahapi.gateway.v1.GatewayService.SetGatewayPrice:input_type -> jennahapi.gateway.v1.SetGatewayPriceRequest
+	50, // 79: jennahapi.gateway.v1.GatewayService.DeleteGatewayPrice:input_type -> jennahapi.gateway.v1.DeleteGatewayPriceRequest
+	52, // 80: jennahapi.gateway.v1.GatewayService.ResolveGatewayPrice:input_type -> jennahapi.gateway.v1.ResolveGatewayPriceRequest
+	9,  // 81: jennahapi.gateway.v1.GatewayService.GetGatewayStatus:output_type -> jennahapi.gateway.v1.GetGatewayStatusResponse
+	12, // 82: jennahapi.gateway.v1.GatewayService.ListGatewayPolicies:output_type -> jennahapi.gateway.v1.ListGatewayPoliciesResponse
+	14, // 83: jennahapi.gateway.v1.GatewayService.UpsertGatewayPolicy:output_type -> jennahapi.gateway.v1.UpsertGatewayPolicyResponse
+	16, // 84: jennahapi.gateway.v1.GatewayService.DeleteGatewayPolicy:output_type -> jennahapi.gateway.v1.DeleteGatewayPolicyResponse
+	20, // 85: jennahapi.gateway.v1.GatewayService.ListGatewayBudgets:output_type -> jennahapi.gateway.v1.ListGatewayBudgetsResponse
+	22, // 86: jennahapi.gateway.v1.GatewayService.UpsertGatewayBudget:output_type -> jennahapi.gateway.v1.UpsertGatewayBudgetResponse
+	24, // 87: jennahapi.gateway.v1.GatewayService.DeleteGatewayBudget:output_type -> jennahapi.gateway.v1.DeleteGatewayBudgetResponse
+	27, // 88: jennahapi.gateway.v1.GatewayService.ListGatewayEvents:output_type -> jennahapi.gateway.v1.ListGatewayEventsResponse
+	31, // 89: jennahapi.gateway.v1.GatewayService.GetGatewayUsage:output_type -> jennahapi.gateway.v1.GetGatewayUsageResponse
+	34, // 90: jennahapi.gateway.v1.GatewayService.GetGatewayUsageSeries:output_type -> jennahapi.gateway.v1.GetGatewayUsageSeriesResponse
+	37, // 91: jennahapi.gateway.v1.GatewayService.CreateGatewayToken:output_type -> jennahapi.gateway.v1.CreateGatewayTokenResponse
+	39, // 92: jennahapi.gateway.v1.GatewayService.ListGatewayTokens:output_type -> jennahapi.gateway.v1.ListGatewayTokensResponse
+	41, // 93: jennahapi.gateway.v1.GatewayService.RevokeGatewayToken:output_type -> jennahapi.gateway.v1.RevokeGatewayTokenResponse
+	47, // 94: jennahapi.gateway.v1.GatewayService.ListGatewayPrices:output_type -> jennahapi.gateway.v1.ListGatewayPricesResponse
+	49, // 95: jennahapi.gateway.v1.GatewayService.SetGatewayPrice:output_type -> jennahapi.gateway.v1.SetGatewayPriceResponse
+	51, // 96: jennahapi.gateway.v1.GatewayService.DeleteGatewayPrice:output_type -> jennahapi.gateway.v1.DeleteGatewayPriceResponse
+	53, // 97: jennahapi.gateway.v1.GatewayService.ResolveGatewayPrice:output_type -> jennahapi.gateway.v1.ResolveGatewayPriceResponse
+	81, // [81:98] is the sub-list for method output_type
+	64, // [64:81] is the sub-list for method input_type
+	64, // [64:64] is the sub-list for extension type_name
+	64, // [64:64] is the sub-list for extension extendee
+	0,  // [0:64] is the sub-list for field type_name
 }
 
 func init() { file_jennah_gateway_v1_gateway_proto_init() }
@@ -4125,14 +4495,14 @@ func file_jennah_gateway_v1_gateway_proto_init() {
 	if File_jennah_gateway_v1_gateway_proto != nil {
 		return
 	}
-	file_jennah_gateway_v1_gateway_proto_msgTypes[31].OneofWrappers = []any{}
+	file_jennah_gateway_v1_gateway_proto_msgTypes[34].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_jennah_gateway_v1_gateway_proto_rawDesc), len(file_jennah_gateway_v1_gateway_proto_rawDesc)),
-			NumEnums:      7,
-			NumMessages:   43,
+			NumEnums:      8,
+			NumMessages:   46,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

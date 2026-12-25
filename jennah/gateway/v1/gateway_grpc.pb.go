@@ -19,22 +19,23 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	GatewayService_GetGatewayStatus_FullMethodName    = "/jennahapi.gateway.v1.GatewayService/GetGatewayStatus"
-	GatewayService_ListGatewayPolicies_FullMethodName = "/jennahapi.gateway.v1.GatewayService/ListGatewayPolicies"
-	GatewayService_UpsertGatewayPolicy_FullMethodName = "/jennahapi.gateway.v1.GatewayService/UpsertGatewayPolicy"
-	GatewayService_DeleteGatewayPolicy_FullMethodName = "/jennahapi.gateway.v1.GatewayService/DeleteGatewayPolicy"
-	GatewayService_ListGatewayBudgets_FullMethodName  = "/jennahapi.gateway.v1.GatewayService/ListGatewayBudgets"
-	GatewayService_UpsertGatewayBudget_FullMethodName = "/jennahapi.gateway.v1.GatewayService/UpsertGatewayBudget"
-	GatewayService_DeleteGatewayBudget_FullMethodName = "/jennahapi.gateway.v1.GatewayService/DeleteGatewayBudget"
-	GatewayService_ListGatewayEvents_FullMethodName   = "/jennahapi.gateway.v1.GatewayService/ListGatewayEvents"
-	GatewayService_GetGatewayUsage_FullMethodName     = "/jennahapi.gateway.v1.GatewayService/GetGatewayUsage"
-	GatewayService_CreateGatewayToken_FullMethodName  = "/jennahapi.gateway.v1.GatewayService/CreateGatewayToken"
-	GatewayService_ListGatewayTokens_FullMethodName   = "/jennahapi.gateway.v1.GatewayService/ListGatewayTokens"
-	GatewayService_RevokeGatewayToken_FullMethodName  = "/jennahapi.gateway.v1.GatewayService/RevokeGatewayToken"
-	GatewayService_ListGatewayPrices_FullMethodName   = "/jennahapi.gateway.v1.GatewayService/ListGatewayPrices"
-	GatewayService_SetGatewayPrice_FullMethodName     = "/jennahapi.gateway.v1.GatewayService/SetGatewayPrice"
-	GatewayService_DeleteGatewayPrice_FullMethodName  = "/jennahapi.gateway.v1.GatewayService/DeleteGatewayPrice"
-	GatewayService_ResolveGatewayPrice_FullMethodName = "/jennahapi.gateway.v1.GatewayService/ResolveGatewayPrice"
+	GatewayService_GetGatewayStatus_FullMethodName      = "/jennahapi.gateway.v1.GatewayService/GetGatewayStatus"
+	GatewayService_ListGatewayPolicies_FullMethodName   = "/jennahapi.gateway.v1.GatewayService/ListGatewayPolicies"
+	GatewayService_UpsertGatewayPolicy_FullMethodName   = "/jennahapi.gateway.v1.GatewayService/UpsertGatewayPolicy"
+	GatewayService_DeleteGatewayPolicy_FullMethodName   = "/jennahapi.gateway.v1.GatewayService/DeleteGatewayPolicy"
+	GatewayService_ListGatewayBudgets_FullMethodName    = "/jennahapi.gateway.v1.GatewayService/ListGatewayBudgets"
+	GatewayService_UpsertGatewayBudget_FullMethodName   = "/jennahapi.gateway.v1.GatewayService/UpsertGatewayBudget"
+	GatewayService_DeleteGatewayBudget_FullMethodName   = "/jennahapi.gateway.v1.GatewayService/DeleteGatewayBudget"
+	GatewayService_ListGatewayEvents_FullMethodName     = "/jennahapi.gateway.v1.GatewayService/ListGatewayEvents"
+	GatewayService_GetGatewayUsage_FullMethodName       = "/jennahapi.gateway.v1.GatewayService/GetGatewayUsage"
+	GatewayService_GetGatewayUsageSeries_FullMethodName = "/jennahapi.gateway.v1.GatewayService/GetGatewayUsageSeries"
+	GatewayService_CreateGatewayToken_FullMethodName    = "/jennahapi.gateway.v1.GatewayService/CreateGatewayToken"
+	GatewayService_ListGatewayTokens_FullMethodName     = "/jennahapi.gateway.v1.GatewayService/ListGatewayTokens"
+	GatewayService_RevokeGatewayToken_FullMethodName    = "/jennahapi.gateway.v1.GatewayService/RevokeGatewayToken"
+	GatewayService_ListGatewayPrices_FullMethodName     = "/jennahapi.gateway.v1.GatewayService/ListGatewayPrices"
+	GatewayService_SetGatewayPrice_FullMethodName       = "/jennahapi.gateway.v1.GatewayService/SetGatewayPrice"
+	GatewayService_DeleteGatewayPrice_FullMethodName    = "/jennahapi.gateway.v1.GatewayService/DeleteGatewayPrice"
+	GatewayService_ResolveGatewayPrice_FullMethodName   = "/jennahapi.gateway.v1.GatewayService/ResolveGatewayPrice"
 )
 
 // GatewayServiceClient is the client API for GatewayService service.
@@ -81,6 +82,10 @@ type GatewayServiceClient interface {
 	// across a time window, including breakdowns by model and API key.
 	// Authenticated, gated on `gateway.events:read`.
 	GetGatewayUsage(ctx context.Context, in *GetGatewayUsageRequest, opts ...grpc.CallOption) (*GetGatewayUsageResponse, error)
+	// Returns contiguous UTC daily or monthly gateway usage buckets from the
+	// persistent daily usage rollup table, with optional time bounds, model,
+	// and API key filters. Authenticated, gated on `gateway.events:read`.
+	GetGatewayUsageSeries(ctx context.Context, in *GetGatewayUsageSeriesRequest, opts ...grpc.CallOption) (*GetGatewayUsageSeriesResponse, error)
 	// Creates an enterprise-scoped remote gateway token (`jennah_gw_`) used by
 	// customer-hosted agentgateway instances to authenticate ext_authz and
 	// OTLP/gRPC calls. Returns the raw token once. Authenticated, gated on
@@ -212,6 +217,16 @@ func (c *gatewayServiceClient) GetGatewayUsage(ctx context.Context, in *GetGatew
 	return out, nil
 }
 
+func (c *gatewayServiceClient) GetGatewayUsageSeries(ctx context.Context, in *GetGatewayUsageSeriesRequest, opts ...grpc.CallOption) (*GetGatewayUsageSeriesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetGatewayUsageSeriesResponse)
+	err := c.cc.Invoke(ctx, GatewayService_GetGatewayUsageSeries_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *gatewayServiceClient) CreateGatewayToken(ctx context.Context, in *CreateGatewayTokenRequest, opts ...grpc.CallOption) (*CreateGatewayTokenResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CreateGatewayTokenResponse)
@@ -326,6 +341,10 @@ type GatewayServiceServer interface {
 	// across a time window, including breakdowns by model and API key.
 	// Authenticated, gated on `gateway.events:read`.
 	GetGatewayUsage(context.Context, *GetGatewayUsageRequest) (*GetGatewayUsageResponse, error)
+	// Returns contiguous UTC daily or monthly gateway usage buckets from the
+	// persistent daily usage rollup table, with optional time bounds, model,
+	// and API key filters. Authenticated, gated on `gateway.events:read`.
+	GetGatewayUsageSeries(context.Context, *GetGatewayUsageSeriesRequest) (*GetGatewayUsageSeriesResponse, error)
 	// Creates an enterprise-scoped remote gateway token (`jennah_gw_`) used by
 	// customer-hosted agentgateway instances to authenticate ext_authz and
 	// OTLP/gRPC calls. Returns the raw token once. Authenticated, gated on
@@ -393,6 +412,9 @@ func (UnimplementedGatewayServiceServer) ListGatewayEvents(context.Context, *Lis
 }
 func (UnimplementedGatewayServiceServer) GetGatewayUsage(context.Context, *GetGatewayUsageRequest) (*GetGatewayUsageResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetGatewayUsage not implemented")
+}
+func (UnimplementedGatewayServiceServer) GetGatewayUsageSeries(context.Context, *GetGatewayUsageSeriesRequest) (*GetGatewayUsageSeriesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetGatewayUsageSeries not implemented")
 }
 func (UnimplementedGatewayServiceServer) CreateGatewayToken(context.Context, *CreateGatewayTokenRequest) (*CreateGatewayTokenResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateGatewayToken not implemented")
@@ -598,6 +620,24 @@ func _GatewayService_GetGatewayUsage_Handler(srv interface{}, ctx context.Contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _GatewayService_GetGatewayUsageSeries_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetGatewayUsageSeriesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GatewayServiceServer).GetGatewayUsageSeries(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: GatewayService_GetGatewayUsageSeries_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GatewayServiceServer).GetGatewayUsageSeries(ctx, req.(*GetGatewayUsageSeriesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _GatewayService_CreateGatewayToken_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(CreateGatewayTokenRequest)
 	if err := dec(in); err != nil {
@@ -766,6 +806,10 @@ var GatewayService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetGatewayUsage",
 			Handler:    _GatewayService_GetGatewayUsage_Handler,
+		},
+		{
+			MethodName: "GetGatewayUsageSeries",
+			Handler:    _GatewayService_GetGatewayUsageSeries_Handler,
 		},
 		{
 			MethodName: "CreateGatewayToken",
