@@ -1,6 +1,6 @@
 ## jennah-sdk-go
 
-Go client library for [Jennah](https://getjennah.alphaus.cloud/), the governance control plane (LLM and MCP policies, gateway-enforced human approvals, fail-closed USD and token budgets, model pricing, and remote gateways) and shared memory and context platform (unified agent memory, datasets, and human approvals) for AI agents.
+Go client library for [Jennah](https://getjennah.alphaus.cloud/), the governance control plane (LLM and MCP policies, gateway-enforced human approvals, fail-closed USD and token budgets, model pricing, and remote gateways), shared memory, and context platform (unified agent memory, datasets, and human approvals) for AI agents.
 
 See the [documentation](https://getjennah.alphaus.cloud/docs/) for platform guides and architecture details. The `jennah/` package tree is generated from [jennah-api](https://github.com/alphauslabs/jennah-api/). For production use, pin to tagged releases.
 
@@ -125,7 +125,7 @@ All platform services can be accessed from a single `Client` instance:
 | `Client.Approvals` | Human approvals and approver allowlists |
 | `Client.Billing` | Subscriptions, entitlements, formation token usage, overage caps, and marketplace bindings |
 | `Client.Gateway` | Agent gateway status, LLM and MCP policies, fail-closed token and USD budgets, model prices, remote gateway tokens, audit events, and usage |
-| `Client.Platform` | Tenant resource locations (`Locations`) and active storage driver and platform capabilities (`Capabilities`) |
+| `Client.Platform` | Tenant resource locations (`Locations`), active storage driver, and platform capabilities (`Capabilities`) |
 
 Services and RPCs without top-level wrappers (such as `ScopeService`, `OAuthService`, `GetGatewayUsageSeries`, and memory formation RPCs) are reachable through `Client.Conn()` with the same authentication and retry interceptors.
 
@@ -227,4 +227,4 @@ oauthStub := authv1.NewOAuthServiceClient(jc.Conn())
 gwStub := gatewayv1.NewGatewayServiceClient(jc.Conn())
 ```
 
-Stubs created with `Client.Conn()` automatically inherit the client's authentication and retry interceptors and credentials.
+Stubs created with `Client.Conn()` automatically inherit the client's credentials, authentication interceptor, and retry interceptor.
