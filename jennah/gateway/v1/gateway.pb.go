@@ -1255,11 +1255,12 @@ type GatewayBudgetUsage struct {
 	CachedTokens int64                  `protobuf:"varint,4,opt,name=cached_tokens,json=cachedTokens,proto3" json:"cached_tokens,omitempty"`
 	TotalTokens  int64                  `protobuf:"varint,5,opt,name=total_tokens,json=totalTokens,proto3" json:"total_tokens,omitempty"`
 	// Spend in micro-USD (1 USD = 1,000,000 micros).
-	UsdMicros     int64                  `protobuf:"varint,6,opt,name=usd_micros,json=usdMicros,proto3" json:"usd_micros,omitempty"`
-	RequestCount  int64                  `protobuf:"varint,7,opt,name=request_count,json=requestCount,proto3" json:"request_count,omitempty"`
-	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	UsdMicros        int64                  `protobuf:"varint,6,opt,name=usd_micros,json=usdMicros,proto3" json:"usd_micros,omitempty"`
+	RequestCount     int64                  `protobuf:"varint,7,opt,name=request_count,json=requestCount,proto3" json:"request_count,omitempty"`
+	UpdatedAt        *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	CacheWriteTokens int64                  `protobuf:"varint,9,opt,name=cache_write_tokens,json=cacheWriteTokens,proto3" json:"cache_write_tokens,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *GatewayBudgetUsage) Reset() {
@@ -1346,6 +1347,13 @@ func (x *GatewayBudgetUsage) GetUpdatedAt() *timestamppb.Timestamp {
 		return x.UpdatedAt
 	}
 	return nil
+}
+
+func (x *GatewayBudgetUsage) GetCacheWriteTokens() int64 {
+	if x != nil {
+		return x.CacheWriteTokens
+	}
+	return 0
 }
 
 // One token and/or USD spend cap enforced fail-closed by ext_authz.
@@ -1807,9 +1815,10 @@ type GatewayEvent struct {
 	CaptureDataset string                 `protobuf:"bytes,24,opt,name=capture_dataset,json=captureDataset,proto3" json:"capture_dataset,omitempty"`
 	// Token ID of the remote gateway token that sent this event, or empty for
 	// operator shared-secret or unauthenticated local calls.
-	GatewayTokenId string `protobuf:"bytes,25,opt,name=gateway_token_id,json=gatewayTokenId,proto3" json:"gateway_token_id,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	GatewayTokenId   string `protobuf:"bytes,25,opt,name=gateway_token_id,json=gatewayTokenId,proto3" json:"gateway_token_id,omitempty"`
+	CacheWriteTokens int64  `protobuf:"varint,26,opt,name=cache_write_tokens,json=cacheWriteTokens,proto3" json:"cache_write_tokens,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *GatewayEvent) Reset() {
@@ -2017,6 +2026,13 @@ func (x *GatewayEvent) GetGatewayTokenId() string {
 	return ""
 }
 
+func (x *GatewayEvent) GetCacheWriteTokens() int64 {
+	if x != nil {
+		return x.CacheWriteTokens
+	}
+	return 0
+}
+
 // Request message for GatewayService.ListGatewayEvents.
 type ListGatewayEventsRequest struct {
 	state     protoimpl.MessageState `protogen:"open.v1"`
@@ -2182,16 +2198,17 @@ func (x *ListGatewayEventsResponse) GetNextPageToken() string {
 
 // Aggregated usage for one model over the requested window.
 type GatewayModelUsage struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Model         string                 `protobuf:"bytes,1,opt,name=model,proto3" json:"model,omitempty"`
-	RequestCount  int64                  `protobuf:"varint,2,opt,name=request_count,json=requestCount,proto3" json:"request_count,omitempty"`
-	InputTokens   int64                  `protobuf:"varint,3,opt,name=input_tokens,json=inputTokens,proto3" json:"input_tokens,omitempty"`
-	OutputTokens  int64                  `protobuf:"varint,4,opt,name=output_tokens,json=outputTokens,proto3" json:"output_tokens,omitempty"`
-	CachedTokens  int64                  `protobuf:"varint,5,opt,name=cached_tokens,json=cachedTokens,proto3" json:"cached_tokens,omitempty"`
-	UsdMicros     int64                  `protobuf:"varint,6,opt,name=usd_micros,json=usdMicros,proto3" json:"usd_micros,omitempty"`
-	HasUnpriced   bool                   `protobuf:"varint,7,opt,name=has_unpriced,json=hasUnpriced,proto3" json:"has_unpriced,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Model            string                 `protobuf:"bytes,1,opt,name=model,proto3" json:"model,omitempty"`
+	RequestCount     int64                  `protobuf:"varint,2,opt,name=request_count,json=requestCount,proto3" json:"request_count,omitempty"`
+	InputTokens      int64                  `protobuf:"varint,3,opt,name=input_tokens,json=inputTokens,proto3" json:"input_tokens,omitempty"`
+	OutputTokens     int64                  `protobuf:"varint,4,opt,name=output_tokens,json=outputTokens,proto3" json:"output_tokens,omitempty"`
+	CachedTokens     int64                  `protobuf:"varint,5,opt,name=cached_tokens,json=cachedTokens,proto3" json:"cached_tokens,omitempty"`
+	UsdMicros        int64                  `protobuf:"varint,6,opt,name=usd_micros,json=usdMicros,proto3" json:"usd_micros,omitempty"`
+	HasUnpriced      bool                   `protobuf:"varint,7,opt,name=has_unpriced,json=hasUnpriced,proto3" json:"has_unpriced,omitempty"`
+	CacheWriteTokens int64                  `protobuf:"varint,8,opt,name=cache_write_tokens,json=cacheWriteTokens,proto3" json:"cache_write_tokens,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *GatewayModelUsage) Reset() {
@@ -2273,19 +2290,27 @@ func (x *GatewayModelUsage) GetHasUnpriced() bool {
 	return false
 }
 
+func (x *GatewayModelUsage) GetCacheWriteTokens() int64 {
+	if x != nil {
+		return x.CacheWriteTokens
+	}
+	return 0
+}
+
 // Aggregated usage for one API key over the requested window.
 type GatewayKeyUsage struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	KeyId         string                 `protobuf:"bytes,1,opt,name=key_id,json=keyId,proto3" json:"key_id,omitempty"`
-	RequestCount  int64                  `protobuf:"varint,2,opt,name=request_count,json=requestCount,proto3" json:"request_count,omitempty"`
-	TotalTokens   int64                  `protobuf:"varint,3,opt,name=total_tokens,json=totalTokens,proto3" json:"total_tokens,omitempty"`
-	UsdMicros     int64                  `protobuf:"varint,4,opt,name=usd_micros,json=usdMicros,proto3" json:"usd_micros,omitempty"`
-	InputTokens   int64                  `protobuf:"varint,5,opt,name=input_tokens,json=inputTokens,proto3" json:"input_tokens,omitempty"`
-	OutputTokens  int64                  `protobuf:"varint,6,opt,name=output_tokens,json=outputTokens,proto3" json:"output_tokens,omitempty"`
-	CachedTokens  int64                  `protobuf:"varint,7,opt,name=cached_tokens,json=cachedTokens,proto3" json:"cached_tokens,omitempty"`
-	HasUnpriced   bool                   `protobuf:"varint,8,opt,name=has_unpriced,json=hasUnpriced,proto3" json:"has_unpriced,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	KeyId            string                 `protobuf:"bytes,1,opt,name=key_id,json=keyId,proto3" json:"key_id,omitempty"`
+	RequestCount     int64                  `protobuf:"varint,2,opt,name=request_count,json=requestCount,proto3" json:"request_count,omitempty"`
+	TotalTokens      int64                  `protobuf:"varint,3,opt,name=total_tokens,json=totalTokens,proto3" json:"total_tokens,omitempty"`
+	UsdMicros        int64                  `protobuf:"varint,4,opt,name=usd_micros,json=usdMicros,proto3" json:"usd_micros,omitempty"`
+	InputTokens      int64                  `protobuf:"varint,5,opt,name=input_tokens,json=inputTokens,proto3" json:"input_tokens,omitempty"`
+	OutputTokens     int64                  `protobuf:"varint,6,opt,name=output_tokens,json=outputTokens,proto3" json:"output_tokens,omitempty"`
+	CachedTokens     int64                  `protobuf:"varint,7,opt,name=cached_tokens,json=cachedTokens,proto3" json:"cached_tokens,omitempty"`
+	HasUnpriced      bool                   `protobuf:"varint,8,opt,name=has_unpriced,json=hasUnpriced,proto3" json:"has_unpriced,omitempty"`
+	CacheWriteTokens int64                  `protobuf:"varint,9,opt,name=cache_write_tokens,json=cacheWriteTokens,proto3" json:"cache_write_tokens,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *GatewayKeyUsage) Reset() {
@@ -2374,6 +2399,13 @@ func (x *GatewayKeyUsage) GetHasUnpriced() bool {
 	return false
 }
 
+func (x *GatewayKeyUsage) GetCacheWriteTokens() int64 {
+	if x != nil {
+		return x.CacheWriteTokens
+	}
+	return 0
+}
+
 // Aggregated usage for one remote gateway token (or empty for local /
 // shared-secret calls) over a bounded time window.
 type GatewayTokenUsage struct {
@@ -2395,9 +2427,10 @@ type GatewayTokenUsage struct {
 	// Distinct non-empty MCP tool names observed through this gateway in the window.
 	McpTools []string `protobuf:"bytes,13,rep,name=mcp_tools,json=mcpTools,proto3" json:"mcp_tools,omitempty"`
 	// Distinct non-empty caller API key IDs observed through this gateway in the window.
-	KeyIds        []string `protobuf:"bytes,14,rep,name=key_ids,json=keyIds,proto3" json:"key_ids,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	KeyIds           []string `protobuf:"bytes,14,rep,name=key_ids,json=keyIds,proto3" json:"key_ids,omitempty"`
+	CacheWriteTokens int64    `protobuf:"varint,15,opt,name=cache_write_tokens,json=cacheWriteTokens,proto3" json:"cache_write_tokens,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *GatewayTokenUsage) Reset() {
@@ -2528,6 +2561,13 @@ func (x *GatewayTokenUsage) GetKeyIds() []string {
 	return nil
 }
 
+func (x *GatewayTokenUsage) GetCacheWriteTokens() int64 {
+	if x != nil {
+		return x.CacheWriteTokens
+	}
+	return 0
+}
+
 // Request message for GatewayService.GetGatewayUsage.
 type GetGatewayUsageRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -2612,6 +2652,7 @@ type GetGatewayUsageResponse struct {
 	ByModel          []*GatewayModelUsage   `protobuf:"bytes,13,rep,name=by_model,json=byModel,proto3" json:"by_model,omitempty"`
 	ByKey            []*GatewayKeyUsage     `protobuf:"bytes,14,rep,name=by_key,json=byKey,proto3" json:"by_key,omitempty"`
 	ByGateway        []*GatewayTokenUsage   `protobuf:"bytes,15,rep,name=by_gateway,json=byGateway,proto3" json:"by_gateway,omitempty"`
+	CacheWriteTokens int64                  `protobuf:"varint,16,opt,name=cache_write_tokens,json=cacheWriteTokens,proto3" json:"cache_write_tokens,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -2751,6 +2792,13 @@ func (x *GetGatewayUsageResponse) GetByGateway() []*GatewayTokenUsage {
 	return nil
 }
 
+func (x *GetGatewayUsageResponse) GetCacheWriteTokens() int64 {
+	if x != nil {
+		return x.CacheWriteTokens
+	}
+	return 0
+}
+
 // Aggregated gateway usage counters for one UTC day or UTC month bucket.
 type GatewayUsageBucket struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
@@ -2765,6 +2813,7 @@ type GatewayUsageBucket struct {
 	CachedTokens     int64                  `protobuf:"varint,9,opt,name=cached_tokens,json=cachedTokens,proto3" json:"cached_tokens,omitempty"`
 	TotalTokens      int64                  `protobuf:"varint,10,opt,name=total_tokens,json=totalTokens,proto3" json:"total_tokens,omitempty"`
 	UsdMicros        int64                  `protobuf:"varint,11,opt,name=usd_micros,json=usdMicros,proto3" json:"usd_micros,omitempty"`
+	CacheWriteTokens int64                  `protobuf:"varint,12,opt,name=cache_write_tokens,json=cacheWriteTokens,proto3" json:"cache_write_tokens,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -2872,6 +2921,13 @@ func (x *GatewayUsageBucket) GetTotalTokens() int64 {
 func (x *GatewayUsageBucket) GetUsdMicros() int64 {
 	if x != nil {
 		return x.UsdMicros
+	}
+	return 0
+}
+
+func (x *GatewayUsageBucket) GetCacheWriteTokens() int64 {
+	if x != nil {
+		return x.CacheWriteTokens
 	}
 	return 0
 }
@@ -3411,8 +3467,12 @@ type GatewayPriceRates struct {
 	// Rate for input tokens read from a prompt cache. Omitted or zero charges
 	// them at the input rate.
 	CachedInputMicrosPerMillion int64 `protobuf:"varint,3,opt,name=cached_input_micros_per_million,json=cachedInputMicrosPerMillion,proto3" json:"cached_input_micros_per_million,omitempty"`
-	unknownFields               protoimpl.UnknownFields
-	sizeCache                   protoimpl.SizeCache
+	// Rate for input tokens written to a prompt cache (standard 5-minute TTL
+	// when spans do not report TTL-specific counts). Omitted or zero charges
+	// them at the input rate.
+	CacheWriteInputMicrosPerMillion int64 `protobuf:"varint,4,opt,name=cache_write_input_micros_per_million,json=cacheWriteInputMicrosPerMillion,proto3" json:"cache_write_input_micros_per_million,omitempty"`
+	unknownFields                   protoimpl.UnknownFields
+	sizeCache                       protoimpl.SizeCache
 }
 
 func (x *GatewayPriceRates) Reset() {
@@ -3462,6 +3522,13 @@ func (x *GatewayPriceRates) GetOutputMicrosPerMillion() int64 {
 func (x *GatewayPriceRates) GetCachedInputMicrosPerMillion() int64 {
 	if x != nil {
 		return x.CachedInputMicrosPerMillion
+	}
+	return 0
+}
+
+func (x *GatewayPriceRates) GetCacheWriteInputMicrosPerMillion() int64 {
+	if x != nil {
+		return x.CacheWriteInputMicrosPerMillion
 	}
 	return 0
 }
@@ -4188,7 +4255,7 @@ const file_jennah_gateway_v1_gateway_proto_rawDesc = "" +
 	"\x1aDeleteGatewayPolicyRequest\x12\x1b\n" +
 	"\tpolicy_id\x18\x01 \x01(\tR\bpolicyId\"7\n" +
 	"\x1bDeleteGatewayPolicyResponse\x12\x18\n" +
-	"\adeleted\x18\x01 \x01(\bR\adeleted\"\xe2\x02\n" +
+	"\adeleted\x18\x01 \x01(\bR\adeleted\"\x90\x03\n" +
 	"\x12GatewayBudgetUsage\x12=\n" +
 	"\fwindow_start\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\vwindowStart\x12!\n" +
 	"\finput_tokens\x18\x02 \x01(\x03R\vinputTokens\x12#\n" +
@@ -4199,7 +4266,8 @@ const file_jennah_gateway_v1_gateway_proto_rawDesc = "" +
 	"usd_micros\x18\x06 \x01(\x03R\tusdMicros\x12#\n" +
 	"\rrequest_count\x18\a \x01(\x03R\frequestCount\x129\n" +
 	"\n" +
-	"updated_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"\xf7\x03\n" +
+	"updated_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12,\n" +
+	"\x12cache_write_tokens\x18\t \x01(\x03R\x10cacheWriteTokens\"\xf7\x03\n" +
 	"\rGatewayBudget\x12\x1b\n" +
 	"\tbudget_id\x18\x01 \x01(\tR\bbudgetId\x12G\n" +
 	"\n" +
@@ -4234,7 +4302,7 @@ const file_jennah_gateway_v1_gateway_proto_rawDesc = "" +
 	"\x1aDeleteGatewayBudgetRequest\x12\x1b\n" +
 	"\tbudget_id\x18\x01 \x01(\tR\bbudgetId\"7\n" +
 	"\x1bDeleteGatewayBudgetResponse\x12\x18\n" +
-	"\adeleted\x18\x01 \x01(\bR\adeleted\"\xe0\x06\n" +
+	"\adeleted\x18\x01 \x01(\bR\adeleted\"\x8e\a\n" +
 	"\fGatewayEvent\x12\x19\n" +
 	"\bevent_id\x18\x01 \x01(\tR\aeventId\x12;\n" +
 	"\voccurred_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
@@ -4266,7 +4334,8 @@ const file_jennah_gateway_v1_gateway_proto_rawDesc = "" +
 	"usd_micros\x18\x16 \x01(\x03R\tusdMicros\x12Q\n" +
 	"\x0epricing_status\x18\x17 \x01(\x0e2*.jennahapi.gateway.v1.GatewayPricingStatusR\rpricingStatus\x12'\n" +
 	"\x0fcapture_dataset\x18\x18 \x01(\tR\x0ecaptureDataset\x12(\n" +
-	"\x10gateway_token_id\x18\x19 \x01(\tR\x0egatewayTokenId\"\xec\x02\n" +
+	"\x10gateway_token_id\x18\x19 \x01(\tR\x0egatewayTokenId\x12,\n" +
+	"\x12cache_write_tokens\x18\x1a \x01(\x03R\x10cacheWriteTokens\"\xec\x02\n" +
 	"\x18ListGatewayEventsRequest\x12\x1b\n" +
 	"\tpage_size\x18\x01 \x01(\x05R\bpageSize\x12\x1d\n" +
 	"\n" +
@@ -4280,7 +4349,7 @@ const file_jennah_gateway_v1_gateway_proto_rawDesc = "" +
 	"\x10gateway_token_id\x18\t \x01(\tR\x0egatewayTokenId\"\x7f\n" +
 	"\x19ListGatewayEventsResponse\x12:\n" +
 	"\x06events\x18\x01 \x03(\v2\".jennahapi.gateway.v1.GatewayEventR\x06events\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\xfd\x01\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\xab\x02\n" +
 	"\x11GatewayModelUsage\x12\x14\n" +
 	"\x05model\x18\x01 \x01(\tR\x05model\x12#\n" +
 	"\rrequest_count\x18\x02 \x01(\x03R\frequestCount\x12!\n" +
@@ -4289,7 +4358,8 @@ const file_jennah_gateway_v1_gateway_proto_rawDesc = "" +
 	"\rcached_tokens\x18\x05 \x01(\x03R\fcachedTokens\x12\x1d\n" +
 	"\n" +
 	"usd_micros\x18\x06 \x01(\x03R\tusdMicros\x12!\n" +
-	"\fhas_unpriced\x18\a \x01(\bR\vhasUnpriced\"\x9f\x02\n" +
+	"\fhas_unpriced\x18\a \x01(\bR\vhasUnpriced\x12,\n" +
+	"\x12cache_write_tokens\x18\b \x01(\x03R\x10cacheWriteTokens\"\xcd\x02\n" +
 	"\x0fGatewayKeyUsage\x12\x15\n" +
 	"\x06key_id\x18\x01 \x01(\tR\x05keyId\x12#\n" +
 	"\rrequest_count\x18\x02 \x01(\x03R\frequestCount\x12!\n" +
@@ -4299,7 +4369,8 @@ const file_jennah_gateway_v1_gateway_proto_rawDesc = "" +
 	"\finput_tokens\x18\x05 \x01(\x03R\vinputTokens\x12#\n" +
 	"\routput_tokens\x18\x06 \x01(\x03R\foutputTokens\x12#\n" +
 	"\rcached_tokens\x18\a \x01(\x03R\fcachedTokens\x12!\n" +
-	"\fhas_unpriced\x18\b \x01(\bR\vhasUnpriced\"\xfd\x03\n" +
+	"\fhas_unpriced\x18\b \x01(\bR\vhasUnpriced\x12,\n" +
+	"\x12cache_write_tokens\x18\t \x01(\x03R\x10cacheWriteTokens\"\xab\x04\n" +
 	"\x11GatewayTokenUsage\x12(\n" +
 	"\x10gateway_token_id\x18\x01 \x01(\tR\x0egatewayTokenId\x12#\n" +
 	"\rrequest_count\x18\x02 \x01(\x03R\frequestCount\x12)\n" +
@@ -4316,11 +4387,12 @@ const file_jennah_gateway_v1_gateway_proto_rawDesc = "" +
 	"\fhas_unpriced\x18\v \x01(\bR\vhasUnpriced\x12\x16\n" +
 	"\x06models\x18\f \x03(\tR\x06models\x12\x1b\n" +
 	"\tmcp_tools\x18\r \x03(\tR\bmcpTools\x12\x17\n" +
-	"\akey_ids\x18\x0e \x03(\tR\x06keyIds\"\x97\x01\n" +
+	"\akey_ids\x18\x0e \x03(\tR\x06keyIds\x12,\n" +
+	"\x12cache_write_tokens\x18\x0f \x01(\x03R\x10cacheWriteTokens\"\x97\x01\n" +
 	"\x16GetGatewayUsageRequest\x120\n" +
 	"\x05since\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\x05since\x120\n" +
 	"\x05until\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\x05until\x12\x19\n" +
-	"\ball_time\x18\x03 \x01(\bR\aallTime\"\xc5\x05\n" +
+	"\ball_time\x18\x03 \x01(\bR\aallTime\"\xf3\x05\n" +
 	"\x17GetGatewayUsageResponse\x120\n" +
 	"\x05since\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\x05since\x120\n" +
 	"\x05until\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\x05until\x12%\n" +
@@ -4339,7 +4411,8 @@ const file_jennah_gateway_v1_gateway_proto_rawDesc = "" +
 	"\bby_model\x18\r \x03(\v2'.jennahapi.gateway.v1.GatewayModelUsageR\abyModel\x12<\n" +
 	"\x06by_key\x18\x0e \x03(\v2%.jennahapi.gateway.v1.GatewayKeyUsageR\x05byKey\x12F\n" +
 	"\n" +
-	"by_gateway\x18\x0f \x03(\v2'.jennahapi.gateway.v1.GatewayTokenUsageR\tbyGateway\"\xd1\x03\n" +
+	"by_gateway\x18\x0f \x03(\v2'.jennahapi.gateway.v1.GatewayTokenUsageR\tbyGateway\x12,\n" +
+	"\x12cache_write_tokens\x18\x10 \x01(\x03R\x10cacheWriteTokens\"\xff\x03\n" +
 	"\x12GatewayUsageBucket\x12=\n" +
 	"\fbucket_start\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\vbucketStart\x12%\n" +
 	"\x0etotal_requests\x18\x02 \x01(\x03R\rtotalRequests\x12)\n" +
@@ -4353,7 +4426,8 @@ const file_jennah_gateway_v1_gateway_proto_rawDesc = "" +
 	"\ftotal_tokens\x18\n" +
 	" \x01(\x03R\vtotalTokens\x12\x1d\n" +
 	"\n" +
-	"usd_micros\x18\v \x01(\x03R\tusdMicros\"\x80\x02\n" +
+	"usd_micros\x18\v \x01(\x03R\tusdMicros\x12,\n" +
+	"\x12cache_write_tokens\x18\f \x01(\x03R\x10cacheWriteTokens\"\x80\x02\n" +
 	"\x1cGetGatewayUsageSeriesRequest\x12O\n" +
 	"\vgranularity\x18\x01 \x01(\x0e2-.jennahapi.gateway.v1.GatewayUsageGranularityR\vgranularity\x120\n" +
 	"\x05since\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\x05since\x120\n" +
@@ -4389,11 +4463,12 @@ const file_jennah_gateway_v1_gateway_proto_rawDesc = "" +
 	"\x19RevokeGatewayTokenRequest\x12\x19\n" +
 	"\btoken_id\x18\x01 \x01(\tR\atokenId\"6\n" +
 	"\x1aRevokeGatewayTokenResponse\x12\x18\n" +
-	"\arevoked\x18\x01 \x01(\bR\arevoked\"\x92\x02\n" +
+	"\arevoked\x18\x01 \x01(\bR\arevoked\"\xe1\x02\n" +
 	"\x11GatewayPriceRates\x12<\n" +
 	"\x18input_micros_per_million\x18\x01 \x01(\x03H\x00R\x15inputMicrosPerMillion\x88\x01\x01\x12>\n" +
 	"\x19output_micros_per_million\x18\x02 \x01(\x03H\x01R\x16outputMicrosPerMillion\x88\x01\x01\x12D\n" +
-	"\x1fcached_input_micros_per_million\x18\x03 \x01(\x03R\x1bcachedInputMicrosPerMillionB\x1b\n" +
+	"\x1fcached_input_micros_per_million\x18\x03 \x01(\x03R\x1bcachedInputMicrosPerMillion\x12M\n" +
+	"$cache_write_input_micros_per_million\x18\x04 \x01(\x03R\x1fcacheWriteInputMicrosPerMillionB\x1b\n" +
 	"\x19_input_micros_per_millionB\x1c\n" +
 	"\x1a_output_micros_per_million\"\xe4\x01\n" +
 	"\x11GatewayPriceTerms\x12=\n" +
