@@ -3086,16 +3086,20 @@ func (x *GetGatewayUsageSeriesResponse) GetBuckets() []*GatewayUsageBucket {
 // Metadata for one enterprise-scoped remote gateway token (`jennah_gw_`).
 // Never carries the raw token secret after creation.
 type GatewayToken struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	TokenId       string                 `protobuf:"bytes,1,opt,name=token_id,json=tokenId,proto3" json:"token_id,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Last4         string                 `protobuf:"bytes,3,opt,name=last4,proto3" json:"last4,omitempty"`
-	CreatedBy     string                 `protobuf:"bytes,4,opt,name=created_by,json=createdBy,proto3" json:"created_by,omitempty"`
-	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
-	LastUsedAt    *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=last_used_at,json=lastUsedAt,proto3" json:"last_used_at,omitempty"`
-	RevokedAt     *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=revoked_at,json=revokedAt,proto3" json:"revoked_at,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	TokenId    string                 `protobuf:"bytes,1,opt,name=token_id,json=tokenId,proto3" json:"token_id,omitempty"`
+	Name       string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Last4      string                 `protobuf:"bytes,3,opt,name=last4,proto3" json:"last4,omitempty"`
+	CreatedBy  string                 `protobuf:"bytes,4,opt,name=created_by,json=createdBy,proto3" json:"created_by,omitempty"`
+	CreatedAt  *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	LastUsedAt *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=last_used_at,json=lastUsedAt,proto3" json:"last_used_at,omitempty"`
+	RevokedAt  *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=revoked_at,json=revokedAt,proto3" json:"revoked_at,omitempty"`
+	// Last agentgateway version observed on OTLP trace batches authenticated
+	// with this token (from the OpenTelemetry `service.version` resource
+	// attribute). Empty when no version has been observed yet.
+	LastSeenVersion string `protobuf:"bytes,8,opt,name=last_seen_version,json=lastSeenVersion,proto3" json:"last_seen_version,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *GatewayToken) Reset() {
@@ -3175,6 +3179,13 @@ func (x *GatewayToken) GetRevokedAt() *timestamppb.Timestamp {
 		return x.RevokedAt
 	}
 	return nil
+}
+
+func (x *GatewayToken) GetLastSeenVersion() string {
+	if x != nil {
+		return x.LastSeenVersion
+	}
+	return ""
 }
 
 // Request message for GatewayService.CreateGatewayToken.
@@ -4438,7 +4449,7 @@ const file_jennah_gateway_v1_gateway_proto_rawDesc = "" +
 	"\vgranularity\x18\x01 \x01(\x0e2-.jennahapi.gateway.v1.GatewayUsageGranularityR\vgranularity\x120\n" +
 	"\x05since\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\x05since\x120\n" +
 	"\x05until\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\x05until\x12B\n" +
-	"\abuckets\x18\x04 \x03(\v2(.jennahapi.gateway.v1.GatewayUsageBucketR\abuckets\"\xa6\x02\n" +
+	"\abuckets\x18\x04 \x03(\v2(.jennahapi.gateway.v1.GatewayUsageBucketR\abuckets\"\xd2\x02\n" +
 	"\fGatewayToken\x12\x19\n" +
 	"\btoken_id\x18\x01 \x01(\tR\atokenId\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x14\n" +
@@ -4450,7 +4461,8 @@ const file_jennah_gateway_v1_gateway_proto_rawDesc = "" +
 	"\flast_used_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"lastUsedAt\x129\n" +
 	"\n" +
-	"revoked_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\trevokedAt\"/\n" +
+	"revoked_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\trevokedAt\x12*\n" +
+	"\x11last_seen_version\x18\b \x01(\tR\x0flastSeenVersion\"/\n" +
 	"\x19CreateGatewayTokenRequest\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\"s\n" +
 	"\x1aCreateGatewayTokenResponse\x128\n" +
