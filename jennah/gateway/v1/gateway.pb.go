@@ -2084,7 +2084,10 @@ type ListGatewayEventsRequest struct {
 	// Optional filter limiting results to events sent by one remote gateway token.
 	GatewayTokenId string `protobuf:"bytes,9,opt,name=gateway_token_id,json=gatewayTokenId,proto3" json:"gateway_token_id,omitempty"`
 	// When true, bypasses per-node read caches and performs a strong database read.
-	BypassCache   bool `protobuf:"varint,10,opt,name=bypass_cache,json=bypassCache,proto3" json:"bypass_cache,omitempty"`
+	BypassCache bool `protobuf:"varint,10,opt,name=bypass_cache,json=bypassCache,proto3" json:"bypass_cache,omitempty"`
+	// Optional filter limiting results to events recorded for one caller actor_id
+	// (for example, passive OTLP user email or JWT subject).
+	ActorId       string `protobuf:"bytes,11,opt,name=actor_id,json=actorId,proto3" json:"actor_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2187,6 +2190,13 @@ func (x *ListGatewayEventsRequest) GetBypassCache() bool {
 		return x.BypassCache
 	}
 	return false
+}
+
+func (x *ListGatewayEventsRequest) GetActorId() string {
+	if x != nil {
+		return x.ActorId
+	}
+	return ""
 }
 
 // Response message for GatewayService.ListGatewayEvents.
@@ -4469,7 +4479,7 @@ const file_jennah_gateway_v1_gateway_proto_rawDesc = "" +
 	"\x0epricing_status\x18\x17 \x01(\x0e2*.jennahapi.gateway.v1.GatewayPricingStatusR\rpricingStatus\x12'\n" +
 	"\x0fcapture_dataset\x18\x18 \x01(\tR\x0ecaptureDataset\x12(\n" +
 	"\x10gateway_token_id\x18\x19 \x01(\tR\x0egatewayTokenId\x12,\n" +
-	"\x12cache_write_tokens\x18\x1a \x01(\x03R\x10cacheWriteTokens\"\x8f\x03\n" +
+	"\x12cache_write_tokens\x18\x1a \x01(\x03R\x10cacheWriteTokens\"\xaa\x03\n" +
 	"\x18ListGatewayEventsRequest\x12\x1b\n" +
 	"\tpage_size\x18\x01 \x01(\x05R\bpageSize\x12\x1d\n" +
 	"\n" +
@@ -4482,7 +4492,8 @@ const file_jennah_gateway_v1_gateway_proto_rawDesc = "" +
 	"\x05until\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\x05until\x12(\n" +
 	"\x10gateway_token_id\x18\t \x01(\tR\x0egatewayTokenId\x12!\n" +
 	"\fbypass_cache\x18\n" +
-	" \x01(\bR\vbypassCache\"\xd7\x01\n" +
+	" \x01(\bR\vbypassCache\x12\x19\n" +
+	"\bactor_id\x18\v \x01(\tR\aactorId\"\xd7\x01\n" +
 	"\x19ListGatewayEventsResponse\x12:\n" +
 	"\x06events\x18\x01 \x03(\v2\".jennahapi.gateway.v1.GatewayEventR\x06events\x12&\n" +
 	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\x12\x1d\n" +
