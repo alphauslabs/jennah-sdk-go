@@ -517,9 +517,12 @@ type GetGatewayStatusResponse struct {
 	// True when cached status data (such as active token count) was served from an in-process read cache.
 	FromCache bool `protobuf:"varint,15,opt,name=from_cache,json=fromCache,proto3" json:"from_cache,omitempty"`
 	// Timestamp when the status snapshot was read from storage.
-	CachedAt      *timestamppb.Timestamp `protobuf:"bytes,16,opt,name=cached_at,json=cachedAt,proto3" json:"cached_at,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	CachedAt *timestamppb.Timestamp `protobuf:"bytes,16,opt,name=cached_at,json=cachedAt,proto3" json:"cached_at,omitempty"`
+	// Public OTLP/HTTP base URL (for example, "https://jennah.alphaus.cloud")
+	// that OTLP exporters send /v1/traces, /v1/logs, and /v1/metrics requests to.
+	OtlpHttpEndpoint string `protobuf:"bytes,17,opt,name=otlp_http_endpoint,json=otlpHttpEndpoint,proto3" json:"otlp_http_endpoint,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *GetGatewayStatusResponse) Reset() {
@@ -662,6 +665,13 @@ func (x *GetGatewayStatusResponse) GetCachedAt() *timestamppb.Timestamp {
 		return x.CachedAt
 	}
 	return nil
+}
+
+func (x *GetGatewayStatusResponse) GetOtlpHttpEndpoint() string {
+	if x != nil {
+		return x.OtlpHttpEndpoint
+	}
+	return ""
 }
 
 // One ordered governance rule evaluated by ext_authz. A rule matches a request
@@ -4305,7 +4315,7 @@ const file_jennah_gateway_v1_gateway_proto_rawDesc = "" +
 	"\n" +
 	"\x1fjennah/gateway/v1/gateway.proto\x12\x14jennahapi.gateway.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"<\n" +
 	"\x17GetGatewayStatusRequest\x12!\n" +
-	"\fbypass_cache\x18\x01 \x01(\bR\vbypassCache\"\xe8\x06\n" +
+	"\fbypass_cache\x18\x01 \x01(\bR\vbypassCache\"\x96\a\n" +
 	"\x18GetGatewayStatusResponse\x12\x18\n" +
 	"\aenabled\x18\x01 \x01(\bR\aenabled\x12!\n" +
 	"\fotlp_enabled\x18\x02 \x01(\bR\votlpEnabled\x12J\n" +
@@ -4324,7 +4334,8 @@ const file_jennah_gateway_v1_gateway_proto_rawDesc = "" +
 	"\x14audit_storage_paused\x18\x0e \x01(\bR\x12auditStoragePaused\x12\x1d\n" +
 	"\n" +
 	"from_cache\x18\x0f \x01(\bR\tfromCache\x127\n" +
-	"\tcached_at\x18\x10 \x01(\v2\x1a.google.protobuf.TimestampR\bcachedAt\"\x9e\x06\n" +
+	"\tcached_at\x18\x10 \x01(\v2\x1a.google.protobuf.TimestampR\bcachedAt\x12,\n" +
+	"\x12otlp_http_endpoint\x18\x11 \x01(\tR\x10otlpHttpEndpoint\"\x9e\x06\n" +
 	"\rGatewayPolicy\x12\x1b\n" +
 	"\tpolicy_id\x18\x01 \x01(\tR\bpolicyId\x12\x1a\n" +
 	"\bpriority\x18\x02 \x01(\x05R\bpriority\x12\x18\n" +
