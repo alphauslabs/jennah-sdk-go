@@ -19,34 +19,40 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	AuthService_WhoAmI_FullMethodName                 = "/jennahapi.auth.v1.AuthService/WhoAmI"
-	AuthService_StartLogin_FullMethodName             = "/jennahapi.auth.v1.AuthService/StartLogin"
-	AuthService_CompleteLogin_FullMethodName          = "/jennahapi.auth.v1.AuthService/CompleteLogin"
-	AuthService_ExchangeCode_FullMethodName           = "/jennahapi.auth.v1.AuthService/ExchangeCode"
-	AuthService_StartDeviceLogin_FullMethodName       = "/jennahapi.auth.v1.AuthService/StartDeviceLogin"
-	AuthService_PollDeviceLogin_FullMethodName        = "/jennahapi.auth.v1.AuthService/PollDeviceLogin"
-	AuthService_RefreshToken_FullMethodName           = "/jennahapi.auth.v1.AuthService/RefreshToken"
-	AuthService_Logout_FullMethodName                 = "/jennahapi.auth.v1.AuthService/Logout"
-	AuthService_RipplePasswordLogin_FullMethodName    = "/jennahapi.auth.v1.AuthService/RipplePasswordLogin"
-	AuthService_RequestRippleEmailCode_FullMethodName = "/jennahapi.auth.v1.AuthService/RequestRippleEmailCode"
-	AuthService_CreateApiKey_FullMethodName           = "/jennahapi.auth.v1.AuthService/CreateApiKey"
-	AuthService_ListApiKeys_FullMethodName            = "/jennahapi.auth.v1.AuthService/ListApiKeys"
-	AuthService_RevokeApiKey_FullMethodName           = "/jennahapi.auth.v1.AuthService/RevokeApiKey"
-	AuthService_InviteMember_FullMethodName           = "/jennahapi.auth.v1.AuthService/InviteMember"
-	AuthService_ListInvitations_FullMethodName        = "/jennahapi.auth.v1.AuthService/ListInvitations"
-	AuthService_RevokeInvitation_FullMethodName       = "/jennahapi.auth.v1.AuthService/RevokeInvitation"
-	AuthService_AcceptInvitation_FullMethodName       = "/jennahapi.auth.v1.AuthService/AcceptInvitation"
-	AuthService_ListMembers_FullMethodName            = "/jennahapi.auth.v1.AuthService/ListMembers"
-	AuthService_ChangeMemberRole_FullMethodName       = "/jennahapi.auth.v1.AuthService/ChangeMemberRole"
-	AuthService_RemoveMember_FullMethodName           = "/jennahapi.auth.v1.AuthService/RemoveMember"
-	AuthService_TransferRoot_FullMethodName           = "/jennahapi.auth.v1.AuthService/TransferRoot"
-	AuthService_UpdateEnterprise_FullMethodName       = "/jennahapi.auth.v1.AuthService/UpdateEnterprise"
-	AuthService_ListPermissions_FullMethodName        = "/jennahapi.auth.v1.AuthService/ListPermissions"
-	AuthService_CreateRole_FullMethodName             = "/jennahapi.auth.v1.AuthService/CreateRole"
-	AuthService_ListRoles_FullMethodName              = "/jennahapi.auth.v1.AuthService/ListRoles"
-	AuthService_GetRole_FullMethodName                = "/jennahapi.auth.v1.AuthService/GetRole"
-	AuthService_UpdateRole_FullMethodName             = "/jennahapi.auth.v1.AuthService/UpdateRole"
-	AuthService_DeleteRole_FullMethodName             = "/jennahapi.auth.v1.AuthService/DeleteRole"
+	AuthService_WhoAmI_FullMethodName                  = "/jennahapi.auth.v1.AuthService/WhoAmI"
+	AuthService_StartLogin_FullMethodName              = "/jennahapi.auth.v1.AuthService/StartLogin"
+	AuthService_CompleteLogin_FullMethodName           = "/jennahapi.auth.v1.AuthService/CompleteLogin"
+	AuthService_ExchangeCode_FullMethodName            = "/jennahapi.auth.v1.AuthService/ExchangeCode"
+	AuthService_StartDeviceLogin_FullMethodName        = "/jennahapi.auth.v1.AuthService/StartDeviceLogin"
+	AuthService_PollDeviceLogin_FullMethodName         = "/jennahapi.auth.v1.AuthService/PollDeviceLogin"
+	AuthService_RefreshToken_FullMethodName            = "/jennahapi.auth.v1.AuthService/RefreshToken"
+	AuthService_Logout_FullMethodName                  = "/jennahapi.auth.v1.AuthService/Logout"
+	AuthService_RipplePasswordLogin_FullMethodName     = "/jennahapi.auth.v1.AuthService/RipplePasswordLogin"
+	AuthService_RequestRippleEmailCode_FullMethodName  = "/jennahapi.auth.v1.AuthService/RequestRippleEmailCode"
+	AuthService_CreateApiKey_FullMethodName            = "/jennahapi.auth.v1.AuthService/CreateApiKey"
+	AuthService_ListApiKeys_FullMethodName             = "/jennahapi.auth.v1.AuthService/ListApiKeys"
+	AuthService_RevokeApiKey_FullMethodName            = "/jennahapi.auth.v1.AuthService/RevokeApiKey"
+	AuthService_InviteMember_FullMethodName            = "/jennahapi.auth.v1.AuthService/InviteMember"
+	AuthService_ListInvitations_FullMethodName         = "/jennahapi.auth.v1.AuthService/ListInvitations"
+	AuthService_RevokeInvitation_FullMethodName        = "/jennahapi.auth.v1.AuthService/RevokeInvitation"
+	AuthService_AcceptInvitation_FullMethodName        = "/jennahapi.auth.v1.AuthService/AcceptInvitation"
+	AuthService_ListMembers_FullMethodName             = "/jennahapi.auth.v1.AuthService/ListMembers"
+	AuthService_ChangeMemberRole_FullMethodName        = "/jennahapi.auth.v1.AuthService/ChangeMemberRole"
+	AuthService_RemoveMember_FullMethodName            = "/jennahapi.auth.v1.AuthService/RemoveMember"
+	AuthService_TransferRoot_FullMethodName            = "/jennahapi.auth.v1.AuthService/TransferRoot"
+	AuthService_UpdateEnterprise_FullMethodName        = "/jennahapi.auth.v1.AuthService/UpdateEnterprise"
+	AuthService_ListPermissions_FullMethodName         = "/jennahapi.auth.v1.AuthService/ListPermissions"
+	AuthService_CreateRole_FullMethodName              = "/jennahapi.auth.v1.AuthService/CreateRole"
+	AuthService_ListRoles_FullMethodName               = "/jennahapi.auth.v1.AuthService/ListRoles"
+	AuthService_GetRole_FullMethodName                 = "/jennahapi.auth.v1.AuthService/GetRole"
+	AuthService_UpdateRole_FullMethodName              = "/jennahapi.auth.v1.AuthService/UpdateRole"
+	AuthService_DeleteRole_FullMethodName              = "/jennahapi.auth.v1.AuthService/DeleteRole"
+	AuthService_AddEnterpriseDomain_FullMethodName     = "/jennahapi.auth.v1.AuthService/AddEnterpriseDomain"
+	AuthService_VerifyEnterpriseDomain_FullMethodName  = "/jennahapi.auth.v1.AuthService/VerifyEnterpriseDomain"
+	AuthService_ListEnterpriseDomains_FullMethodName   = "/jennahapi.auth.v1.AuthService/ListEnterpriseDomains"
+	AuthService_RemoveEnterpriseDomain_FullMethodName  = "/jennahapi.auth.v1.AuthService/RemoveEnterpriseDomain"
+	AuthService_ListJoinableEnterprises_FullMethodName = "/jennahapi.auth.v1.AuthService/ListJoinableEnterprises"
+	AuthService_JoinEnterpriseByDomain_FullMethodName  = "/jennahapi.auth.v1.AuthService/JoinEnterpriseByDomain"
 )
 
 // AuthServiceClient is the client API for AuthService service.
@@ -203,6 +209,33 @@ type AuthServiceClient interface {
 	// role is still assigned to any member: those members must be reassigned
 	// first, so a live membership can never dangle.
 	DeleteRole(ctx context.Context, in *DeleteRoleRequest, opts ...grpc.CallOption) (*DeleteRoleResponse, error)
+	// Registers an email domain for the caller's active enterprise, creating a
+	// pending record with a per-enterprise DNS TXT verification token. Requires
+	// iam.members:manage (never an API key) and the paid-only DomainJoin
+	// entitlement. Multiple enterprises may register and verify the same domain.
+	AddEnterpriseDomain(ctx context.Context, in *AddEnterpriseDomainRequest, opts ...grpc.CallOption) (*AddEnterpriseDomainResponse, error)
+	// Queries DNS TXT records for _jennah-verify.<domain> and marks the domain
+	// verified when a record exactly equals jennah-site-verification=<token>.
+	// Requires iam.members:manage (never an API key) and DomainJoin.
+	VerifyEnterpriseDomain(ctx context.Context, in *VerifyEnterpriseDomainRequest, opts ...grpc.CallOption) (*VerifyEnterpriseDomainResponse, error)
+	// Lists pending and verified email domains for the caller's active
+	// enterprise. Requires iam.members:manage (never an API key). Intentionally
+	// ungated by DomainJoin so downgraded enterprises can inspect domains.
+	ListEnterpriseDomains(ctx context.Context, in *ListEnterpriseDomainsRequest, opts ...grpc.CallOption) (*ListEnterpriseDomainsResponse, error)
+	// Removes a domain from the caller's active enterprise without removing
+	// existing members. Requires iam.members:manage (never an API key).
+	// Intentionally ungated by DomainJoin so downgraded enterprises can clean up.
+	RemoveEnterpriseDomain(ctx context.Context, in *RemoveEnterpriseDomainRequest, opts ...grpc.CallOption) (*RemoveEnterpriseDomainResponse, error)
+	// Lists live, paid-tier enterprises whose verified email domain matches the
+	// caller's provider-asserted VerifiedDomain and where the caller has no
+	// Memberships row (neither live nor tombstoned). Human users only.
+	ListJoinableEnterprises(ctx context.Context, in *ListJoinableEnterprisesRequest, opts ...grpc.CallOption) (*ListJoinableEnterprisesResponse, error)
+	// Explicitly joins an eligible enterprise matching the caller's
+	// provider-asserted VerifiedDomain as the built-in member role. Re-validates
+	// domain verification, live target DomainJoin tier, absence of any live or
+	// tombstoned membership, and seat ceiling in a single transaction. Human
+	// users only.
+	JoinEnterpriseByDomain(ctx context.Context, in *JoinEnterpriseByDomainRequest, opts ...grpc.CallOption) (*JoinEnterpriseByDomainResponse, error)
 }
 
 type authServiceClient struct {
@@ -493,6 +526,66 @@ func (c *authServiceClient) DeleteRole(ctx context.Context, in *DeleteRoleReques
 	return out, nil
 }
 
+func (c *authServiceClient) AddEnterpriseDomain(ctx context.Context, in *AddEnterpriseDomainRequest, opts ...grpc.CallOption) (*AddEnterpriseDomainResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AddEnterpriseDomainResponse)
+	err := c.cc.Invoke(ctx, AuthService_AddEnterpriseDomain_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *authServiceClient) VerifyEnterpriseDomain(ctx context.Context, in *VerifyEnterpriseDomainRequest, opts ...grpc.CallOption) (*VerifyEnterpriseDomainResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(VerifyEnterpriseDomainResponse)
+	err := c.cc.Invoke(ctx, AuthService_VerifyEnterpriseDomain_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *authServiceClient) ListEnterpriseDomains(ctx context.Context, in *ListEnterpriseDomainsRequest, opts ...grpc.CallOption) (*ListEnterpriseDomainsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListEnterpriseDomainsResponse)
+	err := c.cc.Invoke(ctx, AuthService_ListEnterpriseDomains_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *authServiceClient) RemoveEnterpriseDomain(ctx context.Context, in *RemoveEnterpriseDomainRequest, opts ...grpc.CallOption) (*RemoveEnterpriseDomainResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RemoveEnterpriseDomainResponse)
+	err := c.cc.Invoke(ctx, AuthService_RemoveEnterpriseDomain_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *authServiceClient) ListJoinableEnterprises(ctx context.Context, in *ListJoinableEnterprisesRequest, opts ...grpc.CallOption) (*ListJoinableEnterprisesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListJoinableEnterprisesResponse)
+	err := c.cc.Invoke(ctx, AuthService_ListJoinableEnterprises_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *authServiceClient) JoinEnterpriseByDomain(ctx context.Context, in *JoinEnterpriseByDomainRequest, opts ...grpc.CallOption) (*JoinEnterpriseByDomainResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(JoinEnterpriseByDomainResponse)
+	err := c.cc.Invoke(ctx, AuthService_JoinEnterpriseByDomain_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // AuthServiceServer is the server API for AuthService service.
 // All implementations must embed UnimplementedAuthServiceServer
 // for forward compatibility.
@@ -647,6 +740,33 @@ type AuthServiceServer interface {
 	// role is still assigned to any member: those members must be reassigned
 	// first, so a live membership can never dangle.
 	DeleteRole(context.Context, *DeleteRoleRequest) (*DeleteRoleResponse, error)
+	// Registers an email domain for the caller's active enterprise, creating a
+	// pending record with a per-enterprise DNS TXT verification token. Requires
+	// iam.members:manage (never an API key) and the paid-only DomainJoin
+	// entitlement. Multiple enterprises may register and verify the same domain.
+	AddEnterpriseDomain(context.Context, *AddEnterpriseDomainRequest) (*AddEnterpriseDomainResponse, error)
+	// Queries DNS TXT records for _jennah-verify.<domain> and marks the domain
+	// verified when a record exactly equals jennah-site-verification=<token>.
+	// Requires iam.members:manage (never an API key) and DomainJoin.
+	VerifyEnterpriseDomain(context.Context, *VerifyEnterpriseDomainRequest) (*VerifyEnterpriseDomainResponse, error)
+	// Lists pending and verified email domains for the caller's active
+	// enterprise. Requires iam.members:manage (never an API key). Intentionally
+	// ungated by DomainJoin so downgraded enterprises can inspect domains.
+	ListEnterpriseDomains(context.Context, *ListEnterpriseDomainsRequest) (*ListEnterpriseDomainsResponse, error)
+	// Removes a domain from the caller's active enterprise without removing
+	// existing members. Requires iam.members:manage (never an API key).
+	// Intentionally ungated by DomainJoin so downgraded enterprises can clean up.
+	RemoveEnterpriseDomain(context.Context, *RemoveEnterpriseDomainRequest) (*RemoveEnterpriseDomainResponse, error)
+	// Lists live, paid-tier enterprises whose verified email domain matches the
+	// caller's provider-asserted VerifiedDomain and where the caller has no
+	// Memberships row (neither live nor tombstoned). Human users only.
+	ListJoinableEnterprises(context.Context, *ListJoinableEnterprisesRequest) (*ListJoinableEnterprisesResponse, error)
+	// Explicitly joins an eligible enterprise matching the caller's
+	// provider-asserted VerifiedDomain as the built-in member role. Re-validates
+	// domain verification, live target DomainJoin tier, absence of any live or
+	// tombstoned membership, and seat ceiling in a single transaction. Human
+	// users only.
+	JoinEnterpriseByDomain(context.Context, *JoinEnterpriseByDomainRequest) (*JoinEnterpriseByDomainResponse, error)
 	mustEmbedUnimplementedAuthServiceServer()
 }
 
@@ -740,6 +860,24 @@ func (UnimplementedAuthServiceServer) UpdateRole(context.Context, *UpdateRoleReq
 }
 func (UnimplementedAuthServiceServer) DeleteRole(context.Context, *DeleteRoleRequest) (*DeleteRoleResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method DeleteRole not implemented")
+}
+func (UnimplementedAuthServiceServer) AddEnterpriseDomain(context.Context, *AddEnterpriseDomainRequest) (*AddEnterpriseDomainResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddEnterpriseDomain not implemented")
+}
+func (UnimplementedAuthServiceServer) VerifyEnterpriseDomain(context.Context, *VerifyEnterpriseDomainRequest) (*VerifyEnterpriseDomainResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method VerifyEnterpriseDomain not implemented")
+}
+func (UnimplementedAuthServiceServer) ListEnterpriseDomains(context.Context, *ListEnterpriseDomainsRequest) (*ListEnterpriseDomainsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListEnterpriseDomains not implemented")
+}
+func (UnimplementedAuthServiceServer) RemoveEnterpriseDomain(context.Context, *RemoveEnterpriseDomainRequest) (*RemoveEnterpriseDomainResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RemoveEnterpriseDomain not implemented")
+}
+func (UnimplementedAuthServiceServer) ListJoinableEnterprises(context.Context, *ListJoinableEnterprisesRequest) (*ListJoinableEnterprisesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListJoinableEnterprises not implemented")
+}
+func (UnimplementedAuthServiceServer) JoinEnterpriseByDomain(context.Context, *JoinEnterpriseByDomainRequest) (*JoinEnterpriseByDomainResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method JoinEnterpriseByDomain not implemented")
 }
 func (UnimplementedAuthServiceServer) mustEmbedUnimplementedAuthServiceServer() {}
 func (UnimplementedAuthServiceServer) testEmbeddedByValue()                     {}
@@ -1266,6 +1404,114 @@ func _AuthService_DeleteRole_Handler(srv interface{}, ctx context.Context, dec f
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AuthService_AddEnterpriseDomain_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddEnterpriseDomainRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AuthServiceServer).AddEnterpriseDomain(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AuthService_AddEnterpriseDomain_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AuthServiceServer).AddEnterpriseDomain(ctx, req.(*AddEnterpriseDomainRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AuthService_VerifyEnterpriseDomain_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(VerifyEnterpriseDomainRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AuthServiceServer).VerifyEnterpriseDomain(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AuthService_VerifyEnterpriseDomain_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AuthServiceServer).VerifyEnterpriseDomain(ctx, req.(*VerifyEnterpriseDomainRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AuthService_ListEnterpriseDomains_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListEnterpriseDomainsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AuthServiceServer).ListEnterpriseDomains(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AuthService_ListEnterpriseDomains_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AuthServiceServer).ListEnterpriseDomains(ctx, req.(*ListEnterpriseDomainsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AuthService_RemoveEnterpriseDomain_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RemoveEnterpriseDomainRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AuthServiceServer).RemoveEnterpriseDomain(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AuthService_RemoveEnterpriseDomain_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AuthServiceServer).RemoveEnterpriseDomain(ctx, req.(*RemoveEnterpriseDomainRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AuthService_ListJoinableEnterprises_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListJoinableEnterprisesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AuthServiceServer).ListJoinableEnterprises(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AuthService_ListJoinableEnterprises_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AuthServiceServer).ListJoinableEnterprises(ctx, req.(*ListJoinableEnterprisesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AuthService_JoinEnterpriseByDomain_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(JoinEnterpriseByDomainRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AuthServiceServer).JoinEnterpriseByDomain(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AuthService_JoinEnterpriseByDomain_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AuthServiceServer).JoinEnterpriseByDomain(ctx, req.(*JoinEnterpriseByDomainRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // AuthService_ServiceDesc is the grpc.ServiceDesc for AuthService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -1384,6 +1630,30 @@ var AuthService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DeleteRole",
 			Handler:    _AuthService_DeleteRole_Handler,
+		},
+		{
+			MethodName: "AddEnterpriseDomain",
+			Handler:    _AuthService_AddEnterpriseDomain_Handler,
+		},
+		{
+			MethodName: "VerifyEnterpriseDomain",
+			Handler:    _AuthService_VerifyEnterpriseDomain_Handler,
+		},
+		{
+			MethodName: "ListEnterpriseDomains",
+			Handler:    _AuthService_ListEnterpriseDomains_Handler,
+		},
+		{
+			MethodName: "RemoveEnterpriseDomain",
+			Handler:    _AuthService_RemoveEnterpriseDomain_Handler,
+		},
+		{
+			MethodName: "ListJoinableEnterprises",
+			Handler:    _AuthService_ListJoinableEnterprises_Handler,
+		},
+		{
+			MethodName: "JoinEnterpriseByDomain",
+			Handler:    _AuthService_JoinEnterpriseByDomain_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

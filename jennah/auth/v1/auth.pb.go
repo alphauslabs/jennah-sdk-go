@@ -4726,6 +4726,692 @@ func (*DeleteRoleResponse) Descriptor() ([]byte, []int) {
 	return file_jennah_auth_v1_auth_proto_rawDescGZIP(), []int{67}
 }
 
+// A DNS-verified (or pending) email domain registered by an enterprise.
+type EnterpriseDomain struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	DomainId      string                 `protobuf:"bytes,1,opt,name=domain_id,json=domainId,proto3" json:"domain_id,omitempty"`
+	EnterpriseId  string                 `protobuf:"bytes,2,opt,name=enterprise_id,json=enterpriseId,proto3" json:"enterprise_id,omitempty"`
+	Domain        string                 `protobuf:"bytes,3,opt,name=domain,proto3" json:"domain,omitempty"`                     // normalized lowercased domain name
+	Status        string                 `protobuf:"bytes,4,opt,name=status,proto3" json:"status,omitempty"`                     // "pending" or "verified"
+	TxtHost       string                 `protobuf:"bytes,5,opt,name=txt_host,json=txtHost,proto3" json:"txt_host,omitempty"`    // "_jennah-verify.<domain>"
+	TxtValue      string                 `protobuf:"bytes,6,opt,name=txt_value,json=txtValue,proto3" json:"txt_value,omitempty"` // "jennah-site-verification=<token>" while pending; empty once verified
+	VerifiedAt    *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=verified_at,json=verifiedAt,proto3" json:"verified_at,omitempty"`
+	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EnterpriseDomain) Reset() {
+	*x = EnterpriseDomain{}
+	mi := &file_jennah_auth_v1_auth_proto_msgTypes[68]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EnterpriseDomain) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EnterpriseDomain) ProtoMessage() {}
+
+func (x *EnterpriseDomain) ProtoReflect() protoreflect.Message {
+	mi := &file_jennah_auth_v1_auth_proto_msgTypes[68]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EnterpriseDomain.ProtoReflect.Descriptor instead.
+func (*EnterpriseDomain) Descriptor() ([]byte, []int) {
+	return file_jennah_auth_v1_auth_proto_rawDescGZIP(), []int{68}
+}
+
+func (x *EnterpriseDomain) GetDomainId() string {
+	if x != nil {
+		return x.DomainId
+	}
+	return ""
+}
+
+func (x *EnterpriseDomain) GetEnterpriseId() string {
+	if x != nil {
+		return x.EnterpriseId
+	}
+	return ""
+}
+
+func (x *EnterpriseDomain) GetDomain() string {
+	if x != nil {
+		return x.Domain
+	}
+	return ""
+}
+
+func (x *EnterpriseDomain) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *EnterpriseDomain) GetTxtHost() string {
+	if x != nil {
+		return x.TxtHost
+	}
+	return ""
+}
+
+func (x *EnterpriseDomain) GetTxtValue() string {
+	if x != nil {
+		return x.TxtValue
+	}
+	return ""
+}
+
+func (x *EnterpriseDomain) GetVerifiedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.VerifiedAt
+	}
+	return nil
+}
+
+func (x *EnterpriseDomain) GetCreatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return nil
+}
+
+// An enterprise eligible for explicit domain self-join by the caller.
+type JoinableEnterprise struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	EnterpriseId  string                 `protobuf:"bytes,1,opt,name=enterprise_id,json=enterpriseId,proto3" json:"enterprise_id,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Domain        string                 `protobuf:"bytes,3,opt,name=domain,proto3" json:"domain,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *JoinableEnterprise) Reset() {
+	*x = JoinableEnterprise{}
+	mi := &file_jennah_auth_v1_auth_proto_msgTypes[69]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *JoinableEnterprise) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*JoinableEnterprise) ProtoMessage() {}
+
+func (x *JoinableEnterprise) ProtoReflect() protoreflect.Message {
+	mi := &file_jennah_auth_v1_auth_proto_msgTypes[69]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use JoinableEnterprise.ProtoReflect.Descriptor instead.
+func (*JoinableEnterprise) Descriptor() ([]byte, []int) {
+	return file_jennah_auth_v1_auth_proto_rawDescGZIP(), []int{69}
+}
+
+func (x *JoinableEnterprise) GetEnterpriseId() string {
+	if x != nil {
+		return x.EnterpriseId
+	}
+	return ""
+}
+
+func (x *JoinableEnterprise) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *JoinableEnterprise) GetDomain() string {
+	if x != nil {
+		return x.Domain
+	}
+	return ""
+}
+
+// Request message for the AuthService.AddEnterpriseDomain rpc.
+type AddEnterpriseDomainRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Domain        string                 `protobuf:"bytes,1,opt,name=domain,proto3" json:"domain,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AddEnterpriseDomainRequest) Reset() {
+	*x = AddEnterpriseDomainRequest{}
+	mi := &file_jennah_auth_v1_auth_proto_msgTypes[70]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AddEnterpriseDomainRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AddEnterpriseDomainRequest) ProtoMessage() {}
+
+func (x *AddEnterpriseDomainRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_jennah_auth_v1_auth_proto_msgTypes[70]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AddEnterpriseDomainRequest.ProtoReflect.Descriptor instead.
+func (*AddEnterpriseDomainRequest) Descriptor() ([]byte, []int) {
+	return file_jennah_auth_v1_auth_proto_rawDescGZIP(), []int{70}
+}
+
+func (x *AddEnterpriseDomainRequest) GetDomain() string {
+	if x != nil {
+		return x.Domain
+	}
+	return ""
+}
+
+// Response message for the AuthService.AddEnterpriseDomain rpc.
+type AddEnterpriseDomainResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Domain        *EnterpriseDomain      `protobuf:"bytes,1,opt,name=domain,proto3" json:"domain,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AddEnterpriseDomainResponse) Reset() {
+	*x = AddEnterpriseDomainResponse{}
+	mi := &file_jennah_auth_v1_auth_proto_msgTypes[71]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AddEnterpriseDomainResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AddEnterpriseDomainResponse) ProtoMessage() {}
+
+func (x *AddEnterpriseDomainResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_jennah_auth_v1_auth_proto_msgTypes[71]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AddEnterpriseDomainResponse.ProtoReflect.Descriptor instead.
+func (*AddEnterpriseDomainResponse) Descriptor() ([]byte, []int) {
+	return file_jennah_auth_v1_auth_proto_rawDescGZIP(), []int{71}
+}
+
+func (x *AddEnterpriseDomainResponse) GetDomain() *EnterpriseDomain {
+	if x != nil {
+		return x.Domain
+	}
+	return nil
+}
+
+// Request message for the AuthService.VerifyEnterpriseDomain rpc.
+type VerifyEnterpriseDomainRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	DomainId      string                 `protobuf:"bytes,1,opt,name=domain_id,json=domainId,proto3" json:"domain_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *VerifyEnterpriseDomainRequest) Reset() {
+	*x = VerifyEnterpriseDomainRequest{}
+	mi := &file_jennah_auth_v1_auth_proto_msgTypes[72]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *VerifyEnterpriseDomainRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*VerifyEnterpriseDomainRequest) ProtoMessage() {}
+
+func (x *VerifyEnterpriseDomainRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_jennah_auth_v1_auth_proto_msgTypes[72]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use VerifyEnterpriseDomainRequest.ProtoReflect.Descriptor instead.
+func (*VerifyEnterpriseDomainRequest) Descriptor() ([]byte, []int) {
+	return file_jennah_auth_v1_auth_proto_rawDescGZIP(), []int{72}
+}
+
+func (x *VerifyEnterpriseDomainRequest) GetDomainId() string {
+	if x != nil {
+		return x.DomainId
+	}
+	return ""
+}
+
+// Response message for the AuthService.VerifyEnterpriseDomain rpc.
+type VerifyEnterpriseDomainResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Domain        *EnterpriseDomain      `protobuf:"bytes,1,opt,name=domain,proto3" json:"domain,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *VerifyEnterpriseDomainResponse) Reset() {
+	*x = VerifyEnterpriseDomainResponse{}
+	mi := &file_jennah_auth_v1_auth_proto_msgTypes[73]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *VerifyEnterpriseDomainResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*VerifyEnterpriseDomainResponse) ProtoMessage() {}
+
+func (x *VerifyEnterpriseDomainResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_jennah_auth_v1_auth_proto_msgTypes[73]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use VerifyEnterpriseDomainResponse.ProtoReflect.Descriptor instead.
+func (*VerifyEnterpriseDomainResponse) Descriptor() ([]byte, []int) {
+	return file_jennah_auth_v1_auth_proto_rawDescGZIP(), []int{73}
+}
+
+func (x *VerifyEnterpriseDomainResponse) GetDomain() *EnterpriseDomain {
+	if x != nil {
+		return x.Domain
+	}
+	return nil
+}
+
+// Request message for the AuthService.ListEnterpriseDomains rpc.
+type ListEnterpriseDomainsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListEnterpriseDomainsRequest) Reset() {
+	*x = ListEnterpriseDomainsRequest{}
+	mi := &file_jennah_auth_v1_auth_proto_msgTypes[74]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListEnterpriseDomainsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListEnterpriseDomainsRequest) ProtoMessage() {}
+
+func (x *ListEnterpriseDomainsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_jennah_auth_v1_auth_proto_msgTypes[74]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListEnterpriseDomainsRequest.ProtoReflect.Descriptor instead.
+func (*ListEnterpriseDomainsRequest) Descriptor() ([]byte, []int) {
+	return file_jennah_auth_v1_auth_proto_rawDescGZIP(), []int{74}
+}
+
+// Response message for the AuthService.ListEnterpriseDomains rpc.
+type ListEnterpriseDomainsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Domains       []*EnterpriseDomain    `protobuf:"bytes,1,rep,name=domains,proto3" json:"domains,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListEnterpriseDomainsResponse) Reset() {
+	*x = ListEnterpriseDomainsResponse{}
+	mi := &file_jennah_auth_v1_auth_proto_msgTypes[75]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListEnterpriseDomainsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListEnterpriseDomainsResponse) ProtoMessage() {}
+
+func (x *ListEnterpriseDomainsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_jennah_auth_v1_auth_proto_msgTypes[75]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListEnterpriseDomainsResponse.ProtoReflect.Descriptor instead.
+func (*ListEnterpriseDomainsResponse) Descriptor() ([]byte, []int) {
+	return file_jennah_auth_v1_auth_proto_rawDescGZIP(), []int{75}
+}
+
+func (x *ListEnterpriseDomainsResponse) GetDomains() []*EnterpriseDomain {
+	if x != nil {
+		return x.Domains
+	}
+	return nil
+}
+
+// Request message for the AuthService.RemoveEnterpriseDomain rpc.
+type RemoveEnterpriseDomainRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	DomainId      string                 `protobuf:"bytes,1,opt,name=domain_id,json=domainId,proto3" json:"domain_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RemoveEnterpriseDomainRequest) Reset() {
+	*x = RemoveEnterpriseDomainRequest{}
+	mi := &file_jennah_auth_v1_auth_proto_msgTypes[76]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RemoveEnterpriseDomainRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RemoveEnterpriseDomainRequest) ProtoMessage() {}
+
+func (x *RemoveEnterpriseDomainRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_jennah_auth_v1_auth_proto_msgTypes[76]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RemoveEnterpriseDomainRequest.ProtoReflect.Descriptor instead.
+func (*RemoveEnterpriseDomainRequest) Descriptor() ([]byte, []int) {
+	return file_jennah_auth_v1_auth_proto_rawDescGZIP(), []int{76}
+}
+
+func (x *RemoveEnterpriseDomainRequest) GetDomainId() string {
+	if x != nil {
+		return x.DomainId
+	}
+	return ""
+}
+
+// Response message for the AuthService.RemoveEnterpriseDomain rpc.
+type RemoveEnterpriseDomainResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RemoveEnterpriseDomainResponse) Reset() {
+	*x = RemoveEnterpriseDomainResponse{}
+	mi := &file_jennah_auth_v1_auth_proto_msgTypes[77]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RemoveEnterpriseDomainResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RemoveEnterpriseDomainResponse) ProtoMessage() {}
+
+func (x *RemoveEnterpriseDomainResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_jennah_auth_v1_auth_proto_msgTypes[77]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RemoveEnterpriseDomainResponse.ProtoReflect.Descriptor instead.
+func (*RemoveEnterpriseDomainResponse) Descriptor() ([]byte, []int) {
+	return file_jennah_auth_v1_auth_proto_rawDescGZIP(), []int{77}
+}
+
+// Request message for the AuthService.ListJoinableEnterprises rpc.
+type ListJoinableEnterprisesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListJoinableEnterprisesRequest) Reset() {
+	*x = ListJoinableEnterprisesRequest{}
+	mi := &file_jennah_auth_v1_auth_proto_msgTypes[78]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListJoinableEnterprisesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListJoinableEnterprisesRequest) ProtoMessage() {}
+
+func (x *ListJoinableEnterprisesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_jennah_auth_v1_auth_proto_msgTypes[78]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListJoinableEnterprisesRequest.ProtoReflect.Descriptor instead.
+func (*ListJoinableEnterprisesRequest) Descriptor() ([]byte, []int) {
+	return file_jennah_auth_v1_auth_proto_rawDescGZIP(), []int{78}
+}
+
+// Response message for the AuthService.ListJoinableEnterprises rpc.
+type ListJoinableEnterprisesResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Enterprises   []*JoinableEnterprise  `protobuf:"bytes,1,rep,name=enterprises,proto3" json:"enterprises,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListJoinableEnterprisesResponse) Reset() {
+	*x = ListJoinableEnterprisesResponse{}
+	mi := &file_jennah_auth_v1_auth_proto_msgTypes[79]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListJoinableEnterprisesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListJoinableEnterprisesResponse) ProtoMessage() {}
+
+func (x *ListJoinableEnterprisesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_jennah_auth_v1_auth_proto_msgTypes[79]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListJoinableEnterprisesResponse.ProtoReflect.Descriptor instead.
+func (*ListJoinableEnterprisesResponse) Descriptor() ([]byte, []int) {
+	return file_jennah_auth_v1_auth_proto_rawDescGZIP(), []int{79}
+}
+
+func (x *ListJoinableEnterprisesResponse) GetEnterprises() []*JoinableEnterprise {
+	if x != nil {
+		return x.Enterprises
+	}
+	return nil
+}
+
+// Request message for the AuthService.JoinEnterpriseByDomain rpc.
+type JoinEnterpriseByDomainRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	EnterpriseId  string                 `protobuf:"bytes,1,opt,name=enterprise_id,json=enterpriseId,proto3" json:"enterprise_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *JoinEnterpriseByDomainRequest) Reset() {
+	*x = JoinEnterpriseByDomainRequest{}
+	mi := &file_jennah_auth_v1_auth_proto_msgTypes[80]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *JoinEnterpriseByDomainRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*JoinEnterpriseByDomainRequest) ProtoMessage() {}
+
+func (x *JoinEnterpriseByDomainRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_jennah_auth_v1_auth_proto_msgTypes[80]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use JoinEnterpriseByDomainRequest.ProtoReflect.Descriptor instead.
+func (*JoinEnterpriseByDomainRequest) Descriptor() ([]byte, []int) {
+	return file_jennah_auth_v1_auth_proto_rawDescGZIP(), []int{80}
+}
+
+func (x *JoinEnterpriseByDomainRequest) GetEnterpriseId() string {
+	if x != nil {
+		return x.EnterpriseId
+	}
+	return ""
+}
+
+// Response message for the AuthService.JoinEnterpriseByDomain rpc.
+type JoinEnterpriseByDomainResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	EnterpriseId  string                 `protobuf:"bytes,1,opt,name=enterprise_id,json=enterpriseId,proto3" json:"enterprise_id,omitempty"`
+	Role          Role                   `protobuf:"varint,2,opt,name=role,proto3,enum=jennahapi.auth.v1.Role" json:"role,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *JoinEnterpriseByDomainResponse) Reset() {
+	*x = JoinEnterpriseByDomainResponse{}
+	mi := &file_jennah_auth_v1_auth_proto_msgTypes[81]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *JoinEnterpriseByDomainResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*JoinEnterpriseByDomainResponse) ProtoMessage() {}
+
+func (x *JoinEnterpriseByDomainResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_jennah_auth_v1_auth_proto_msgTypes[81]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use JoinEnterpriseByDomainResponse.ProtoReflect.Descriptor instead.
+func (*JoinEnterpriseByDomainResponse) Descriptor() ([]byte, []int) {
+	return file_jennah_auth_v1_auth_proto_rawDescGZIP(), []int{81}
+}
+
+func (x *JoinEnterpriseByDomainResponse) GetEnterpriseId() string {
+	if x != nil {
+		return x.EnterpriseId
+	}
+	return ""
+}
+
+func (x *JoinEnterpriseByDomainResponse) GetRole() Role {
+	if x != nil {
+		return x.Role
+	}
+	return Role_ROLE_UNSPECIFIED
+}
+
 var File_jennah_auth_v1_auth_proto protoreflect.FileDescriptor
 
 const file_jennah_auth_v1_auth_proto_rawDesc = "" +
@@ -5034,7 +5720,44 @@ const file_jennah_auth_v1_auth_proto_rawDesc = "" +
 	"\x04role\x18\x01 \x01(\v2\x1d.jennahapi.auth.v1.CustomRoleR\x04role\",\n" +
 	"\x11DeleteRoleRequest\x12\x17\n" +
 	"\arole_id\x18\x01 \x01(\tR\x06roleId\"\x14\n" +
-	"\x12DeleteRoleResponse*\x8e\x01\n" +
+	"\x12DeleteRoleResponse\"\xb4\x02\n" +
+	"\x10EnterpriseDomain\x12\x1b\n" +
+	"\tdomain_id\x18\x01 \x01(\tR\bdomainId\x12#\n" +
+	"\renterprise_id\x18\x02 \x01(\tR\fenterpriseId\x12\x16\n" +
+	"\x06domain\x18\x03 \x01(\tR\x06domain\x12\x16\n" +
+	"\x06status\x18\x04 \x01(\tR\x06status\x12\x19\n" +
+	"\btxt_host\x18\x05 \x01(\tR\atxtHost\x12\x1b\n" +
+	"\ttxt_value\x18\x06 \x01(\tR\btxtValue\x12;\n" +
+	"\vverified_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"verifiedAt\x129\n" +
+	"\n" +
+	"created_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\"e\n" +
+	"\x12JoinableEnterprise\x12#\n" +
+	"\renterprise_id\x18\x01 \x01(\tR\fenterpriseId\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x16\n" +
+	"\x06domain\x18\x03 \x01(\tR\x06domain\"4\n" +
+	"\x1aAddEnterpriseDomainRequest\x12\x16\n" +
+	"\x06domain\x18\x01 \x01(\tR\x06domain\"Z\n" +
+	"\x1bAddEnterpriseDomainResponse\x12;\n" +
+	"\x06domain\x18\x01 \x01(\v2#.jennahapi.auth.v1.EnterpriseDomainR\x06domain\"<\n" +
+	"\x1dVerifyEnterpriseDomainRequest\x12\x1b\n" +
+	"\tdomain_id\x18\x01 \x01(\tR\bdomainId\"]\n" +
+	"\x1eVerifyEnterpriseDomainResponse\x12;\n" +
+	"\x06domain\x18\x01 \x01(\v2#.jennahapi.auth.v1.EnterpriseDomainR\x06domain\"\x1e\n" +
+	"\x1cListEnterpriseDomainsRequest\"^\n" +
+	"\x1dListEnterpriseDomainsResponse\x12=\n" +
+	"\adomains\x18\x01 \x03(\v2#.jennahapi.auth.v1.EnterpriseDomainR\adomains\"<\n" +
+	"\x1dRemoveEnterpriseDomainRequest\x12\x1b\n" +
+	"\tdomain_id\x18\x01 \x01(\tR\bdomainId\" \n" +
+	"\x1eRemoveEnterpriseDomainResponse\" \n" +
+	"\x1eListJoinableEnterprisesRequest\"j\n" +
+	"\x1fListJoinableEnterprisesResponse\x12G\n" +
+	"\venterprises\x18\x01 \x03(\v2%.jennahapi.auth.v1.JoinableEnterpriseR\venterprises\"D\n" +
+	"\x1dJoinEnterpriseByDomainRequest\x12#\n" +
+	"\renterprise_id\x18\x01 \x01(\tR\fenterpriseId\"r\n" +
+	"\x1eJoinEnterpriseByDomainResponse\x12#\n" +
+	"\renterprise_id\x18\x01 \x01(\tR\fenterpriseId\x12+\n" +
+	"\x04role\x18\x02 \x01(\x0e2\x17.jennahapi.auth.v1.RoleR\x04role*\x8e\x01\n" +
 	"\bProvider\x12\x18\n" +
 	"\x14PROVIDER_UNSPECIFIED\x10\x00\x12\x13\n" +
 	"\x0fPROVIDER_GOOGLE\x10\x01\x12\x13\n" +
@@ -5061,7 +5784,7 @@ const file_jennah_auth_v1_auth_proto_rawDesc = "" +
 	"\x1dINVITATION_STATUS_UNSPECIFIED\x10\x00\x12\x1d\n" +
 	"\x19INVITATION_STATUS_PENDING\x10\x01\x12\x1e\n" +
 	"\x1aINVITATION_STATUS_ACCEPTED\x10\x02\x12\x1d\n" +
-	"\x19INVITATION_STATUS_REVOKED\x10\x032\x80\x1a\n" +
+	"\x19INVITATION_STATUS_REVOKED\x10\x032\x90\"\n" +
 	"\vAuthService\x12a\n" +
 	"\x06WhoAmI\x12 .jennahapi.auth.v1.WhoAmIRequest\x1a!.jennahapi.auth.v1.WhoAmIResponse\"\x12\x82\xd3\xe4\x93\x02\f\x12\n" +
 	"/v1/whoami\x12Y\n" +
@@ -5095,7 +5818,13 @@ const file_jennah_auth_v1_auth_proto_rawDesc = "" +
 	"\n" +
 	"UpdateRole\x12$.jennahapi.auth.v1.UpdateRoleRequest\x1a%.jennahapi.auth.v1.UpdateRoleResponse\"\x1e\x82\xd3\xe4\x93\x02\x18:\x01*2\x13/v1/roles/{role_id}\x12v\n" +
 	"\n" +
-	"DeleteRole\x12$.jennahapi.auth.v1.DeleteRoleRequest\x1a%.jennahapi.auth.v1.DeleteRoleResponse\"\x1b\x82\xd3\xe4\x93\x02\x15*\x13/v1/roles/{role_id}B\xcb\b\xbaG\x9f\b\x12\xfc\a\n" +
+	"DeleteRole\x12$.jennahapi.auth.v1.DeleteRoleRequest\x1a%.jennahapi.auth.v1.DeleteRoleResponse\"\x1b\x82\xd3\xe4\x93\x02\x15*\x13/v1/roles/{role_id}\x12\x9c\x01\n" +
+	"\x13AddEnterpriseDomain\x12-.jennahapi.auth.v1.AddEnterpriseDomainRequest\x1a..jennahapi.auth.v1.AddEnterpriseDomainResponse\"&\x82\xd3\xe4\x93\x02 :\x01*\"\x1b/auth/v1/enterprise/domains\x12\xb5\x01\n" +
+	"\x16VerifyEnterpriseDomain\x120.jennahapi.auth.v1.VerifyEnterpriseDomainRequest\x1a1.jennahapi.auth.v1.VerifyEnterpriseDomainResponse\"6\x82\xd3\xe4\x93\x020\"./auth/v1/enterprise/domains/{domain_id}:verify\x12\x9f\x01\n" +
+	"\x15ListEnterpriseDomains\x12/.jennahapi.auth.v1.ListEnterpriseDomainsRequest\x1a0.jennahapi.auth.v1.ListEnterpriseDomainsResponse\"#\x82\xd3\xe4\x93\x02\x1d\x12\x1b/auth/v1/enterprise/domains\x12\xae\x01\n" +
+	"\x16RemoveEnterpriseDomain\x120.jennahapi.auth.v1.RemoveEnterpriseDomainRequest\x1a1.jennahapi.auth.v1.RemoveEnterpriseDomainResponse\"/\x82\xd3\xe4\x93\x02)*'/auth/v1/enterprise/domains/{domain_id}\x12\xa7\x01\n" +
+	"\x17ListJoinableEnterprises\x121.jennahapi.auth.v1.ListJoinableEnterprisesRequest\x1a2.jennahapi.auth.v1.ListJoinableEnterprisesResponse\"%\x82\xd3\xe4\x93\x02\x1f\x12\x1d/auth/v1/joinable-enterprises\x12\xb9\x01\n" +
+	"\x16JoinEnterpriseByDomain\x120.jennahapi.auth.v1.JoinEnterpriseByDomainRequest\x1a1.jennahapi.auth.v1.JoinEnterpriseByDomainResponse\":\x82\xd3\xe4\x93\x024\"2/auth/v1/joinable-enterprises/{enterprise_id}:joinB\xcb\b\xbaG\x9f\b\x12\xfc\a\n" +
 	"\x14Jennah API reference\x12\xdf\aJennah API is a RESTful API that can be accessed by an HTTP client such as `curl`, or any HTTP library which is part of most modern programming languages. This API reference is autogenerated from [protocol buffers](https://developers.google.com/protocol-buffers) defined in this [repository](https://github.com/alphauslabs/jennah-api), together with our supported client libraries. See the official [documentation](https://getjennah.alphaus.cloud/docs/) for more information.\n" +
 	"\n" +
 	"You may encounter the following feature maturity indicators:\n" +
@@ -5119,7 +5848,7 @@ func file_jennah_auth_v1_auth_proto_rawDescGZIP() []byte {
 }
 
 var file_jennah_auth_v1_auth_proto_enumTypes = make([]protoimpl.EnumInfo, 7)
-var file_jennah_auth_v1_auth_proto_msgTypes = make([]protoimpl.MessageInfo, 68)
+var file_jennah_auth_v1_auth_proto_msgTypes = make([]protoimpl.MessageInfo, 82)
 var file_jennah_auth_v1_auth_proto_goTypes = []any{
 	(Provider)(0),                       // 0: jennahapi.auth.v1.Provider
 	(ClientType)(0),                     // 1: jennahapi.auth.v1.ClientType
@@ -5196,20 +5925,34 @@ var file_jennah_auth_v1_auth_proto_goTypes = []any{
 	(*UpdateRoleResponse)(nil),                 // 72: jennahapi.auth.v1.UpdateRoleResponse
 	(*DeleteRoleRequest)(nil),                  // 73: jennahapi.auth.v1.DeleteRoleRequest
 	(*DeleteRoleResponse)(nil),                 // 74: jennahapi.auth.v1.DeleteRoleResponse
-	(*timestamppb.Timestamp)(nil),              // 75: google.protobuf.Timestamp
-	(*OAuthGrant)(nil),                         // 76: jennahapi.auth.v1.OAuthGrant
+	(*EnterpriseDomain)(nil),                   // 75: jennahapi.auth.v1.EnterpriseDomain
+	(*JoinableEnterprise)(nil),                 // 76: jennahapi.auth.v1.JoinableEnterprise
+	(*AddEnterpriseDomainRequest)(nil),         // 77: jennahapi.auth.v1.AddEnterpriseDomainRequest
+	(*AddEnterpriseDomainResponse)(nil),        // 78: jennahapi.auth.v1.AddEnterpriseDomainResponse
+	(*VerifyEnterpriseDomainRequest)(nil),      // 79: jennahapi.auth.v1.VerifyEnterpriseDomainRequest
+	(*VerifyEnterpriseDomainResponse)(nil),     // 80: jennahapi.auth.v1.VerifyEnterpriseDomainResponse
+	(*ListEnterpriseDomainsRequest)(nil),       // 81: jennahapi.auth.v1.ListEnterpriseDomainsRequest
+	(*ListEnterpriseDomainsResponse)(nil),      // 82: jennahapi.auth.v1.ListEnterpriseDomainsResponse
+	(*RemoveEnterpriseDomainRequest)(nil),      // 83: jennahapi.auth.v1.RemoveEnterpriseDomainRequest
+	(*RemoveEnterpriseDomainResponse)(nil),     // 84: jennahapi.auth.v1.RemoveEnterpriseDomainResponse
+	(*ListJoinableEnterprisesRequest)(nil),     // 85: jennahapi.auth.v1.ListJoinableEnterprisesRequest
+	(*ListJoinableEnterprisesResponse)(nil),    // 86: jennahapi.auth.v1.ListJoinableEnterprisesResponse
+	(*JoinEnterpriseByDomainRequest)(nil),      // 87: jennahapi.auth.v1.JoinEnterpriseByDomainRequest
+	(*JoinEnterpriseByDomainResponse)(nil),     // 88: jennahapi.auth.v1.JoinEnterpriseByDomainResponse
+	(*timestamppb.Timestamp)(nil),              // 89: google.protobuf.Timestamp
+	(*OAuthGrant)(nil),                         // 90: jennahapi.auth.v1.OAuthGrant
 }
 var file_jennah_auth_v1_auth_proto_depIdxs = []int32{
 	3,  // 0: jennahapi.auth.v1.Membership.role:type_name -> jennahapi.auth.v1.Role
 	0,  // 1: jennahapi.auth.v1.Identity.provider:type_name -> jennahapi.auth.v1.Provider
 	0,  // 2: jennahapi.auth.v1.Identity.linked_providers:type_name -> jennahapi.auth.v1.Provider
 	7,  // 3: jennahapi.auth.v1.Identity.memberships:type_name -> jennahapi.auth.v1.Membership
-	75, // 4: jennahapi.auth.v1.Entitlement.trial_ends_at:type_name -> google.protobuf.Timestamp
-	75, // 5: jennahapi.auth.v1.Entitlement.gateway_stops_at:type_name -> google.protobuf.Timestamp
+	89, // 4: jennahapi.auth.v1.Entitlement.trial_ends_at:type_name -> google.protobuf.Timestamp
+	89, // 5: jennahapi.auth.v1.Entitlement.gateway_stops_at:type_name -> google.protobuf.Timestamp
 	8,  // 6: jennahapi.auth.v1.WhoAmIResponse.identity:type_name -> jennahapi.auth.v1.Identity
 	9,  // 7: jennahapi.auth.v1.WhoAmIResponse.entitlement:type_name -> jennahapi.auth.v1.Entitlement
 	30, // 8: jennahapi.auth.v1.WhoAmIResponse.api_key:type_name -> jennahapi.auth.v1.ApiKey
-	76, // 9: jennahapi.auth.v1.WhoAmIResponse.oauth_grant:type_name -> jennahapi.auth.v1.OAuthGrant
+	90, // 9: jennahapi.auth.v1.WhoAmIResponse.oauth_grant:type_name -> jennahapi.auth.v1.OAuthGrant
 	0,  // 10: jennahapi.auth.v1.StartLoginRequest.provider:type_name -> jennahapi.auth.v1.Provider
 	1,  // 11: jennahapi.auth.v1.StartLoginRequest.client_type:type_name -> jennahapi.auth.v1.ClientType
 	2,  // 12: jennahapi.auth.v1.StartLoginRequest.response_mode:type_name -> jennahapi.auth.v1.ResponseMode
@@ -5223,20 +5966,20 @@ var file_jennah_auth_v1_auth_proto_depIdxs = []int32{
 	6,  // 20: jennahapi.auth.v1.RipplePasswordLoginResponse.challenge:type_name -> jennahapi.auth.v1.RipplePasswordLoginResponse.Challenge
 	8,  // 21: jennahapi.auth.v1.RipplePasswordLoginResponse.identity:type_name -> jennahapi.auth.v1.Identity
 	2,  // 22: jennahapi.auth.v1.RipplePasswordLoginResponse.response_mode:type_name -> jennahapi.auth.v1.ResponseMode
-	75, // 23: jennahapi.auth.v1.ApiKey.created_at:type_name -> google.protobuf.Timestamp
-	75, // 24: jennahapi.auth.v1.ApiKey.last_used_at:type_name -> google.protobuf.Timestamp
-	75, // 25: jennahapi.auth.v1.ApiKey.expires_at:type_name -> google.protobuf.Timestamp
-	75, // 26: jennahapi.auth.v1.ApiKey.revoked_at:type_name -> google.protobuf.Timestamp
-	75, // 27: jennahapi.auth.v1.CreateApiKeyRequest.expires_at:type_name -> google.protobuf.Timestamp
+	89, // 23: jennahapi.auth.v1.ApiKey.created_at:type_name -> google.protobuf.Timestamp
+	89, // 24: jennahapi.auth.v1.ApiKey.last_used_at:type_name -> google.protobuf.Timestamp
+	89, // 25: jennahapi.auth.v1.ApiKey.expires_at:type_name -> google.protobuf.Timestamp
+	89, // 26: jennahapi.auth.v1.ApiKey.revoked_at:type_name -> google.protobuf.Timestamp
+	89, // 27: jennahapi.auth.v1.CreateApiKeyRequest.expires_at:type_name -> google.protobuf.Timestamp
 	30, // 28: jennahapi.auth.v1.CreateApiKeyResponse.key:type_name -> jennahapi.auth.v1.ApiKey
 	30, // 29: jennahapi.auth.v1.ListApiKeysResponse.keys:type_name -> jennahapi.auth.v1.ApiKey
-	75, // 30: jennahapi.auth.v1.RevokeApiKeyResponse.revoked_at:type_name -> google.protobuf.Timestamp
+	89, // 30: jennahapi.auth.v1.RevokeApiKeyResponse.revoked_at:type_name -> google.protobuf.Timestamp
 	3,  // 31: jennahapi.auth.v1.Invitation.role:type_name -> jennahapi.auth.v1.Role
 	4,  // 32: jennahapi.auth.v1.Invitation.status:type_name -> jennahapi.auth.v1.InvitationStatus
-	75, // 33: jennahapi.auth.v1.Invitation.created_at:type_name -> google.protobuf.Timestamp
-	75, // 34: jennahapi.auth.v1.Invitation.expires_at:type_name -> google.protobuf.Timestamp
+	89, // 33: jennahapi.auth.v1.Invitation.created_at:type_name -> google.protobuf.Timestamp
+	89, // 34: jennahapi.auth.v1.Invitation.expires_at:type_name -> google.protobuf.Timestamp
 	3,  // 35: jennahapi.auth.v1.Member.role:type_name -> jennahapi.auth.v1.Role
-	75, // 36: jennahapi.auth.v1.Member.joined_at:type_name -> google.protobuf.Timestamp
+	89, // 36: jennahapi.auth.v1.Member.joined_at:type_name -> google.protobuf.Timestamp
 	3,  // 37: jennahapi.auth.v1.InviteMemberRequest.role:type_name -> jennahapi.auth.v1.Role
 	37, // 38: jennahapi.auth.v1.InviteMemberResponse.invitation:type_name -> jennahapi.auth.v1.Invitation
 	37, // 39: jennahapi.auth.v1.ListInvitationsResponse.invitations:type_name -> jennahapi.auth.v1.Invitation
@@ -5247,8 +5990,8 @@ var file_jennah_auth_v1_auth_proto_depIdxs = []int32{
 	38, // 44: jennahapi.auth.v1.TransferRootResponse.new_root:type_name -> jennahapi.auth.v1.Member
 	38, // 45: jennahapi.auth.v1.TransferRootResponse.previous_root:type_name -> jennahapi.auth.v1.Member
 	55, // 46: jennahapi.auth.v1.UpdateEnterpriseResponse.enterprise:type_name -> jennahapi.auth.v1.Enterprise
-	75, // 47: jennahapi.auth.v1.CustomRole.created_at:type_name -> google.protobuf.Timestamp
-	75, // 48: jennahapi.auth.v1.CustomRole.updated_at:type_name -> google.protobuf.Timestamp
+	89, // 47: jennahapi.auth.v1.CustomRole.created_at:type_name -> google.protobuf.Timestamp
+	89, // 48: jennahapi.auth.v1.CustomRole.updated_at:type_name -> google.protobuf.Timestamp
 	58, // 49: jennahapi.auth.v1.ListPermissionsResponse.permissions:type_name -> jennahapi.auth.v1.Permission
 	59, // 50: jennahapi.auth.v1.CreateRoleResponse.role:type_name -> jennahapi.auth.v1.CustomRole
 	59, // 51: jennahapi.auth.v1.ListRolesResponse.roles:type_name -> jennahapi.auth.v1.CustomRole
@@ -5257,67 +6000,86 @@ var file_jennah_auth_v1_auth_proto_depIdxs = []int32{
 	61, // 54: jennahapi.auth.v1.UpdateRoleRequest.dataset_selectors:type_name -> jennahapi.auth.v1.DatasetSelectorList
 	62, // 55: jennahapi.auth.v1.UpdateRoleRequest.subject_selectors:type_name -> jennahapi.auth.v1.SubjectSelectorList
 	59, // 56: jennahapi.auth.v1.UpdateRoleResponse.role:type_name -> jennahapi.auth.v1.CustomRole
-	10, // 57: jennahapi.auth.v1.AuthService.WhoAmI:input_type -> jennahapi.auth.v1.WhoAmIRequest
-	12, // 58: jennahapi.auth.v1.AuthService.StartLogin:input_type -> jennahapi.auth.v1.StartLoginRequest
-	14, // 59: jennahapi.auth.v1.AuthService.CompleteLogin:input_type -> jennahapi.auth.v1.CompleteLoginRequest
-	16, // 60: jennahapi.auth.v1.AuthService.ExchangeCode:input_type -> jennahapi.auth.v1.ExchangeCodeRequest
-	18, // 61: jennahapi.auth.v1.AuthService.StartDeviceLogin:input_type -> jennahapi.auth.v1.StartDeviceLoginRequest
-	20, // 62: jennahapi.auth.v1.AuthService.PollDeviceLogin:input_type -> jennahapi.auth.v1.PollDeviceLoginRequest
-	22, // 63: jennahapi.auth.v1.AuthService.RefreshToken:input_type -> jennahapi.auth.v1.RefreshTokenRequest
-	24, // 64: jennahapi.auth.v1.AuthService.Logout:input_type -> jennahapi.auth.v1.LogoutRequest
-	26, // 65: jennahapi.auth.v1.AuthService.RipplePasswordLogin:input_type -> jennahapi.auth.v1.RipplePasswordLoginRequest
-	28, // 66: jennahapi.auth.v1.AuthService.RequestRippleEmailCode:input_type -> jennahapi.auth.v1.RequestRippleEmailCodeRequest
-	31, // 67: jennahapi.auth.v1.AuthService.CreateApiKey:input_type -> jennahapi.auth.v1.CreateApiKeyRequest
-	33, // 68: jennahapi.auth.v1.AuthService.ListApiKeys:input_type -> jennahapi.auth.v1.ListApiKeysRequest
-	35, // 69: jennahapi.auth.v1.AuthService.RevokeApiKey:input_type -> jennahapi.auth.v1.RevokeApiKeyRequest
-	39, // 70: jennahapi.auth.v1.AuthService.InviteMember:input_type -> jennahapi.auth.v1.InviteMemberRequest
-	41, // 71: jennahapi.auth.v1.AuthService.ListInvitations:input_type -> jennahapi.auth.v1.ListInvitationsRequest
-	43, // 72: jennahapi.auth.v1.AuthService.RevokeInvitation:input_type -> jennahapi.auth.v1.RevokeInvitationRequest
-	45, // 73: jennahapi.auth.v1.AuthService.AcceptInvitation:input_type -> jennahapi.auth.v1.AcceptInvitationRequest
-	47, // 74: jennahapi.auth.v1.AuthService.ListMembers:input_type -> jennahapi.auth.v1.ListMembersRequest
-	49, // 75: jennahapi.auth.v1.AuthService.ChangeMemberRole:input_type -> jennahapi.auth.v1.ChangeMemberRoleRequest
-	51, // 76: jennahapi.auth.v1.AuthService.RemoveMember:input_type -> jennahapi.auth.v1.RemoveMemberRequest
-	53, // 77: jennahapi.auth.v1.AuthService.TransferRoot:input_type -> jennahapi.auth.v1.TransferRootRequest
-	56, // 78: jennahapi.auth.v1.AuthService.UpdateEnterprise:input_type -> jennahapi.auth.v1.UpdateEnterpriseRequest
-	63, // 79: jennahapi.auth.v1.AuthService.ListPermissions:input_type -> jennahapi.auth.v1.ListPermissionsRequest
-	65, // 80: jennahapi.auth.v1.AuthService.CreateRole:input_type -> jennahapi.auth.v1.CreateRoleRequest
-	67, // 81: jennahapi.auth.v1.AuthService.ListRoles:input_type -> jennahapi.auth.v1.ListRolesRequest
-	69, // 82: jennahapi.auth.v1.AuthService.GetRole:input_type -> jennahapi.auth.v1.GetRoleRequest
-	71, // 83: jennahapi.auth.v1.AuthService.UpdateRole:input_type -> jennahapi.auth.v1.UpdateRoleRequest
-	73, // 84: jennahapi.auth.v1.AuthService.DeleteRole:input_type -> jennahapi.auth.v1.DeleteRoleRequest
-	11, // 85: jennahapi.auth.v1.AuthService.WhoAmI:output_type -> jennahapi.auth.v1.WhoAmIResponse
-	13, // 86: jennahapi.auth.v1.AuthService.StartLogin:output_type -> jennahapi.auth.v1.StartLoginResponse
-	15, // 87: jennahapi.auth.v1.AuthService.CompleteLogin:output_type -> jennahapi.auth.v1.CompleteLoginResponse
-	17, // 88: jennahapi.auth.v1.AuthService.ExchangeCode:output_type -> jennahapi.auth.v1.ExchangeCodeResponse
-	19, // 89: jennahapi.auth.v1.AuthService.StartDeviceLogin:output_type -> jennahapi.auth.v1.StartDeviceLoginResponse
-	21, // 90: jennahapi.auth.v1.AuthService.PollDeviceLogin:output_type -> jennahapi.auth.v1.PollDeviceLoginResponse
-	23, // 91: jennahapi.auth.v1.AuthService.RefreshToken:output_type -> jennahapi.auth.v1.RefreshTokenResponse
-	25, // 92: jennahapi.auth.v1.AuthService.Logout:output_type -> jennahapi.auth.v1.LogoutResponse
-	27, // 93: jennahapi.auth.v1.AuthService.RipplePasswordLogin:output_type -> jennahapi.auth.v1.RipplePasswordLoginResponse
-	29, // 94: jennahapi.auth.v1.AuthService.RequestRippleEmailCode:output_type -> jennahapi.auth.v1.RequestRippleEmailCodeResponse
-	32, // 95: jennahapi.auth.v1.AuthService.CreateApiKey:output_type -> jennahapi.auth.v1.CreateApiKeyResponse
-	34, // 96: jennahapi.auth.v1.AuthService.ListApiKeys:output_type -> jennahapi.auth.v1.ListApiKeysResponse
-	36, // 97: jennahapi.auth.v1.AuthService.RevokeApiKey:output_type -> jennahapi.auth.v1.RevokeApiKeyResponse
-	40, // 98: jennahapi.auth.v1.AuthService.InviteMember:output_type -> jennahapi.auth.v1.InviteMemberResponse
-	42, // 99: jennahapi.auth.v1.AuthService.ListInvitations:output_type -> jennahapi.auth.v1.ListInvitationsResponse
-	44, // 100: jennahapi.auth.v1.AuthService.RevokeInvitation:output_type -> jennahapi.auth.v1.RevokeInvitationResponse
-	46, // 101: jennahapi.auth.v1.AuthService.AcceptInvitation:output_type -> jennahapi.auth.v1.AcceptInvitationResponse
-	48, // 102: jennahapi.auth.v1.AuthService.ListMembers:output_type -> jennahapi.auth.v1.ListMembersResponse
-	50, // 103: jennahapi.auth.v1.AuthService.ChangeMemberRole:output_type -> jennahapi.auth.v1.ChangeMemberRoleResponse
-	52, // 104: jennahapi.auth.v1.AuthService.RemoveMember:output_type -> jennahapi.auth.v1.RemoveMemberResponse
-	54, // 105: jennahapi.auth.v1.AuthService.TransferRoot:output_type -> jennahapi.auth.v1.TransferRootResponse
-	57, // 106: jennahapi.auth.v1.AuthService.UpdateEnterprise:output_type -> jennahapi.auth.v1.UpdateEnterpriseResponse
-	64, // 107: jennahapi.auth.v1.AuthService.ListPermissions:output_type -> jennahapi.auth.v1.ListPermissionsResponse
-	66, // 108: jennahapi.auth.v1.AuthService.CreateRole:output_type -> jennahapi.auth.v1.CreateRoleResponse
-	68, // 109: jennahapi.auth.v1.AuthService.ListRoles:output_type -> jennahapi.auth.v1.ListRolesResponse
-	70, // 110: jennahapi.auth.v1.AuthService.GetRole:output_type -> jennahapi.auth.v1.GetRoleResponse
-	72, // 111: jennahapi.auth.v1.AuthService.UpdateRole:output_type -> jennahapi.auth.v1.UpdateRoleResponse
-	74, // 112: jennahapi.auth.v1.AuthService.DeleteRole:output_type -> jennahapi.auth.v1.DeleteRoleResponse
-	85, // [85:113] is the sub-list for method output_type
-	57, // [57:85] is the sub-list for method input_type
-	57, // [57:57] is the sub-list for extension type_name
-	57, // [57:57] is the sub-list for extension extendee
-	0,  // [0:57] is the sub-list for field type_name
+	89, // 57: jennahapi.auth.v1.EnterpriseDomain.verified_at:type_name -> google.protobuf.Timestamp
+	89, // 58: jennahapi.auth.v1.EnterpriseDomain.created_at:type_name -> google.protobuf.Timestamp
+	75, // 59: jennahapi.auth.v1.AddEnterpriseDomainResponse.domain:type_name -> jennahapi.auth.v1.EnterpriseDomain
+	75, // 60: jennahapi.auth.v1.VerifyEnterpriseDomainResponse.domain:type_name -> jennahapi.auth.v1.EnterpriseDomain
+	75, // 61: jennahapi.auth.v1.ListEnterpriseDomainsResponse.domains:type_name -> jennahapi.auth.v1.EnterpriseDomain
+	76, // 62: jennahapi.auth.v1.ListJoinableEnterprisesResponse.enterprises:type_name -> jennahapi.auth.v1.JoinableEnterprise
+	3,  // 63: jennahapi.auth.v1.JoinEnterpriseByDomainResponse.role:type_name -> jennahapi.auth.v1.Role
+	10, // 64: jennahapi.auth.v1.AuthService.WhoAmI:input_type -> jennahapi.auth.v1.WhoAmIRequest
+	12, // 65: jennahapi.auth.v1.AuthService.StartLogin:input_type -> jennahapi.auth.v1.StartLoginRequest
+	14, // 66: jennahapi.auth.v1.AuthService.CompleteLogin:input_type -> jennahapi.auth.v1.CompleteLoginRequest
+	16, // 67: jennahapi.auth.v1.AuthService.ExchangeCode:input_type -> jennahapi.auth.v1.ExchangeCodeRequest
+	18, // 68: jennahapi.auth.v1.AuthService.StartDeviceLogin:input_type -> jennahapi.auth.v1.StartDeviceLoginRequest
+	20, // 69: jennahapi.auth.v1.AuthService.PollDeviceLogin:input_type -> jennahapi.auth.v1.PollDeviceLoginRequest
+	22, // 70: jennahapi.auth.v1.AuthService.RefreshToken:input_type -> jennahapi.auth.v1.RefreshTokenRequest
+	24, // 71: jennahapi.auth.v1.AuthService.Logout:input_type -> jennahapi.auth.v1.LogoutRequest
+	26, // 72: jennahapi.auth.v1.AuthService.RipplePasswordLogin:input_type -> jennahapi.auth.v1.RipplePasswordLoginRequest
+	28, // 73: jennahapi.auth.v1.AuthService.RequestRippleEmailCode:input_type -> jennahapi.auth.v1.RequestRippleEmailCodeRequest
+	31, // 74: jennahapi.auth.v1.AuthService.CreateApiKey:input_type -> jennahapi.auth.v1.CreateApiKeyRequest
+	33, // 75: jennahapi.auth.v1.AuthService.ListApiKeys:input_type -> jennahapi.auth.v1.ListApiKeysRequest
+	35, // 76: jennahapi.auth.v1.AuthService.RevokeApiKey:input_type -> jennahapi.auth.v1.RevokeApiKeyRequest
+	39, // 77: jennahapi.auth.v1.AuthService.InviteMember:input_type -> jennahapi.auth.v1.InviteMemberRequest
+	41, // 78: jennahapi.auth.v1.AuthService.ListInvitations:input_type -> jennahapi.auth.v1.ListInvitationsRequest
+	43, // 79: jennahapi.auth.v1.AuthService.RevokeInvitation:input_type -> jennahapi.auth.v1.RevokeInvitationRequest
+	45, // 80: jennahapi.auth.v1.AuthService.AcceptInvitation:input_type -> jennahapi.auth.v1.AcceptInvitationRequest
+	47, // 81: jennahapi.auth.v1.AuthService.ListMembers:input_type -> jennahapi.auth.v1.ListMembersRequest
+	49, // 82: jennahapi.auth.v1.AuthService.ChangeMemberRole:input_type -> jennahapi.auth.v1.ChangeMemberRoleRequest
+	51, // 83: jennahapi.auth.v1.AuthService.RemoveMember:input_type -> jennahapi.auth.v1.RemoveMemberRequest
+	53, // 84: jennahapi.auth.v1.AuthService.TransferRoot:input_type -> jennahapi.auth.v1.TransferRootRequest
+	56, // 85: jennahapi.auth.v1.AuthService.UpdateEnterprise:input_type -> jennahapi.auth.v1.UpdateEnterpriseRequest
+	63, // 86: jennahapi.auth.v1.AuthService.ListPermissions:input_type -> jennahapi.auth.v1.ListPermissionsRequest
+	65, // 87: jennahapi.auth.v1.AuthService.CreateRole:input_type -> jennahapi.auth.v1.CreateRoleRequest
+	67, // 88: jennahapi.auth.v1.AuthService.ListRoles:input_type -> jennahapi.auth.v1.ListRolesRequest
+	69, // 89: jennahapi.auth.v1.AuthService.GetRole:input_type -> jennahapi.auth.v1.GetRoleRequest
+	71, // 90: jennahapi.auth.v1.AuthService.UpdateRole:input_type -> jennahapi.auth.v1.UpdateRoleRequest
+	73, // 91: jennahapi.auth.v1.AuthService.DeleteRole:input_type -> jennahapi.auth.v1.DeleteRoleRequest
+	77, // 92: jennahapi.auth.v1.AuthService.AddEnterpriseDomain:input_type -> jennahapi.auth.v1.AddEnterpriseDomainRequest
+	79, // 93: jennahapi.auth.v1.AuthService.VerifyEnterpriseDomain:input_type -> jennahapi.auth.v1.VerifyEnterpriseDomainRequest
+	81, // 94: jennahapi.auth.v1.AuthService.ListEnterpriseDomains:input_type -> jennahapi.auth.v1.ListEnterpriseDomainsRequest
+	83, // 95: jennahapi.auth.v1.AuthService.RemoveEnterpriseDomain:input_type -> jennahapi.auth.v1.RemoveEnterpriseDomainRequest
+	85, // 96: jennahapi.auth.v1.AuthService.ListJoinableEnterprises:input_type -> jennahapi.auth.v1.ListJoinableEnterprisesRequest
+	87, // 97: jennahapi.auth.v1.AuthService.JoinEnterpriseByDomain:input_type -> jennahapi.auth.v1.JoinEnterpriseByDomainRequest
+	11, // 98: jennahapi.auth.v1.AuthService.WhoAmI:output_type -> jennahapi.auth.v1.WhoAmIResponse
+	13, // 99: jennahapi.auth.v1.AuthService.StartLogin:output_type -> jennahapi.auth.v1.StartLoginResponse
+	15, // 100: jennahapi.auth.v1.AuthService.CompleteLogin:output_type -> jennahapi.auth.v1.CompleteLoginResponse
+	17, // 101: jennahapi.auth.v1.AuthService.ExchangeCode:output_type -> jennahapi.auth.v1.ExchangeCodeResponse
+	19, // 102: jennahapi.auth.v1.AuthService.StartDeviceLogin:output_type -> jennahapi.auth.v1.StartDeviceLoginResponse
+	21, // 103: jennahapi.auth.v1.AuthService.PollDeviceLogin:output_type -> jennahapi.auth.v1.PollDeviceLoginResponse
+	23, // 104: jennahapi.auth.v1.AuthService.RefreshToken:output_type -> jennahapi.auth.v1.RefreshTokenResponse
+	25, // 105: jennahapi.auth.v1.AuthService.Logout:output_type -> jennahapi.auth.v1.LogoutResponse
+	27, // 106: jennahapi.auth.v1.AuthService.RipplePasswordLogin:output_type -> jennahapi.auth.v1.RipplePasswordLoginResponse
+	29, // 107: jennahapi.auth.v1.AuthService.RequestRippleEmailCode:output_type -> jennahapi.auth.v1.RequestRippleEmailCodeResponse
+	32, // 108: jennahapi.auth.v1.AuthService.CreateApiKey:output_type -> jennahapi.auth.v1.CreateApiKeyResponse
+	34, // 109: jennahapi.auth.v1.AuthService.ListApiKeys:output_type -> jennahapi.auth.v1.ListApiKeysResponse
+	36, // 110: jennahapi.auth.v1.AuthService.RevokeApiKey:output_type -> jennahapi.auth.v1.RevokeApiKeyResponse
+	40, // 111: jennahapi.auth.v1.AuthService.InviteMember:output_type -> jennahapi.auth.v1.InviteMemberResponse
+	42, // 112: jennahapi.auth.v1.AuthService.ListInvitations:output_type -> jennahapi.auth.v1.ListInvitationsResponse
+	44, // 113: jennahapi.auth.v1.AuthService.RevokeInvitation:output_type -> jennahapi.auth.v1.RevokeInvitationResponse
+	46, // 114: jennahapi.auth.v1.AuthService.AcceptInvitation:output_type -> jennahapi.auth.v1.AcceptInvitationResponse
+	48, // 115: jennahapi.auth.v1.AuthService.ListMembers:output_type -> jennahapi.auth.v1.ListMembersResponse
+	50, // 116: jennahapi.auth.v1.AuthService.ChangeMemberRole:output_type -> jennahapi.auth.v1.ChangeMemberRoleResponse
+	52, // 117: jennahapi.auth.v1.AuthService.RemoveMember:output_type -> jennahapi.auth.v1.RemoveMemberResponse
+	54, // 118: jennahapi.auth.v1.AuthService.TransferRoot:output_type -> jennahapi.auth.v1.TransferRootResponse
+	57, // 119: jennahapi.auth.v1.AuthService.UpdateEnterprise:output_type -> jennahapi.auth.v1.UpdateEnterpriseResponse
+	64, // 120: jennahapi.auth.v1.AuthService.ListPermissions:output_type -> jennahapi.auth.v1.ListPermissionsResponse
+	66, // 121: jennahapi.auth.v1.AuthService.CreateRole:output_type -> jennahapi.auth.v1.CreateRoleResponse
+	68, // 122: jennahapi.auth.v1.AuthService.ListRoles:output_type -> jennahapi.auth.v1.ListRolesResponse
+	70, // 123: jennahapi.auth.v1.AuthService.GetRole:output_type -> jennahapi.auth.v1.GetRoleResponse
+	72, // 124: jennahapi.auth.v1.AuthService.UpdateRole:output_type -> jennahapi.auth.v1.UpdateRoleResponse
+	74, // 125: jennahapi.auth.v1.AuthService.DeleteRole:output_type -> jennahapi.auth.v1.DeleteRoleResponse
+	78, // 126: jennahapi.auth.v1.AuthService.AddEnterpriseDomain:output_type -> jennahapi.auth.v1.AddEnterpriseDomainResponse
+	80, // 127: jennahapi.auth.v1.AuthService.VerifyEnterpriseDomain:output_type -> jennahapi.auth.v1.VerifyEnterpriseDomainResponse
+	82, // 128: jennahapi.auth.v1.AuthService.ListEnterpriseDomains:output_type -> jennahapi.auth.v1.ListEnterpriseDomainsResponse
+	84, // 129: jennahapi.auth.v1.AuthService.RemoveEnterpriseDomain:output_type -> jennahapi.auth.v1.RemoveEnterpriseDomainResponse
+	86, // 130: jennahapi.auth.v1.AuthService.ListJoinableEnterprises:output_type -> jennahapi.auth.v1.ListJoinableEnterprisesResponse
+	88, // 131: jennahapi.auth.v1.AuthService.JoinEnterpriseByDomain:output_type -> jennahapi.auth.v1.JoinEnterpriseByDomainResponse
+	98, // [98:132] is the sub-list for method output_type
+	64, // [64:98] is the sub-list for method input_type
+	64, // [64:64] is the sub-list for extension type_name
+	64, // [64:64] is the sub-list for extension extendee
+	0,  // [0:64] is the sub-list for field type_name
 }
 
 func init() { file_jennah_auth_v1_auth_proto_init() }
@@ -5332,7 +6094,7 @@ func file_jennah_auth_v1_auth_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_jennah_auth_v1_auth_proto_rawDesc), len(file_jennah_auth_v1_auth_proto_rawDesc)),
 			NumEnums:      7,
-			NumMessages:   68,
+			NumMessages:   82,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
